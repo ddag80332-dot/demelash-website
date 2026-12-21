@@ -87,7 +87,6 @@
     .btn-green { background:var(--accent); color:#fff; }
     .btn-soft { background:var(--accent-soft); color:#065f46; }
 
-    /* Order Complete Modal */
     .modal-overlay { position:fixed; inset:0; background:rgba(15,23,42,.6); backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; z-index:100; padding:20px; }
     .modal-box { background:#fff; width:100%; max-width:360px; border-radius:22px; padding:26px 22px; text-align:center; box-shadow:0 20px 45px rgba(6,78,59,.25); animation:popIn .2s ease-out; }
     @keyframes popIn { from { transform:scale(.92); opacity:0; } to { transform:scale(1); opacity:1; } }
@@ -98,10 +97,8 @@
     .modal-details div { display:flex; justify-content:space-between; gap:8px; padding:5px 0; font-size:13px; color:#475569; }
     .modal-btn { width:100%; border:0; background:var(--accent); color:#fff; padding:12px; border-radius:12px; font-size:14.5px; font-weight:900; cursor:pointer; font-family:'Outfit',sans-serif; }
 
-    /* Toast Popup */
     .toast { position:fixed; top:70px; left:50%; transform:translateX(-50%); background:#0f172a; color:#fff; padding:11px 18px; border-radius:12px; font-size:13px; font-weight:700; z-index:99; display:none; box-shadow:0 8px 24px rgba(0,0,0,.22); max-width:90%; text-align:center; }
 
-    /* Floating Green Pill Bottom Nav */
     .nav-wrap { position:fixed; bottom:14px; left:16px; right:16px; z-index:30; display:flex; justify-content:center; pointer-events:none; }
     .nav { pointer-events:auto; width:100%; max-width:460px; background:rgba(255,255,255,.97); backdrop-filter:blur(12px); border:1px solid #d1fae5; border-radius:28px; padding:6px 8px; display:grid; grid-template-columns:repeat(4,1fr); gap:4px; box-shadow:0 10px 28px rgba(6,78,59,.14); }
     .nav button { border:0; background:transparent; border-radius:22px; padding:7px 4px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:10px; font-weight:800; color:#64748b; cursor:pointer; transition:background .15s, color .15s; letter-spacing:.3px; }
@@ -171,7 +168,6 @@
     <div id="ordersList"></div>
   </div>
 
-  <!-- Order Complete Modal -->
   <div id="orderCompleteModal" class="modal-overlay">
     <div class="modal-box">
       <div class="success-icon">✓</div>
@@ -501,4 +497,100 @@
     window.checkOrder = async (orderId, btnEl) => {
       if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Checking...'; }
       try {
-        const res
+        const res = await fetch(API_BASE + '/api/miniapp/check-status', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderId, initData: '' })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) return showToast(data.error || 'Order አልተገኘም።');
+
+        const list = getSavedOrders();
+        let found = list.find(o => o.orderId === orderId);
+        if (found) {
+          found.status = data.status;
+          if (data.order?.product) found.product = data.order.product;
+          localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
+        } else if (data.order) {
+          saveLocalOrder({
+            orderId: data.order.orderId,
+            product: data.order.product,
+            amount: data.order.amount,
+            playerId: data.order.playerId,
+            status: data.status,
+            checkoutUrl: ''
+          });
+          found = data.order;
+        }
+
+        renderOrders();
+
+        if (data.status === 'COMPLETED') {
+          showCompleteModal(data.order || found);
+        } else {
+          showToast(data.message || ('Status: ' + data.status));
+        }
+      } catch {
+        showToast('ኔትወርክ ችግር አጋጥሟል።');
+      } finally {
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = 'Check Status'; }
+      }
+    };
+
+    window.trackManualOrder = () => {
+      const id = document.getElementById('trackOrderInput').value.trim().toUpperCase();
+      if (!id) return showToast('እባክዎ Order ID ያስገቡ።');
+      checkOrder(id);
+    };
+
+    function renderOrders() {
+      const el = document.getElementById('ordersList');
+      const orders = getSavedOrders();
+      const paidClicked = getPaidClicked();
+      if (!orders.length) { el.innerHTML = '<div class="order-item">ምንም የቅርብ ጊዜ ትዕዛዝ የለም።</div>'; return; }
+      el.innerHTML = orders.map(o => {
+        const isDone = o.status === 'COMPLETED';
+        const canCheck = paidClicked.includes(o.orderId);
+        return `
+          <div class="order-item">
+            <div class="order-top">
+              <span>${o.orderId}</span>
+              <span class="status-pill ${isDone ? 'pill-done' : 'pill-pending'}">${isDone ? '✓ COMPLETED' : o.status}</span>
+            </div>
+            <div class="order-sub">${o.product} • ${o.amount} ETB • ID: ${o.playerId}</div>
+            ${isDone
+              ? '<div class="delivered-banner">✅ ትዕዛዝዎ በተሳካ ሁኔታ ተልኳል! (Delivered)</div>'
+              : `<div class="order-actions">
+                  ${o.checkoutUrl && o.status === 'PENDING' ? `<button class="btn-sm btn-soft" onclick="openPayLink('${o.orderId}','${o.checkoutUrl}')">Pay Now</button>` : ''}
+                  ${canCheck ? `<button class="btn-sm btn-green" onclick="checkOrder('${o.orderId}', this)">Check Status</button>` : ''}
+                </div>`
+            }
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function handlePaymentReturn() {
+      const params = new URLSearchParams(window.location.search);
+      const orderId = (params.get('order') || params.get('orderId') || '').trim();
+      if (!orderId) return;
+
+      markPaidClicked(orderId);
+      switchView('orders');
+      await checkOrder(orderId);
+
+      try { window.history.replaceState({}, document.title, window.location.pathname); } catch {}
+    }
+
+    document.querySelectorAll('#tabs .tab').forEach(btn => {
+      btn.onclick = () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('#tabs .tab').forEach(b => b.classList.toggle('active', b === btn));
+        renderHome();
+      };
+    });
+    document.getElementById('search').oninput = renderHome;
+    loadCatalog();
+    handlePaymentReturn();
+  </script>
+</body>
+</html>
