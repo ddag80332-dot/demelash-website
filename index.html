@@ -20,7 +20,6 @@
     .chip { font-size:11px; font-weight:800; padding:6px 11px; border-radius:999px; background:var(--accent-soft); color:var(--accent); border:1px solid #86efac; letter-spacing:.4px; text-decoration:none; }
     .wrap { max-width:960px; margin:0 auto; padding:14px; }
 
-    /* Hero Banner matching MR DEMELASH Emerald & Gold Profile */
     .hero {
       background: radial-gradient(circle at 85% 20%, rgba(16,185,129,.28), transparent 45%),
                   linear-gradient(135deg, #021f17 0%, #064e3b 55%, #047857 100%);
@@ -79,10 +78,10 @@
     .gw-timer { font-size:13px; font-weight:900; color:#fde68a; font-family:'Outfit',sans-serif; }
     .gw-btn { border:0; background:#fff; color:#022c22; padding:9px 15px; border-radius:999px; font-size:12px; font-weight:900; cursor:pointer; font-family:'Outfit',sans-serif; }
 
-    /* Flash Deals Horizontal Scroll with Auto-Photo */
+    /* Flash Deals Horizontal Scroll */
     .flash-row { display:flex; gap:12px; overflow-x:auto; padding-bottom:8px; margin-bottom:14px; }
     .flash-row::-webkit-scrollbar { display:none; }
-    .flash-card { min-width:175px; max-width:175px; background:#fff; border:1px solid #bbf7d0; border-radius:18px; overflow:hidden; position:relative; box-shadow:0 4px 14px rgba(6,95,70,.08); cursor:pointer; flex-shrink:0; }
+    .flash-card { min-width:182px; max-width:182px; background:#fff; border:1px solid #bbf7d0; border-radius:18px; overflow:hidden; position:relative; box-shadow:0 4px 14px rgba(6,95,70,.08); cursor:pointer; flex-shrink:0; }
     .flash-img { width:100%; height:105px; object-fit:cover; display:block; background:#022c22; }
     .flash-inner { padding:10px 12px 12px; }
     .flash-badge { position:absolute; top:8px; left:8px; background:#dc2626; color:#fff; font-size:10px; font-weight:900; padding:3px 8px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
@@ -93,7 +92,8 @@
     .flash-old { font-size:11.5px; color:#94a3b8; text-decoration:line-through; font-weight:700; }
     .flash-bar { height:6px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-bottom:5px; }
     .flash-bar-fill { height:100%; background:linear-gradient(90deg,#065f46,#10b981); border-radius:999px; }
-    .flash-meta { display:flex; justify-content:space-between; font-size:10.5px; font-weight:700; color:var(--muted); }
+    .flash-meta { display:flex; justify-content:space-between; font-size:10px; font-weight:800; color:#dc2626; font-family:'Outfit',sans-serif; }
+    .flash-sold { color:var(--muted); }
 
     /* Announcement Card */
     .ann-card { background:#fff; border:1px solid #bbf7d0; border-radius:20px; overflow:hidden; margin-top:20px; box-shadow:0 4px 16px rgba(6,95,70,.06); }
@@ -678,11 +678,22 @@
 
     function formatLeft(iso) {
       const diff = Math.max(0, new Date(iso).getTime() - Date.now());
+      if (diff <= 0) return 'EXPIRED';
       const d = Math.floor(diff / 86400000);
       const h = Math.floor((diff % 86400000) / 3600000);
       const m = Math.floor((diff % 3600000) / 60000);
       const s = Math.floor((diff % 60000) / 1000);
-      return `${d}d ${h}h ${m}m ${s}s`;
+      return d > 0 ? `${d}d ${h}h ${m}m ${s}s` : `${h}h ${m}m ${s}s`;
+    }
+
+    function startPromoTimers() {
+      clearInterval(window._promoTick);
+      window._promoTick = setInterval(() => {
+        document.querySelectorAll('[data-ends]').forEach(el => {
+          const txt = formatLeft(el.dataset.ends);
+          el.textContent = txt;
+        });
+      }, 1000);
     }
 
     async function loadPromotions() {
@@ -705,15 +716,12 @@
                 <div class="gw-title">${g.title} — ${g.game}</div>
               </div>
               <div class="gw-foot">
-                <div class="gw-timer">⏱ <span id="gwTimer">${formatLeft(g.endsAt)}</span></div>
+                <div class="gw-timer">⏱ <span data-ends="${g.endsAt}">${formatLeft(g.endsAt)}</span></div>
                 <button class="gw-btn" onclick="document.getElementById('giveawayModal').style.display='flex'">Enter for free ↗</button>
               </div>
             </div>`;
-          clearInterval(window._gwInt);
-          window._gwInt = setInterval(() => {
-            const t = document.getElementById('gwTimer');
-            if (t) t.textContent = formatLeft(g.endsAt);
-          }, 1000);
+        } else {
+          document.getElementById('giveawayBox').innerHTML = '';
         }
 
         const deals = data.flashDeals || [];
@@ -735,10 +743,12 @@
                       <span class="flash-old">${d.oldPrice}</span>
                     </div>
                     <div class="flash-bar"><div class="flash-bar-fill" style="width:${pct}%"></div></div>
-                    <div class="flash-meta"><span>${d.sold}/${d.limit}</span><span>${formatLeft(d.endsAt).split(' ').slice(0,2).join(' ')}</span></div>
+                    <div class="flash-meta"><span class="flash-sold">${d.sold}/${d.limit}</span><span data-ends="${d.endsAt}">${formatLeft(d.endsAt)}</span></div>
                   </div>
                 </div>`;
             }).join('')}</div>`;
+        } else {
+          document.getElementById('flashBox').innerHTML = '';
         }
 
         const a = data.announcement;
@@ -754,7 +764,11 @@
                 ${a.btnUrl ? `<a class="ann-btn" href="${a.btnUrl}" target="_blank" rel="noopener">${a.btnText || 'Learn More'}</a>` : ''}
               </div>
             </div>`;
+        } else {
+          document.getElementById('announceBox').innerHTML = '';
         }
+
+        startPromoTimers();
       } catch {}
     }
 
