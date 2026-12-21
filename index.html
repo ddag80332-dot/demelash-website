@@ -76,12 +76,27 @@
     .cart-bar button { border:0; background:#34d399; color:#022c22; font-weight:900; padding:10px 15px; border-radius:12px; cursor:pointer; font-family:'Outfit',sans-serif; }
 
     .order-item { background:#fff; border:1px solid #d1fae5; border-radius:16px; padding:14px; margin-bottom:10px; }
-    .order-top { display:flex; justify-content:space-between; font-weight:800; font-size:13px; }
+    .order-top { display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:13px; }
     .order-sub { font-size:12px; color:var(--muted); margin-top:4px; }
     .order-actions { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+    .status-pill { font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px; }
+    .pill-done { background:#dcfce7; color:#0f766e; }
+    .pill-pending { background:#fef3c7; color:#b45309; }
+    .delivered-banner { margin-top:10px; padding:10px 12px; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; border-radius:10px; font-size:12.5px; font-weight:800; }
     .btn-sm { border:0; border-radius:8px; padding:8px 12px; font-size:12px; font-weight:800; cursor:pointer; font-family:'Outfit',sans-serif; text-decoration:none; display:inline-block; }
     .btn-green { background:var(--accent); color:#fff; }
     .btn-soft { background:var(--accent-soft); color:#065f46; }
+
+    /* Order Complete Modal */
+    .modal-overlay { position:fixed; inset:0; background:rgba(15,23,42,.6); backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; z-index:100; padding:20px; }
+    .modal-box { background:#fff; width:100%; max-width:360px; border-radius:22px; padding:26px 22px; text-align:center; box-shadow:0 20px 45px rgba(6,78,59,.25); animation:popIn .2s ease-out; }
+    @keyframes popIn { from { transform:scale(.92); opacity:0; } to { transform:scale(1); opacity:1; } }
+    .success-icon { width:66px; height:66px; margin:0 auto 14px; border-radius:50%; background:linear-gradient(135deg,#0f766e,#10b981); color:#fff; font-size:34px; font-weight:900; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(16,185,129,.35); }
+    .modal-box h2 { margin:0 0 6px; font-size:22px; color:#064e3b; }
+    .modal-sub { margin:0 0 16px; font-size:13.5px; color:#475569; font-weight:600; }
+    .modal-details { background:#f4f9f7; border:1px solid #d1fae5; border-radius:14px; padding:12px 14px; margin-bottom:18px; text-align:left; }
+    .modal-details div { display:flex; justify-content:space-between; gap:8px; padding:5px 0; font-size:13px; color:#475569; }
+    .modal-btn { width:100%; border:0; background:var(--accent); color:#fff; padding:12px; border-radius:12px; font-size:14.5px; font-weight:900; cursor:pointer; font-family:'Outfit',sans-serif; }
 
     /* Toast Popup */
     .toast { position:fixed; top:70px; left:50%; transform:translateX(-50%); background:#0f172a; color:#fff; padding:11px 18px; border-radius:12px; font-size:13px; font-weight:700; z-index:99; display:none; box-shadow:0 8px 24px rgba(0,0,0,.22); max-width:90%; text-align:center; }
@@ -148,12 +163,29 @@
     <div class="sec-title">TRACK ORDER</div>
     <div class="id-box">
       <div class="id-row">
-        <input id="trackOrderInput" placeholder="Order ID ያስገቡ (ለምሳሌ ORD-100001)" />
+        <input id="trackOrderInput" placeholder="Order ID ያስገቡ (ለምሳሌ ORD-251346645)" />
         <button class="check-btn" onclick="trackManualOrder()">CHECK</button>
       </div>
     </div>
     <div class="sec-title">MY RECENT ORDERS</div>
     <div id="ordersList"></div>
+  </div>
+
+  <!-- Order Complete Modal -->
+  <div id="orderCompleteModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="success-icon">✓</div>
+      <h2>Order Complete!</h2>
+      <p class="modal-sub">ትዕዛዝዎ በተሳካ ሁኔታ ወደ አካውንትዎ ተልኳል!</p>
+      <div class="modal-details">
+        <div><span>Order ID</span><strong id="mOrderId">—</strong></div>
+        <div><span>Package</span><strong id="mProduct">—</strong></div>
+        <div><span>Player ID</span><strong id="mPlayerId">—</strong></div>
+        <div><span>Amount</span><strong id="mAmount">—</strong></div>
+        <div><span>Status</span><strong style="color:#0f766e;">Delivered ✓</strong></div>
+      </div>
+      <button class="modal-btn" onclick="closeCompleteModal()">እሺ (DONE)</button>
+    </div>
   </div>
 
   <div id="cartBar" class="cart-bar">
@@ -189,6 +221,7 @@
     const API_BASE = 'https://freefire-bot-19vi.onrender.com';
     const HIST_KEY = 'demelash_web_id_history_v1';
     const ORDERS_KEY = 'demelash_web_orders_v1';
+    const PAID_CLICK_KEY = 'demelash_paid_clicked_v1';
 
     let GAMES = {};
     let activeTab = 'all', currentGameKey = null, activeCatKey = 'all', cart = {}, busy = false;
@@ -207,6 +240,35 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3500);
     }
+
+    function showCompleteModal(order) {
+      if (!order) return;
+      document.getElementById('mOrderId').textContent = order.orderId || '—';
+      document.getElementById('mProduct').textContent = order.product || '—';
+      document.getElementById('mPlayerId').textContent = order.playerId || '—';
+      document.getElementById('mAmount').textContent = (order.amount || 0) + ' ETB';
+      document.getElementById('orderCompleteModal').style.display = 'flex';
+    }
+    window.closeCompleteModal = () => {
+      document.getElementById('orderCompleteModal').style.display = 'none';
+    };
+
+    function getPaidClicked() {
+      try { return JSON.parse(localStorage.getItem(PAID_CLICK_KEY) || '[]'); } catch { return []; }
+    }
+    function markPaidClicked(orderId) {
+      const list = getPaidClicked();
+      if (!list.includes(orderId)) {
+        list.push(orderId);
+        try { localStorage.setItem(PAID_CLICK_KEY, JSON.stringify(list)); } catch {}
+      }
+    }
+
+    window.openPayLink = (orderId, url) => {
+      markPaidClicked(orderId);
+      window.open(url, '_blank', 'noopener');
+      renderOrders();
+    };
 
     function fullImgUrl(url) {
       if (!url) return '';
@@ -436,53 +498,7 @@
       } catch { showToast('ኔትወርክ ችግር አጋጥሟል።'); } finally { busy = false; btn.textContent = 'CHECKOUT'; }
     };
 
-    window.checkOrder = async (orderId) => {
+    window.checkOrder = async (orderId, btnEl) => {
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Checking...'; }
       try {
-        const res = await fetch(API_BASE + '/api/miniapp/check-status', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ orderId, initData: '' })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) return showToast(data.error || 'Order አልተገኘም።');
-        showToast(data.message || ('Status: ' + data.status));
-        const list = getSavedOrders();
-        const found = list.find(o => o.orderId === orderId);
-        if (found) { found.status = data.status; localStorage.setItem(ORDERS_KEY, JSON.stringify(list)); renderOrders(); }
-      } catch { showToast('ኔትወርክ ችግር አጋጥሟል።'); }
-    };
-
-    window.trackManualOrder = () => {
-      const id = document.getElementById('trackOrderInput').value.trim().toUpperCase();
-      if (!id) return showToast('እባክዎ Order ID ያስገቡ።');
-      checkOrder(id);
-    };
-
-    function renderOrders() {
-      const el = document.getElementById('ordersList');
-      const orders = getSavedOrders();
-      if (!orders.length) { el.innerHTML = '<div class="order-item">ምንም የቅርብ ጊዜ ትዕዛዝ የለም።</div>'; return; }
-      el.innerHTML = orders.map(o => `
-        <div class="order-item">
-          <div class="order-top"><span>${o.orderId}</span><span>${o.status}</span></div>
-          <div class="order-sub">${o.product} • ${o.amount} ETB • ID: ${o.playerId}</div>
-          <div class="order-actions">
-            ${o.checkoutUrl && o.status === 'PENDING' ? `<a class="btn-sm btn-soft" href="${o.checkoutUrl}" target="_blank" rel="noopener">Pay Now</a>` : ''}
-            <button class="btn-sm btn-green" onclick="checkOrder('${o.orderId}')">Check Status</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    document.querySelectorAll('#tabs .tab').forEach(btn => {
-      btn.onclick = () => {
-        activeTab = btn.dataset.tab;
-        document.querySelectorAll('#tabs .tab').forEach(b => b.classList.toggle('active', b === btn));
-        renderHome();
-      };
-    });
-    document.getElementById('search').oninput = renderHome;
-    loadCatalog();
-  </script>
-</body>
-</html>
-
+        const res
