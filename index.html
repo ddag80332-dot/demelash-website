@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ደመላሽ TOP UP — Official Store</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@500;700;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -30,7 +31,7 @@
     }
     .hero-flex { display:flex; align-items:center; justify-content:space-between; gap:14px; }
     .hero-text { flex:1; min-width:0; }
-    .hero small { color:var(--gold); letter-spacing:1.6px; font-weight:900; font-size:10px; display:block; }
+    .hero small { color:var(--gold); letter-spacing:1.4px; font-weight:900; font-size:10.5px; display:block; }
     .hero h1 { margin:4px 0 6px; font-size:24px; font-weight:900; background:linear-gradient(90deg,#ffffff,#fde68a); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
     .hero p { margin:0 0 12px; color:#d1fae5; font-size:13px; line-height:1.45; }
     .hero-avatar {
@@ -78,7 +79,7 @@
     .gw-timer { font-size:13px; font-weight:900; color:#fde68a; font-family:'Outfit',sans-serif; }
     .gw-btn { border:0; background:#fff; color:#022c22; padding:9px 15px; border-radius:999px; font-size:12px; font-weight:900; cursor:pointer; font-family:'Outfit',sans-serif; }
 
-    /* Flash Deals Horizontal Scroll */
+    /* Flash Deals */
     .flash-row { display:flex; gap:12px; overflow-x:auto; padding-bottom:8px; margin-bottom:14px; }
     .flash-row::-webkit-scrollbar { display:none; }
     .flash-card { min-width:182px; max-width:182px; background:#fff; border:1px solid #bbf7d0; border-radius:18px; overflow:hidden; position:relative; box-shadow:0 4px 14px rgba(6,95,70,.08); cursor:pointer; flex-shrink:0; }
@@ -95,7 +96,7 @@
     .flash-meta { display:flex; justify-content:space-between; font-size:10px; font-weight:800; color:#dc2626; font-family:'Outfit',sans-serif; }
     .flash-sold { color:var(--muted); }
 
-    /* Announcement Card */
+    /* Announcement */
     .ann-card { background:#fff; border:1px solid #bbf7d0; border-radius:20px; overflow:hidden; margin-top:20px; box-shadow:0 4px 16px rgba(6,95,70,.06); }
     .ann-img { width:100%; max-height:180px; object-fit:cover; display:block; }
     .ann-inner { padding:16px 18px 18px; }
@@ -108,7 +109,7 @@
     .id-row { display:flex; gap:8px; }
     .id-row input { flex:1; padding:11px 13px; border-radius:10px; border:1px solid #bbf7d0; font-size:14px; font-family:inherit; }
     .check-btn { border:0; background:var(--accent); color:#fff; border-radius:10px; padding:0 16px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; font-family:'Outfit',sans-serif; }
-    .id-status { margin-top:8px; font-size:12px; font-weight:700; color:var(--muted); }
+    .id-status { margin-top:8px; font-size:12px; font-weight:700; color:var(--muted); text-align:left; }
     .id-status.ok { color:#15803d; }
     .id-status.err { color:#dc2626; }
     .id-hist { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
@@ -126,10 +127,11 @@
     .add-btn { border:0; background:var(--accent-soft); color:#065f46; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:900; cursor:pointer; font-family:'Outfit',sans-serif; }
     .qty-ctrl { display:flex; align-items:center; gap:5px; }
     .qty-btn { border:0; background:var(--accent); color:#fff; width:22px; height:22px; border-radius:6px; font-weight:900; cursor:pointer; }
-    .promo-input { width:100%; padding:12px 14px; border-radius:12px; border:1px solid #bbf7d0; font-size:14px; margin-top:14px; background:#fff; font-family:inherit; }
+    .promo-input { width:100%; padding:11px 13px; border-radius:11px; border:1px solid #bbf7d0; font-size:13.5px; background:#fff; font-family:inherit; outline:none; }
+    .promo-input:focus { border-color:var(--accent); }
 
     .cart-bar { position:fixed; bottom:90px; left:16px; right:16px; max-width:480px; margin:0 auto; background:#022c22; color:#fff; border-radius:18px; padding:11px 15px; display:none; align-items:center; justify-content:space-between; gap:10px; z-index:25; box-shadow:0 8px 22px rgba(2,44,34,.32); border:1px solid rgba(52,211,153,.3); }
-    .cart-bar button { border:0; background:#34d399; color:#022c22; font-weight:900; padding:10px 15px; border-radius:12px; cursor:pointer; font-family:'Outfit',sans-serif; }
+    .cart-bar button { border:0; background:#34d399; color:#022c22; font-weight:900; padding:10px 16px; border-radius:12px; cursor:pointer; font-family:'Outfit','Noto Sans Ethiopic',sans-serif; font-size:13px; }
 
     .order-item { background:#fff; border:1px solid #d1fae5; border-radius:16px; padding:14px; margin-bottom:10px; }
     .order-top { display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:13px; }
@@ -144,17 +146,28 @@
     .btn-green { background:var(--accent); color:#fff; }
     .btn-soft { background:var(--accent-soft); color:#065f46; }
 
-    .modal-overlay { position:fixed; inset:0; background:rgba(2,44,34,.65); backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; z-index:100; padding:20px; }
-    .modal-box { background:#fff; width:100%; max-width:360px; border-radius:22px; padding:26px 22px; text-align:center; box-shadow:0 20px 45px rgba(2,44,34,.28); animation:popIn .2s ease-out; }
-    @keyframes popIn { from { transform:scale(.92); opacity:0; } to { transform:scale(1); opacity:1; } }
-    .success-icon { width:66px; height:66px; margin:0 auto 14px; border-radius:50%; background:linear-gradient(135deg,#065f46,#10b981); color:#fff; font-size:34px; font-weight:900; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(16,185,129,.35); }
-    .modal-box h2 { margin:0 0 6px; font-size:22px; color:#064e3b; }
-    .modal-sub { margin:0 0 16px; font-size:13.5px; color:#475569; font-weight:600; }
-    .modal-details { background:#f4f9f7; border:1px solid #d1fae5; border-radius:14px; padding:12px 14px; margin-bottom:18px; text-align:left; }
+    .modal-overlay { position:fixed; inset:0; background:rgba(2,44,34,.68); backdrop-filter:blur(5px); display:none; align-items:center; justify-content:center; z-index:100; padding:16px; }
+    .modal-box { background:#fff; width:100%; max-width:390px; border-radius:22px; padding:22px 20px; text-align:center; box-shadow:0 20px 45px rgba(2,44,34,.28); animation:popIn .2s ease-out; max-height:92vh; overflow-y:auto; }
+    @keyframes popIn { from { transform:scale(.93); opacity:0; } to { transform:scale(1); opacity:1; } }
+    .success-icon { width:62px; height:62px; margin:0 auto 12px; border-radius:50%; background:linear-gradient(135deg,#065f46,#10b981); color:#fff; font-size:32px; font-weight:900; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(16,185,129,.35); }
+    .modal-box h2 { margin:0 0 6px; font-size:20px; color:#064e3b; }
+    .modal-sub { margin:0 0 14px; font-size:13px; color:#475569; font-weight:600; }
+    .modal-details { background:#f4f9f7; border:1px solid #d1fae5; border-radius:14px; padding:12px 14px; margin-bottom:14px; text-align:left; }
     .modal-details div { display:flex; justify-content:space-between; gap:8px; padding:5px 0; font-size:13px; color:#475569; }
-    .modal-btn { width:100%; border:0; background:var(--accent); color:#fff; padding:12px; border-radius:12px; font-size:14.5px; font-weight:900; cursor:pointer; font-family:'Outfit',sans-serif; }
+    .modal-details strong { color:#0f172a; text-align:right; }
+    .modal-btn { width:100%; border:0; background:var(--accent); color:#fff; padding:12px; border-radius:12px; font-size:14.5px; font-weight:900; cursor:pointer; font-family:'Outfit','Noto Sans Ethiopic',sans-serif; }
+    .modal-btn:disabled { opacity:.6; cursor:not-allowed; }
 
-    .toast { position:fixed; top:70px; left:50%; transform:translateX(-50%); background:#022c22; color:#fff; padding:11px 18px; border-radius:12px; font-size:13px; font-weight:700; z-index:99; display:none; box-shadow:0 8px 24px rgba(0,0,0,.25); max-width:90%; text-align:center; border:1px solid rgba(52,211,153,.35); }
+    /* 2-Step Checkout Header */
+    .ck-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    .ck-head-title { font-weight:900; font-size:15px; color:#064e3b; font-family:'Outfit',sans-serif; }
+    .ck-step-pill { font-size:11px; font-weight:800; color:var(--accent); background:var(--accent-soft); padding:4px 9px; border-radius:999px; }
+    .ck-close { border:0; background:#f1f5f9; color:#475569; width:28px; height:28px; border-radius:50%; font-weight:900; cursor:pointer; }
+    .ck-summary-card { background:linear-gradient(135deg,#022c22,#065f46); color:#fff; border-radius:14px; padding:12px 14px; text-align:left; margin-bottom:14px; }
+    .ck-sum-top { display:flex; justify-content:space-between; align-items:center; font-weight:900; font-size:14px; margin-bottom:4px; }
+    .ck-sum-items { font-size:12px; color:#d1fae5; line-height:1.4; }
+
+    .toast { position:fixed; top:70px; left:50%; transform:translateX(-50%); background:#022c22; color:#fff; padding:11px 18px; border-radius:12px; font-size:13px; font-weight:700; z-index:120; display:none; box-shadow:0 8px 24px rgba(0,0,0,.25); max-width:90%; text-align:center; border:1px solid rgba(52,211,153,.35); }
 
     .nav-wrap { position:fixed; bottom:14px; left:16px; right:16px; z-index:30; display:flex; justify-content:center; pointer-events:none; }
     .nav { pointer-events:auto; width:100%; max-width:460px; background:rgba(255,255,255,.97); backdrop-filter:blur(12px); border:1px solid #d1fae5; border-radius:28px; padding:6px 8px; display:grid; grid-template-columns:repeat(4,1fr); gap:4px; box-shadow:0 10px 28px rgba(6,78,59,.14); }
@@ -181,16 +194,16 @@
     <div class="hero">
       <div class="hero-flex">
         <div class="hero-text">
-          <small>MR DEMELASH • OFFICIAL STORE</small>
+          <small id="heroWelcome">WELCOME BACK • MR DEMELASH</small>
           <h1>ደመላሽ TOP UP</h1>
-          <p>Free Fire, PUBG Mobile, Poppo Live, Gift Cards, Telegram Stars &amp; TikTok Coin በ TikurPAY በቅጽበት ይግዙ።</p>
+          <p>Free Fire, PUBG Mobile, Poppo Live, Gift Cards, Telegram Stars, Premium እና TikTok Coin ከደመላሽ TOP UP በቅጽበት ይግዙ!</p>
         </div>
         <img class="hero-avatar" src="https://freefire-bot-19vi.onrender.com/assets/logo.jpg" alt="MR DEMELASH" onerror="this.style.display='none'" />
       </div>
       <div class="badges">
         <span class="badge">⚡ INSTANT</span>
         <span class="badge">🛡️ 100% SECURE</span>
-        <span class="badge">💳 TIKUR PAY</span>
+        <span class="badge">👑 OFFICIAL STORE</span>
       </div>
     </div>
     <input id="search" class="search" placeholder="Search games, gift cards..." />
@@ -209,17 +222,8 @@
 
   <div class="wrap" id="gameView" style="display:none">
     <div class="hero" id="gameHero"></div>
-    <div class="id-box">
-      <div class="id-row">
-        <input id="playerIdInput" placeholder="Enter Player ID / Username" oninput="resetVerify()" />
-        <button class="check-btn" onclick="checkPlayerId()">CHECK</button>
-      </div>
-      <div id="idStatus" class="id-status">ID ካስገቡ በኋላ CHECK ይጫኑ</div>
-      <div id="idHistory" class="id-hist"></div>
-    </div>
     <div id="catTabs" class="tabs" style="display:none"></div>
     <div id="pkgContainer"></div>
-    <input id="promoInput" class="promo-input" placeholder="Promo Code (optional, e.g. DEMELASH50)" />
   </div>
 
   <div class="wrap" id="ordersView" style="display:none">
@@ -234,6 +238,50 @@
     <div id="ordersList"></div>
   </div>
 
+  <!-- 2-Step Checkout Modal -->
+  <div id="checkoutModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="ck-head">
+        <span class="ck-head-title">Checkout</span>
+        <span id="ckStepNum" class="ck-step-pill">1 / 2</span>
+        <button class="ck-close" onclick="closeCheckoutModal()">✕</button>
+      </div>
+
+      <div class="ck-summary-card">
+        <div class="ck-sum-top">
+          <span id="ckGameTitle">—</span>
+          <span id="ckTotalAmt" style="color:var(--gold);">0 ETB</span>
+        </div>
+        <div id="ckItemsList" class="ck-sum-items"></div>
+      </div>
+
+      <!-- Step 1: Enter ID -->
+      <div id="ckStep1">
+        <h2 style="text-align:left;font-size:17px;">Enter Account ID</h2>
+        <p id="ckPrompt" class="modal-sub" style="text-align:left;margin-bottom:10px;">Player ID / Username ያስገቡ</p>
+        <input id="playerIdInput" class="promo-input" placeholder="Enter Player ID / Username" oninput="resetVerify()" />
+        <div id="idStatus" class="id-status"></div>
+        <div id="idHistory" class="id-hist" style="margin-bottom:14px;"></div>
+        <button id="ckNextBtn" class="modal-btn" onclick="verifyAndNext()">CHECK &amp; CONTINUE →</button>
+      </div>
+
+      <!-- Step 2: Confirm Checkout -->
+      <div id="ckStep2" style="display:none;">
+        <h2 style="text-align:left;font-size:18px;">Confirm checkout</h2>
+        <p class="modal-sub" style="text-align:left;margin-bottom:12px;">ከመክፈልዎ በፊት አካውንቱ ትክክል መሆኑን ያረጋግጡ።</p>
+        <div class="modal-details">
+          <div><span>User</span><strong id="ckUserName">—</strong></div>
+          <div><span>Game ID</span><strong id="ckGameId">—</strong></div>
+          <div><span>Total</span><strong id="ckConfirmTotal" style="color:var(--accent);">—</strong></div>
+        </div>
+        <input id="promoInput" class="promo-input" style="margin-bottom:14px;" placeholder="Promo Code (optional, e.g. DEMELASH50)" />
+        <button id="confirmPayBtn" class="modal-btn" onclick="confirmCheckout()">Confirm</button>
+        <button class="btn-sm btn-soft" style="width:100%;margin-top:8px;" onclick="backToStep1()">← ID ቀይር (Back)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Complete Modal -->
   <div id="orderCompleteModal" class="modal-overlay">
     <div class="modal-box">
       <div class="success-icon">✓</div>
@@ -250,13 +298,14 @@
     </div>
   </div>
 
+  <!-- Giveaway Modal -->
   <div id="giveawayModal" class="modal-overlay">
     <div class="modal-box">
       <div class="success-icon">🎁</div>
       <h2>Enter Giveaway</h2>
       <p class="modal-sub">በነፃ ለመሳተፍ Player ID እና Telegram Username ያስገቡ</p>
-      <input id="gwPlayerId" class="promo-input" style="margin-top:0;margin-bottom:10px;" placeholder="Player ID (ለምሳሌ 15391179488)" />
-      <input id="gwContact" class="promo-input" style="margin-top:0;margin-bottom:14px;" placeholder="Telegram @username (optional)" />
+      <input id="gwPlayerId" class="promo-input" style="margin-bottom:10px;" placeholder="Player ID (ለምሳሌ 15391179488)" />
+      <input id="gwContact" class="promo-input" style="margin-bottom:14px;" placeholder="Telegram @username (optional)" />
       <button class="modal-btn" onclick="submitGiveaway()">ENTER FOR FREE</button>
       <button class="btn-sm btn-soft" style="width:100%;margin-top:8px;" onclick="document.getElementById('giveawayModal').style.display='none'">Cancel</button>
     </div>
@@ -267,7 +316,7 @@
       <div id="cartSummary" style="font-size:12px;opacity:.85">0 items</div>
       <strong id="cartTotal" style="font-size:15px">0 ETB</strong>
     </div>
-    <button id="checkoutBtn" onclick="checkoutCart()">CHECKOUT</button>
+    <button id="checkoutBtn" onclick="openCheckoutModal()">ግዛ (PAY NOW)</button>
   </div>
 
   <div class="nav-wrap">
@@ -298,8 +347,33 @@
     const PAID_CLICK_KEY = 'demelash_paid_clicked_v1';
     const CHECKED_ONCE_KEY = 'demelash_checked_once_v1';
 
+    // Telegram Mini App Integration
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      try { tg.ready(); tg.expand(); } catch {}
+    }
+    const TG_INIT_DATA = tg?.initData || '';
+    const TG_USER = tg?.initDataUnsafe?.user || null;
+    if (TG_USER?.first_name) {
+      const wEl = document.getElementById('heroWelcome');
+      if (wEl) wEl.textContent = 'WELCOME BACK, ' + TG_USER.first_name.toUpperCase();
+    }
+
+    function syncTgBack(show) {
+      if (!tg?.BackButton) return;
+      if (show) tg.BackButton.show(); else tg.BackButton.hide();
+    }
+    if (tg?.BackButton) {
+      tg.BackButton.onClick(() => {
+        const ck = document.getElementById('checkoutModal');
+        if (ck && ck.style.display === 'flex') { closeCheckoutModal(); return; }
+        switchView('home');
+      });
+    }
+
     let GAMES = {};
     let activeTab = 'all', currentGameKey = null, activeCatKey = 'all', cart = {}, busy = false;
+    let verifiedPlayer = null;
     const pollTimers = {};
 
     const SECTIONS = [
@@ -375,7 +449,7 @@
     window.useSavedId = (id, name) => {
       document.getElementById('playerIdInput').value = id;
       const el = document.getElementById('idStatus');
-      el.textContent = name ? ('Verified: ' + name + ' (' + id + ')') : ('Selected: ' + id);
+      el.textContent = name ? ('Selected: ' + name + ' (' + id + ')') : ('Selected: ' + id);
       el.className = 'id-status ok';
     };
     function renderIdHistory() {
@@ -423,6 +497,7 @@
       document.getElementById('cartBar').style.display = 'none';
       document.getElementById('backBtn').style.display = view === 'home' ? 'none' : 'inline-block';
       document.getElementById('topTitle').textContent = 'ደመላሽ TOP UP';
+      syncTgBack(view !== 'home');
       if (view === 'home') { document.getElementById('homeView').style.display = 'block'; setNav('home'); }
       if (view === 'orders') { document.getElementById('ordersView').style.display = 'block'; setNav('orders'); renderOrders(); }
       window.scrollTo(0, 0);
@@ -458,11 +533,8 @@
       document.getElementById('gameView').style.display = 'block';
       document.getElementById('backBtn').style.display = 'inline-block';
       document.getElementById('topTitle').textContent = g.title;
-      document.getElementById('gameHero').innerHTML = '<small>' + g.sub + '</small><h1>' + g.title + '</h1><p>' + g.askFor + '</p>';
-      document.getElementById('playerIdInput').placeholder = 'Enter ' + (g.askFor || 'Player ID / Username');
-      document.getElementById('playerIdInput').value = '';
-      document.getElementById('idStatus').textContent = 'ID ካስገቡ በኋላ CHECK ይጫኑ';
-      document.getElementById('idStatus').className = 'id-status';
+      syncTgBack(true);
+      document.getElementById('gameHero').innerHTML = '<small>' + g.sub + '</small><h1>' + g.title + '</h1><p>የሚፈልጉትን Package መርጠው «ግዛ» ይጫኑ።</p>';
 
       const catTabs = document.getElementById('catTabs');
       if (g.categories.length > 1) {
@@ -472,7 +544,6 @@
       } else {
         catTabs.style.display = 'none';
       }
-      renderIdHistory();
       renderPackages();
       updateCartBar();
       window.scrollTo(0, 0);
@@ -507,71 +578,150 @@
       renderPackages(); updateCartBar();
     };
 
-    function updateCartBar() {
-      const g = GAMES[currentGameKey], bar = document.getElementById('cartBar');
-      if (!g) { bar.style.display = 'none'; return; }
+    function getCartSummaryData() {
+      const g = GAMES[currentGameKey];
+      if (!g) return { count: 0, total: 0, lines: [] };
       const allItems = g.categories.flatMap(c => c.items);
-      let count = 0, total = 0;
+      let count = 0, total = 0, lines = [];
       for (const [id, qty] of Object.entries(cart)) {
         const pkg = allItems.find(p => p.id === id);
-        if (pkg) { count += qty; total += pkg.price * qty; }
+        if (pkg) {
+          count += qty;
+          total += pkg.price * qty;
+          lines.push(`${pkg.label} × ${qty} (${pkg.price * qty} ETB)`);
+        }
       }
+      return { count, total, lines };
+    }
+
+    function updateCartBar() {
+      const bar = document.getElementById('cartBar');
+      const { count, total } = getCartSummaryData();
       if (count === 0) { bar.style.display = 'none'; return; }
       document.getElementById('cartSummary').textContent = count + ' item(s) selected';
       document.getElementById('cartTotal').textContent = total + ' ETB';
       bar.style.display = 'flex';
     }
 
-    window.resetVerify = () => {
-      const el = document.getElementById('idStatus');
-      el.textContent = 'ID ካስገቡ በኋላ CHECK ይጫኑ'; el.className = 'id-status';
+    // --- 2-Step Checkout Modal Logic ---
+    window.openCheckoutModal = () => {
+      const g = GAMES[currentGameKey];
+      const { count, total, lines } = getCartSummaryData();
+      if (!g || count === 0) return showToast('እባክዎ ቢያንስ 1 Package ይምረጡ።');
+
+      verifiedPlayer = null;
+      document.getElementById('ckGameTitle').textContent = g.title;
+      document.getElementById('ckTotalAmt').textContent = total + ' ETB';
+      document.getElementById('ckItemsList').innerHTML = lines.join('<br>');
+      document.getElementById('ckPrompt').textContent = (g.askFor || 'Player ID / Username') + ' ያስገቡ';
+      document.getElementById('playerIdInput').placeholder = 'Enter ' + (g.askFor || 'Player ID / Username');
+      document.getElementById('playerIdInput').value = '';
+      document.getElementById('promoInput').value = '';
+      document.getElementById('idStatus').textContent = '';
+      document.getElementById('idStatus').className = 'id-status';
+
+      document.getElementById('ckStepNum').textContent = '1 / 2';
+      document.getElementById('ckStep1').style.display = 'block';
+      document.getElementById('ckStep2').style.display = 'none';
+
+      renderIdHistory();
+      document.getElementById('checkoutModal').style.display = 'flex';
     };
 
-    window.checkPlayerId = async () => {
+    window.closeCheckoutModal = () => {
+      document.getElementById('checkoutModal').style.display = 'none';
+    };
+
+    window.backToStep1 = () => {
+      document.getElementById('ckStepNum').textContent = '1 / 2';
+      document.getElementById('ckStep1').style.display = 'block';
+      document.getElementById('ckStep2').style.display = 'none';
+    };
+
+    window.resetVerify = () => {
+      const el = document.getElementById('idStatus');
+      el.textContent = ''; el.className = 'id-status';
+    };
+
+    window.verifyAndNext = async () => {
       const playerId = document.getElementById('playerIdInput').value.trim();
       const el = document.getElementById('idStatus');
-      if (!playerId) { el.textContent = 'እባክዎ መጀመሪያ Player ID ያስገቡ።'; el.className = 'id-status err'; return; }
-      el.textContent = 'Checking ID...'; el.className = 'id-status';
+      const btn = document.getElementById('ckNextBtn');
+      if (!playerId) { el.textContent = 'እባክዎ መጀመሪያ Player ID / Username ያስገቡ።'; el.className = 'id-status err'; return; }
+
+      btn.disabled = true; btn.textContent = 'Checking ID...';
+      el.textContent = 'አካውንትዎን እያረጋገጠ ነው...'; el.className = 'id-status';
       try {
         const res = await fetch(API_BASE + '/api/miniapp/check-id', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ svcKey: currentGameKey, playerId })
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) { el.textContent = data.error || 'Invalid Player ID'; el.className = 'id-status err'; return; }
-        el.textContent = 'Verified: ' + data.name; el.className = 'id-status ok';
-        saveIdToHistory(currentGameKey, playerId, data.name);
-      } catch { el.textContent = 'ኔትወርክ ችግር አጋጥሟል።'; el.className = 'id-status err'; }
+        if (!res.ok || !data.ok) {
+          el.textContent = data.error || 'Invalid Player ID! እባክዎ ትክክለኛ ID ያስገቡ።';
+          el.className = 'id-status err';
+          return;
+        }
+
+        verifiedPlayer = { id: playerId, name: data.name || playerId };
+        saveIdToHistory(currentGameKey, playerId, data.name || '');
+
+        const { total } = getCartSummaryData();
+        document.getElementById('ckUserName').textContent = verifiedPlayer.name;
+        document.getElementById('ckGameId').textContent = verifiedPlayer.id;
+        document.getElementById('ckConfirmTotal').textContent = total + ' ETB';
+
+        document.getElementById('ckStepNum').textContent = '2 / 2';
+        document.getElementById('ckStep1').style.display = 'none';
+        document.getElementById('ckStep2').style.display = 'block';
+      } catch {
+        el.textContent = 'ኔትወርክ ችግር አጋጥሟል። እንደገና ይሞክሩ።';
+        el.className = 'id-status err';
+      } finally {
+        btn.disabled = false; btn.textContent = 'CHECK & CONTINUE →';
+      }
     };
 
-    window.checkoutCart = async () => {
-      if (busy) return;
+    window.confirmCheckout = async () => {
+      if (busy || !verifiedPlayer) return;
       const items = Object.entries(cart).map(([id, qty]) => ({ id, qty }));
       if (!items.length) return showToast('እባክዎ ቢያንስ 1 Package ይምረጡ።');
-      const playerId = document.getElementById('playerIdInput').value.trim();
-      if (!playerId) return showToast('እባክዎ Player ID / Username ያስገቡ።');
+
       busy = true;
-      const btn = document.getElementById('checkoutBtn'); btn.textContent = 'Processing...';
+      const btn = document.getElementById('confirmPayBtn');
+      btn.disabled = true; btn.textContent = 'Creating Payment...';
       try {
         const promoCode = document.getElementById('promoInput').value.trim().toUpperCase();
         const res = await fetch(API_BASE + '/api/miniapp/checkout', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ svcKey: currentGameKey, items, playerId, promoCode: promoCode || null, initData: '' })
+          body: JSON.stringify({
+            svcKey: currentGameKey,
+            items,
+            playerId: verifiedPlayer.id,
+            promoCode: promoCode || null,
+            initData: TG_INIT_DATA
+          })
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok || !data.checkoutUrl) return showToast(data.error || 'የክፍያ ሊንክ መፍጠር አልተቻለም።');
-        saveIdToHistory(currentGameKey, playerId, data.verifiedName || '');
+        if (!res.ok || !data.ok || !data.checkoutUrl) {
+          return showToast(data.error || 'የክፍያ ሊንክ መፍጠር አልተቻለም።');
+        }
         saveLocalOrder({
           orderId: data.orderId,
           product: GAMES[currentGameKey]?.title || currentGameKey,
           amount: data.amount,
-          playerId,
+          playerId: verifiedPlayer.id,
           status: 'PENDING',
           checkoutUrl: data.checkoutUrl
         });
         cart = {}; renderPackages(); updateCartBar();
+        closeCheckoutModal();
         window.location.href = data.checkoutUrl;
-      } catch { showToast('ኔትወርክ ችግር አጋጥሟል።'); } finally { busy = false; btn.textContent = 'CHECKOUT'; }
+      } catch {
+        showToast('ኔትወርክ ችግር አጋጥሟል።');
+      } finally {
+        busy = false; btn.disabled = false; btn.textContent = 'Confirm';
+      }
     };
 
     function startBackgroundPoll(orderId) {
@@ -592,7 +742,7 @@
       try {
         const res = await fetch(API_BASE + '/api/miniapp/check-status', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ orderId, initData: '' })
+          body: JSON.stringify({ orderId, initData: TG_INIT_DATA })
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) { if (!silent) showToast(data.error || 'Order አልተገኘም።'); return; }
@@ -690,8 +840,7 @@
       clearInterval(window._promoTick);
       window._promoTick = setInterval(() => {
         document.querySelectorAll('[data-ends]').forEach(el => {
-          const txt = formatLeft(el.dataset.ends);
-          el.textContent = txt;
+          el.textContent = formatLeft(el.dataset.ends);
         });
       }, 1000);
     }
