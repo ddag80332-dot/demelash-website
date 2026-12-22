@@ -14,7 +14,7 @@
     body { margin:0; font-family:'Plus Jakarta Sans','Noto Sans Ethiopic',system-ui,sans-serif; background:var(--bg); color:var(--ink); padding-bottom:145px; -webkit-font-smoothing:antialiased; position:relative; overflow-x:hidden; }
     h1, h2, .brand, .sec-title, .card-title, .tab, .nav button { font-family:'Outfit','Noto Sans Ethiopic',sans-serif; }
 
-    /* Animated Floating Game Logo Background */
+    /* Animated Floating Game Logo Background (BTR-style ambient layer) */
     #ambientBg {
       position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
       opacity:.22;
@@ -125,7 +125,7 @@
     .ann-body { font-size:13px; color:#475569; line-height:1.5; margin:0 0 12px; }
     .ann-btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:9px 15px; border-radius:10px; font-size:12px; font-weight:800; font-family:'Outfit',sans-serif; }
 
-    /* New BTR-style Orders View */
+    /* Orders View */
     .ord-header { display:flex; align-items:flex-end; justify-content:space-between; margin:6px 0 14px; }
     .ord-crumb { font-size:10.5px; font-weight:900; letter-spacing:1.4px; color:var(--accent); text-transform:uppercase; }
     .ord-h1 { margin:2px 0 0; font-size:28px; font-weight:900; color:#022c22; line-height:1.1; }
@@ -276,7 +276,7 @@
     <div id="pkgContainer"></div>
   </div>
 
-  <!-- Upgraded BTR-Style Orders View -->
+  <!-- Orders View -->
   <div class="wrap" id="ordersView" style="display:none">
     <div class="ord-header">
       <div>
@@ -1184,7 +1184,6 @@
       };
     });
     document.getElementById('search').oninput = renderHome;
-    initAmbientBackground();
     loadCatalog();
     loadPromotions();
     handlePaymentReturn();
