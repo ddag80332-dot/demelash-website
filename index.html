@@ -13,7 +13,7 @@
     * { box-sizing:border-box; }
     body { margin:0; font-family:'Plus Jakarta Sans','Noto Sans Ethiopic',system-ui,sans-serif; background:var(--bg); color:var(--ink); padding-bottom:145px; -webkit-font-smoothing:antialiased; }
     h1, h2, .brand, .sec-title, .card-title, .tab, .nav button { font-family:'Outfit','Noto Sans Ethiopic',sans-serif; }
-    .topbar { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.96); backdrop-filter:blur(10px); border-bottom:1px solid #d1fae5; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .topbar { position:sticky; top:0; z-index:20; background:rgba(242,248,245,.96); backdrop-filter:blur(10px); border-bottom:1px solid #d1fae5; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
     .topbar-inner { width:100%; max-width:960px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:8px; }
     .brand { font-weight:900; color:var(--accent); font-size:16px; letter-spacing:.4px; display:flex; align-items:center; gap:8px; cursor:pointer; }
     .brand-logo { width:30px; height:30px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); box-shadow:0 0 8px rgba(16,185,129,.35); }
@@ -53,9 +53,9 @@
     .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
     @media (min-width: 720px) { .grid { grid-template-columns:repeat(4,1fr); gap:16px; } }
 
-    .card { background:var(--card); border:1px solid #e2e8f0; border-radius:20px; overflow:hidden; cursor:pointer; box-shadow:0 3px 12px rgba(6,95,70,.06); display:flex; flex-direction:column; transition:transform .12s, box-shadow .15s; }
+    .card { background:var(--card); border:1px solid #d1fae5; border-radius:20px; overflow:hidden; cursor:pointer; box-shadow:0 3px 12px rgba(6,95,70,.06); display:flex; flex-direction:column; transition:transform .12s, box-shadow .15s; }
     .card:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(6,95,70,.12); }
-    .thumb { width:100%; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; font-size:15px; text-align:center; overflow:hidden; background:#fff; }
+    .thumb { width:100%; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; font-size:15px; text-align:center; overflow:hidden; background:#e6f3ec; }
     .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
     .t-pubg { background:linear-gradient(135deg,#0f766e,#064e3b); }
     .t-ff { background:linear-gradient(135deg,#047857,#022c22); }
@@ -91,7 +91,7 @@
     .flash-prices { display:flex; align-items:baseline; gap:6px; margin-bottom:7px; }
     .flash-new { font-size:15px; font-weight:900; color:var(--accent); font-family:'Outfit',sans-serif; }
     .flash-old { font-size:11.5px; color:#94a3b8; text-decoration:line-through; font-weight:700; }
-    .flash-bar { height:6px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-bottom:5px; }
+    .flash-bar { height:6px; background:#e6f3ec; border-radius:999px; overflow:hidden; margin-bottom:5px; }
     .flash-bar-fill { height:100%; background:linear-gradient(90deg,#065f46,#10b981); border-radius:999px; }
     .flash-meta { display:flex; justify-content:space-between; font-size:10px; font-weight:800; color:#dc2626; font-family:'Outfit',sans-serif; }
     .flash-sold { color:var(--muted); }
@@ -118,7 +118,7 @@
     .ord-card.st-done { border-left-color:#10b981; }
     .ord-card.st-fail { border-left-color:#ef4444; }
     .ord-row { display:flex; align-items:center; gap:12px; }
-    .ord-thumb { width:56px; height:56px; border-radius:12px; object-fit:cover; flex-shrink:0; background:#022c22; border:1px solid #e2e8f0; }
+    .ord-thumb { width:56px; height:56px; border-radius:12px; object-fit:cover; flex-shrink:0; background:#022c22; border:1px solid #d1fae5; }
     .ord-info { flex:1; min-width:0; }
     .ord-id { font-size:11px; font-weight:700; color:#94a3b8; font-family:'Outfit',monospace; }
     .ord-game { font-size:14px; font-weight:900; color:#0f172a; margin:2px 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -141,9 +141,9 @@
     .hist-chip { border:1px solid #bbf7d0; background:#f0fdf4; color:#064e3b; border-radius:999px; padding:5px 10px; font-size:11px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
     .hist-del { color:#64748b; font-weight:900; padding-left:2px; }
 
-    .pkg-card { background:#fff; border:1px solid #e2e8f0; border-radius:18px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 2px 8px rgba(6,95,70,.05); }
+    .pkg-card { background:#fff; border:1px solid #d1fae5; border-radius:18px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 2px 8px rgba(6,95,70,.05); }
     .pkg-card.in-cart { border:2px solid var(--accent); background:#f0fdf4; }
-    .pkg-thumb { width:100%; aspect-ratio:1/1; background:#f8fafc; overflow:hidden; }
+    .pkg-thumb { width:100%; aspect-ratio:1/1; background:#e6f3ec; overflow:hidden; }
     .pkg-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
     .pkg-foot { padding:10px; display:flex; flex-direction:column; gap:6px; }
     .pkg-name { font-size:12.5px; font-weight:800; }
@@ -152,13 +152,13 @@
     .add-btn { border:0; background:var(--accent-soft); color:#065f46; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:900; cursor:pointer; font-family:'Outfit',sans-serif; }
     .qty-ctrl { display:flex; align-items:center; gap:5px; }
     .qty-btn { border:0; background:var(--accent); color:#fff; width:22px; height:22px; border-radius:6px; font-weight:900; cursor:pointer; }
-    .promo-input { width:100%; padding:11px 13px; border-radius:11px; border:1px solid #bbf7d0; font-size:13.5px; background:#fff; font-family:inherit; outline:none; }
-    .promo-input:focus { border-color:var(--accent); }
+    .promo-input { width:100%; padding:11px 13px; border-radius:11px; border:1px solid #bbf7d0; font-size:13.5px; background:#f2f8f5; font-family:inherit; outline:none; }
+    .promo-input:focus { border-color:var(--accent); background:#fff; }
 
     .cart-bar { position:fixed; bottom:90px; left:16px; right:16px; max-width:480px; margin:0 auto; background:#022c22; color:#fff; border-radius:18px; padding:11px 15px; display:none; align-items:center; justify-content:space-between; gap:10px; z-index:25; box-shadow:0 8px 22px rgba(2,44,34,.32); border:1px solid rgba(52,211,153,.3); }
     .cart-bar button { border:0; background:#34d399; color:#022c22; font-weight:900; padding:10px 16px; border-radius:12px; cursor:pointer; font-family:'Outfit','Noto Sans Ethiopic',sans-serif; font-size:13px; }
 
-    .order-actions { display:flex; gap:8px; margin-top:10px; padding-top:10px; border-top:1px solid #f1f5f9; flex-wrap:wrap; align-items:center; }
+    .order-actions { display:flex; gap:8px; margin-top:10px; padding-top:10px; border-top:1px solid #e6f3ec; flex-wrap:wrap; align-items:center; }
     .delivered-banner { margin-top:10px; padding:8px 11px; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; border-radius:10px; font-size:12px; font-weight:800; }
     .checking-banner { margin-top:10px; padding:8px 11px; background:#fefce8; border:1px solid #fde68a; color:#92400e; border-radius:10px; font-size:12px; font-weight:800; }
     .btn-sm { border:0; border-radius:8px; padding:7px 12px; font-size:12px; font-weight:800; cursor:pointer; font-family:'Outfit',sans-serif; text-decoration:none; display:inline-block; }
@@ -167,7 +167,7 @@
 
     /* Clean Footer */
     .store-footer { margin-top:28px; padding:20px 16px; background:#fff; border:1px solid #d1fae5; border-radius:20px; }
-    .ft-top { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:14px; border-bottom:1px solid #f1f5f9; }
+    .ft-top { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:14px; border-bottom:1px solid #e6f3ec; }
     .ft-brand { display:flex; align-items:center; gap:10px; }
     .ft-brand img { width:38px; height:38px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); }
     .ft-brand b { display:block; font-size:14px; color:#064e3b; }
@@ -177,12 +177,12 @@
     .ft-top-btn { border:0; background:transparent; color:var(--accent); font-weight:800; font-size:11.5px; cursor:pointer; }
 
     .modal-overlay { position:fixed; inset:0; background:rgba(2,44,34,.68); backdrop-filter:blur(5px); display:none; align-items:center; justify-content:center; z-index:100; padding:16px; }
-    .modal-box { background:#fff; width:100%; max-width:390px; border-radius:22px; padding:22px 20px; text-align:center; box-shadow:0 20px 45px rgba(2,44,34,.28); animation:popIn .2s ease-out; max-height:92vh; overflow-y:auto; }
+    .modal-box { background:#f8fcfa; width:100%; max-width:390px; border-radius:22px; padding:22px 20px; text-align:center; border:1px solid #d1fae5; box-shadow:0 20px 45px rgba(2,44,34,.28); animation:popIn .2s ease-out; max-height:92vh; overflow-y:auto; }
     @keyframes popIn { from { transform:scale(.93); opacity:0; } to { transform:scale(1); opacity:1; } }
     .success-icon { width:62px; height:62px; margin:0 auto 12px; border-radius:50%; background:linear-gradient(135deg,#065f46,#10b981); color:#fff; font-size:32px; font-weight:900; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(16,185,129,.35); }
     .modal-box h2 { margin:0 0 6px; font-size:20px; color:#064e3b; }
     .modal-sub { margin:0 0 14px; font-size:13px; color:#475569; font-weight:600; }
-    .modal-details { background:#f4f9f7; border:1px solid #d1fae5; border-radius:14px; padding:12px 14px; margin-bottom:14px; text-align:left; }
+    .modal-details { background:#fff; border:1px solid #d1fae5; border-radius:14px; padding:12px 14px; margin-bottom:14px; text-align:left; }
     .modal-details div { display:flex; justify-content:space-between; gap:8px; padding:5px 0; font-size:13px; color:#475569; }
     .modal-details strong { color:#0f172a; text-align:right; }
     .modal-btn { width:100%; border:0; background:var(--accent); color:#fff; padding:12px; border-radius:12px; font-size:14.5px; font-weight:900; cursor:pointer; font-family:'Outfit','Noto Sans Ethiopic',sans-serif; }
@@ -191,7 +191,7 @@
     .ck-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
     .ck-head-title { font-weight:900; font-size:15px; color:#064e3b; font-family:'Outfit',sans-serif; }
     .ck-step-pill { font-size:11px; font-weight:800; color:var(--accent); background:var(--accent-soft); padding:4px 9px; border-radius:999px; }
-    .ck-close { border:0; background:#f1f5f9; color:#475569; width:28px; height:28px; border-radius:50%; font-weight:900; cursor:pointer; }
+    .ck-close { border:0; background:#e6f3ec; color:#064e3b; width:28px; height:28px; border-radius:50%; font-weight:900; cursor:pointer; }
     .ck-summary-card { background:linear-gradient(135deg,#022c22,#065f46); color:#fff; border-radius:14px; padding:12px 14px; text-align:left; margin-bottom:14px; }
     .ck-sum-top { display:flex; justify-content:space-between; align-items:center; font-weight:900; font-size:14px; margin-bottom:4px; }
     .ck-sum-items { font-size:12px; color:#d1fae5; line-height:1.4; }
@@ -414,7 +414,15 @@
     const TG_USER = tg?.initDataUnsafe?.user || null;
     if (TG_USER?.first_name) {
       const wEl = document.getElementById('heroWelcome');
-      if (wEl) wEl.textContent = 'WELCOME BACK, ' + TG_USER.first_name.toUpperCase();
+      if (wEl) wEl.textContent = 'WELCOME BACK, ' + String(TG_USER.first_name).toUpperCase();
+    }
+
+    function escText(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function syncTgBack(show) {
@@ -483,6 +491,18 @@
       return url.startsWith('http') ? url : (API_BASE + url);
     }
 
+    function getFlashDisplaySold(deal, index) {
+      const limit = Math.max(1, Number(deal.limit || 50));
+      const base = Math.max(0, Number(deal.sold || 0));
+      const presets = { ff_lvl_30: 14, ff_lvl_6: 8, pubg_60: 21, ff_110: 19 };
+      if (base > 0) return Math.min(limit, base);
+      if (presets[deal.id] !== undefined) return Math.min(limit, presets[deal.id]);
+      let h = 0;
+      const key = String(deal.id || index);
+      for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) % 1000;
+      return Math.min(limit, 6 + (h % 20) + (index % 4));
+    }
+
     function getAllHistory() {
       try { return JSON.parse(localStorage.getItem(HIST_KEY) || '{}'); } catch { return {}; }
     }
@@ -517,9 +537,9 @@
       if (!list.length) { box.innerHTML = ''; return; }
       box.innerHTML = list.map(x => {
         const label = x.name ? (x.name + ' • ' + x.id) : x.id;
-        const safeId = x.id.replace(/'/g, "\\'");
-        const safeName = (x.name || '').replace(/'/g, "\\'");
-        return `<span class="hist-chip" onclick="useSavedId('${safeId}','${safeName}')">${label} <span class="hist-del" onclick="removeIdHistory(event,'${safeId}')">×</span></span>`;
+        const safeId = String(x.id).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const safeName = String(x.name || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return `<span class="hist-chip" onclick="useSavedId('${safeId}','${safeName}')">${escText(label)} <span class="hist-del" onclick="removeIdHistory(event,'${safeId}')">×</span></span>`;
       }).join('');
     }
 
@@ -564,9 +584,9 @@
     function renderCardHtml(key, g) {
       const imgSrc = fullImgUrl(g.img);
       const thumbHtml = imgSrc
-        ? `<div class="thumb"><img src="${imgSrc}" alt="${g.title}" loading="lazy" /></div>`
-        : `<div class="thumb ${g.cls}">${g.title}</div>`;
-      return `<div class="card" onclick="openGame('${key}')">${thumbHtml}<div class="card-body"><div class="card-title">${g.title}</div><div class="card-sub">${g.sub}</div></div></div>`;
+        ? `<div class="thumb"><img src="${escText(imgSrc)}" alt="${escText(g.title)}" loading="lazy" /></div>`
+        : `<div class="thumb ${escText(g.cls || '')}">${escText(g.title)}</div>`;
+      return `<div class="card" onclick="openGame('${escText(key)}')">${thumbHtml}<div class="card-body"><div class="card-title">${escText(g.title)}</div><div class="card-sub">${escText(g.sub)}</div></div></div>`;
     }
 
     function renderHome() {
@@ -578,7 +598,7 @@
           g.group === sec.key && (!q || (g.title + ' ' + g.sub).toLowerCase().includes(q))
         );
         if (!entries.length) continue;
-        html += '<div class="sec-title">' + sec.title + '</div><div class="grid">' +
+        html += '<div class="sec-title">' + escText(sec.title) + '</div><div class="grid">' +
           entries.map(([key, g]) => renderCardHtml(key, g)).join('') + '</div>';
       }
       document.getElementById('homeGrid').innerHTML = html || '<div class="ord-card">ምንም አልተገኘም።</div>';
@@ -592,13 +612,13 @@
       document.getElementById('backBtn').style.display = 'inline-block';
       document.getElementById('topTitle').textContent = g.title;
       syncTgBack(true);
-      document.getElementById('gameHero').innerHTML = '<small>' + g.sub + '</small><h1>' + g.title + '</h1><p>የሚፈልጉትን Package መርጠው «ግዛ» ይጫኑ።</p>';
+      document.getElementById('gameHero').innerHTML = '<small>' + escText(g.sub) + '</small><h1>' + escText(g.title) + '</h1><p>የሚፈልጉትን Package መርጠው «ግዛ» ይጫኑ።</p>';
 
       const catTabs = document.getElementById('catTabs');
       if (g.categories.length > 1) {
         catTabs.style.display = 'flex';
         catTabs.innerHTML = '<button class="tab active" onclick="pickCat(\'all\', this)">ALL</button>' +
-          g.categories.map(c => `<button class="tab" onclick="pickCat('${c.key}', this)">${c.name}</button>`).join('');
+          g.categories.map(c => `<button class="tab" onclick="pickCat('${escText(c.key)}', this)">${escText(c.name)}</button>`).join('');
       } else {
         catTabs.style.display = 'none';
       }
@@ -618,14 +638,14 @@
       const cats = activeCatKey === 'all' ? g.categories : g.categories.filter(c => c.key === activeCatKey);
       const pkgImgSrc = fullImgUrl(g.pkgImg);
       document.getElementById('pkgContainer').innerHTML = cats.map(c => `
-        <div class="sec-title">${c.name}</div>
+        <div class="sec-title">${escText(c.name)}</div>
         <div class="grid">${c.items.map(p => {
           const qty = cart[p.id] || 0;
-          const imgHtml = pkgImgSrc ? `<div class="pkg-thumb"><img src="${pkgImgSrc}" alt="${p.label}" loading="lazy" /></div>` : '';
+          const imgHtml = pkgImgSrc ? `<div class="pkg-thumb"><img src="${escText(pkgImgSrc)}" alt="${escText(p.label)}" loading="lazy" /></div>` : '';
           const actionHtml = qty > 0
-            ? `<div class="qty-ctrl"><button class="qty-btn" onclick="changeQty('${p.id}', -1)">-</button><b>${qty}</b><button class="qty-btn" onclick="changeQty('${p.id}', 1)">+</button></div>`
-            : `<button class="add-btn" onclick="changeQty('${p.id}', 1)">+ ADD</button>`;
-          return `<div class="pkg-card ${qty > 0 ? 'in-cart' : ''}">${imgHtml}<div class="pkg-foot"><div class="pkg-name">${p.label}</div><div class="pkg-meta"><span class="price">${p.price} ETB</span>${actionHtml}</div></div></div>`;
+            ? `<div class="qty-ctrl"><button class="qty-btn" onclick="changeQty('${escText(p.id)}', -1)">-</button><b>${qty}</b><button class="qty-btn" onclick="changeQty('${escText(p.id)}', 1)">+</button></div>`
+            : `<button class="add-btn" onclick="changeQty('${escText(p.id)}', 1)">+ ADD</button>`;
+          return `<div class="pkg-card ${qty > 0 ? 'in-cart' : ''}">${imgHtml}<div class="pkg-foot"><div class="pkg-name">${escText(p.label)}</div><div class="pkg-meta"><span class="price">${escText(p.price)} ETB</span>${actionHtml}</div></div></div>`;
         }).join('')}</div>
       `).join('');
     }
@@ -670,7 +690,7 @@
       verifiedPlayer = null;
       document.getElementById('ckGameTitle').textContent = g.title;
       document.getElementById('ckTotalAmt').textContent = total + ' ETB';
-      document.getElementById('ckItemsList').innerHTML = lines.join('<br>');
+      document.getElementById('ckItemsList').innerHTML = lines.map(escText).join('<br>');
       document.getElementById('ckPrompt').textContent = (g.askFor || 'Player ID / Username') + ' ያስገቡ';
       document.getElementById('playerIdInput').placeholder = 'Enter ' + (g.askFor || 'Player ID / Username');
       document.getElementById('playerIdInput').value = '';
@@ -899,6 +919,8 @@
         const pillText = isDone ? '• Delivered' : (isFail ? '• ' + st : '• Pending');
         const thumbUrl = getOrderThumb(o);
         const gameTitle = o.service || o.product || 'Order';
+        const safeOrd = escText(o.orderId);
+        const safeUrl = escText(o.checkoutUrl || '');
 
         let bottomHtml = '';
         if (isDone) {
@@ -906,13 +928,13 @@
         } else if (!isFail && alreadyChecked) {
           bottomHtml = `
             <div class="checking-banner">⏳ ክፍያዎ እየተረጋገጠ ነው... እንደተላከ ራሱ Delivered ይላል።</div>
-            ${o.checkoutUrl && st === 'PENDING' ? `<div class="order-actions"><button class="btn-sm btn-soft" onclick="openPayLink('${o.orderId}','${o.checkoutUrl}')">Pay Now</button></div>` : ''}
+            ${o.checkoutUrl && st === 'PENDING' ? `<div class="order-actions"><button class="btn-sm btn-soft" onclick="openPayLink('${safeOrd}','${safeUrl}')">Pay Now</button></div>` : ''}
           `;
         } else if (!isFail) {
           bottomHtml = `
             <div class="order-actions">
-              ${o.checkoutUrl && st === 'PENDING' ? `<button class="btn-sm btn-soft" onclick="openPayLink('${o.orderId}','${o.checkoutUrl}')">Pay Now</button>` : ''}
-              ${hasPaidClick ? `<button class="btn-sm btn-green" onclick="checkOrder('${o.orderId}', this)">Check Status</button>` : ''}
+              ${o.checkoutUrl && st === 'PENDING' ? `<button class="btn-sm btn-soft" onclick="openPayLink('${safeOrd}','${safeUrl}')">Pay Now</button>` : ''}
+              ${hasPaidClick ? `<button class="btn-sm btn-green" onclick="checkOrder('${safeOrd}', this)">Check Status</button>` : ''}
             </div>
           `;
         }
@@ -920,15 +942,15 @@
         return `
           <div class="ord-card ${cardCls}">
             <div class="ord-row">
-              <img class="ord-thumb" src="${thumbUrl}" alt="" onerror="this.src='${API_BASE}/assets/logo.jpg'" />
+              <img class="ord-thumb" src="${escText(thumbUrl)}" alt="" onerror="this.src='${API_BASE}/assets/logo.jpg'" />
               <div class="ord-info">
-                <div class="ord-id">#${o.orderId}</div>
-                <div class="ord-game">${gameTitle}</div>
-                <div class="ord-pkg">${o.product} • ID: ${o.playerId}</div>
+                <div class="ord-id">#${safeOrd}</div>
+                <div class="ord-game">${escText(gameTitle)}</div>
+                <div class="ord-pkg">${escText(o.product)} • ID: ${escText(o.playerId)}</div>
               </div>
               <div class="ord-right">
-                <span class="status-pill ${pillCls}">${pillText}</span>
-                <span class="ord-price">${o.amount} ETB</span>
+                <span class="status-pill ${pillCls}">${escText(pillText)}</span>
+                <span class="ord-price">${escText(o.amount)} ETB</span>
               </div>
             </div>
             ${bottomHtml}
@@ -964,19 +986,19 @@
 
         const g = data.giveaway;
         if (g && g.active) {
-          const gwImg = g.img ? `<img class="gw-img" src="${fullImgUrl(g.img)}" alt="" />` : '';
+          const gwImg = g.img ? `<img class="gw-img" src="${escText(fullImgUrl(g.img))}" alt="" />` : '';
           document.getElementById('giveawayBox').innerHTML = `
             <div class="gw-card">
               <div class="gw-top">
                 <span class="gw-tag">🎁 FREE GIVEAWAY</span>
-                <span class="gw-stats">${g.winnersCount} winners • <span id="gwJoined">${g.joinedCount}</span> joined</span>
+                <span class="gw-stats">${escText(g.winnersCount)} winners • <span id="gwJoined">${escText(g.joinedCount)}</span> joined</span>
               </div>
               <div class="gw-body">
                 ${gwImg}
-                <div class="gw-title">${g.title} — ${g.game}</div>
+                <div class="gw-title">${escText(g.title)} — ${escText(g.game)}</div>
               </div>
               <div class="gw-foot">
-                <div class="gw-timer">⏱ <span data-ends="${g.endsAt}">${formatLeft(g.endsAt)}</span></div>
+                <div class="gw-timer">⏱ <span data-ends="${escText(g.endsAt)}">${formatLeft(g.endsAt)}</span></div>
                 <button class="gw-btn" onclick="document.getElementById('giveawayModal').style.display='flex'">Enter for free ↗</button>
               </div>
             </div>`;
@@ -988,22 +1010,24 @@
         if (deals.length) {
           document.getElementById('flashBox').innerHTML = `
             <div class="sec-title">⚡ FLASH DEALS</div>
-            <div class="flash-row">${deals.map(d => {
-              const pct = Math.min(100, Math.round((d.sold / Math.max(1, d.limit)) * 100));
-              const dImg = d.img ? `<img class="flash-img" src="${fullImgUrl(d.img)}" alt="${d.label}" loading="lazy" />` : '';
+            <div class="flash-row">${deals.map((d, idx) => {
+              const limit = Math.max(1, Number(d.limit || 50));
+              const sold = getFlashDisplaySold(d, idx);
+              const pct = Math.min(100, Math.round((sold / limit) * 100));
+              const dImg = d.img ? `<img class="flash-img" src="${escText(fullImgUrl(d.img))}" alt="${escText(d.label)}" loading="lazy" />` : '';
               return `
-                <div class="flash-card" onclick="openGame('${d.svcKey}')">
-                  <span class="flash-badge">${d.discountText}</span>
+                <div class="flash-card" onclick="openGame('${escText(d.svcKey)}')">
+                  <span class="flash-badge">${escText(d.discountText)}</span>
                   ${dImg}
                   <div class="flash-inner">
-                    <div class="flash-game">${d.game}</div>
-                    <div class="flash-name">${d.label}</div>
+                    <div class="flash-game">${escText(d.game)}</div>
+                    <div class="flash-name">${escText(d.label)}</div>
                     <div class="flash-prices">
-                      <span class="flash-new">${d.newPrice} ETB</span>
-                      <span class="flash-old">${d.oldPrice}</span>
+                      <span class="flash-new">${escText(d.newPrice)} ETB</span>
+                      <span class="flash-old">${escText(d.oldPrice)}</span>
                     </div>
                     <div class="flash-bar"><div class="flash-bar-fill" style="width:${pct}%"></div></div>
-                    <div class="flash-meta"><span class="flash-sold">${d.sold}/${d.limit}</span><span data-ends="${d.endsAt}">${formatLeft(d.endsAt)}</span></div>
+                    <div class="flash-meta"><span class="flash-sold">${sold}/${limit}</span><span data-ends="${escText(d.endsAt)}">${formatLeft(d.endsAt)}</span></div>
                   </div>
                 </div>`;
             }).join('')}</div>`;
@@ -1013,15 +1037,15 @@
 
         const a = data.announcement;
         if (a && a.active) {
-          const aImg = a.img ? `<img class="ann-img" src="${fullImgUrl(a.img)}" alt="Announcement" />` : '';
+          const aImg = a.img ? `<img class="ann-img" src="${escText(fullImgUrl(a.img))}" alt="Announcement" />` : '';
           document.getElementById('announceBox').innerHTML = `
             <div class="ann-card">
               ${aImg}
               <div class="ann-inner">
-                <span class="ann-badge">📢 ${a.badge}</span>
-                <h3 class="ann-title">${a.title}</h3>
-                <p class="ann-body">${a.body}</p>
-                ${a.btnUrl ? `<a class="ann-btn" href="${a.btnUrl}" target="_blank" rel="noopener">${a.btnText || 'Learn More'}</a>` : ''}
+                <span class="ann-badge">📢 ${escText(a.badge)}</span>
+                <h3 class="ann-title">${escText(a.title)}</h3>
+                <p class="ann-body">${escText(a.body)}</p>
+                ${a.btnUrl ? `<a class="ann-btn" href="${escText(a.btnUrl)}" target="_blank" rel="noopener">${escText(a.btnText || 'Learn More')}</a>` : ''}
               </div>
             </div>`;
         } else {
