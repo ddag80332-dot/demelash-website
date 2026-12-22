@@ -11,9 +11,29 @@
   <style>
     :root { --bg:#f2f8f5; --card:#fff; --ink:#0f172a; --muted:#64748b; --accent:#065f46; --accent-2:#10b981; --gold:#fbbf24; --accent-soft:#dcfce7; --border:#d1fae5; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:'Plus Jakarta Sans','Noto Sans Ethiopic',system-ui,sans-serif; background:var(--bg); color:var(--ink); padding-bottom:145px; -webkit-font-smoothing:antialiased; }
+    body { margin:0; font-family:'Plus Jakarta Sans','Noto Sans Ethiopic',system-ui,sans-serif; background:var(--bg); color:var(--ink); padding-bottom:145px; -webkit-font-smoothing:antialiased; position:relative; overflow-x:hidden; }
     h1, h2, .brand, .sec-title, .card-title, .tab, .nav button { font-family:'Outfit','Noto Sans Ethiopic',sans-serif; }
-    .topbar { position:sticky; top:0; z-index:20; background:rgba(242,248,245,.96); backdrop-filter:blur(10px); border-bottom:1px solid #d1fae5; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+
+    /* Animated Floating Game Logo Background */
+    #ambientBg {
+      position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+      opacity:.22;
+    }
+    .amb-icon {
+      position:absolute; border-radius:18px; object-fit:cover;
+      box-shadow:0 8px 24px rgba(6,95,70,.12);
+      border:1px solid rgba(16,185,129,.22);
+      animation:ambFloat var(--dur, 26s) ease-in-out infinite alternate;
+      will-change:transform;
+    }
+    @keyframes ambFloat {
+      0% { transform:translate3d(0, 0, 0) rotate(var(--rot, -6deg)) scale(1); }
+      50% { transform:translate3d(var(--dx, 18px), var(--dy, -26px), 0) rotate(calc(var(--rot, -6deg) + 8deg)) scale(1.04); }
+      100% { transform:translate3d(calc(var(--dx, 18px) * -0.7), var(--dy, -26px), 0) rotate(calc(var(--rot, -6deg) - 5deg)) scale(.98); }
+    }
+
+    .topbar, .wrap, .cart-bar, .nav-wrap, .modal-overlay, .toast { position:relative; z-index:1; }
+    .topbar { position:sticky; top:0; z-index:20; background:rgba(242,248,245,.94); backdrop-filter:blur(10px); border-bottom:1px solid #d1fae5; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
     .topbar-inner { width:100%; max-width:960px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:8px; }
     .brand { font-weight:900; color:var(--accent); font-size:16px; letter-spacing:.4px; display:flex; align-items:center; gap:8px; cursor:pointer; }
     .brand-logo { width:30px; height:30px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); box-shadow:0 0 8px rgba(16,185,129,.35); }
@@ -43,17 +63,17 @@
     .badges { display:flex; flex-wrap:wrap; gap:6px; }
     .badge { font-size:10.5px; font-weight:800; padding:5px 10px; border-radius:999px; background:rgba(255,255,255,.12); border:1px solid rgba(251,191,36,.35); color:#fef3c7; }
 
-    .search { width:100%; padding:13px 16px; border-radius:14px; border:1px solid #bbf7d0; background:#fff; font-size:14px; margin-bottom:12px; font-family:inherit; outline:none; }
-    .search:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(6,95,70,.12); }
+    .search { width:100%; padding:13px 16px; border-radius:14px; border:1px solid #bbf7d0; background:rgba(255,255,255,.94); font-size:14px; margin-bottom:12px; font-family:inherit; outline:none; }
+    .search:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(6,95,70,.12); background:#fff; }
     .tabs { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:10px; }
     .tabs::-webkit-scrollbar { display:none; }
-    .tab { border:1px solid #d1fae5; background:#fff; color:#334155; padding:8px 15px; border-radius:999px; font-size:12px; font-weight:800; white-space:nowrap; cursor:pointer; letter-spacing:.3px; }
+    .tab { border:1px solid #d1fae5; background:rgba(255,255,255,.94); color:#334155; padding:8px 15px; border-radius:999px; font-size:12px; font-weight:800; white-space:nowrap; cursor:pointer; letter-spacing:.3px; }
     .tab.active { background:var(--accent); color:#fff; border-color:var(--accent); box-shadow:0 4px 12px rgba(6,95,70,.22); }
     .sec-title { font-size:15.5px; font-weight:900; margin:18px 0 10px; text-transform:uppercase; color:#064e3b; letter-spacing:.6px; }
     .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
     @media (min-width: 720px) { .grid { grid-template-columns:repeat(4,1fr); gap:16px; } }
 
-    .card { background:var(--card); border:1px solid #d1fae5; border-radius:20px; overflow:hidden; cursor:pointer; box-shadow:0 3px 12px rgba(6,95,70,.06); display:flex; flex-direction:column; transition:transform .12s, box-shadow .15s; }
+    .card { background:rgba(255,255,255,.96); border:1px solid #d1fae5; border-radius:20px; overflow:hidden; cursor:pointer; box-shadow:0 3px 12px rgba(6,95,70,.06); display:flex; flex-direction:column; transition:transform .12s, box-shadow .15s; }
     .card:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(6,95,70,.12); }
     .thumb { width:100%; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; font-size:15px; text-align:center; overflow:hidden; background:#e6f3ec; }
     .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
@@ -82,7 +102,7 @@
     /* Flash Deals */
     .flash-row { display:flex; gap:12px; overflow-x:auto; padding-bottom:8px; margin-bottom:14px; }
     .flash-row::-webkit-scrollbar { display:none; }
-    .flash-card { min-width:182px; max-width:182px; background:#fff; border:1px solid #bbf7d0; border-radius:18px; overflow:hidden; position:relative; box-shadow:0 4px 14px rgba(6,95,70,.08); cursor:pointer; flex-shrink:0; }
+    .flash-card { min-width:182px; max-width:182px; background:rgba(255,255,255,.96); border:1px solid #bbf7d0; border-radius:18px; overflow:hidden; position:relative; box-shadow:0 4px 14px rgba(6,95,70,.08); cursor:pointer; flex-shrink:0; }
     .flash-img { width:100%; height:105px; object-fit:cover; display:block; background:#022c22; }
     .flash-inner { padding:10px 12px 12px; }
     .flash-badge { position:absolute; top:8px; left:8px; background:#dc2626; color:#fff; font-size:10px; font-weight:900; padding:3px 8px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
@@ -97,7 +117,7 @@
     .flash-sold { color:var(--muted); }
 
     /* Announcement */
-    .ann-card { background:#fff; border:1px solid #bbf7d0; border-radius:20px; overflow:hidden; margin-top:20px; box-shadow:0 4px 16px rgba(6,95,70,.06); }
+    .ann-card { background:rgba(255,255,255,.96); border:1px solid #bbf7d0; border-radius:20px; overflow:hidden; margin-top:20px; box-shadow:0 4px 16px rgba(6,95,70,.06); }
     .ann-img { width:100%; max-height:180px; object-fit:cover; display:block; }
     .ann-inner { padding:16px 18px 18px; }
     .ann-badge { display:inline-block; font-size:10px; font-weight:900; padding:4px 10px; border-radius:999px; background:var(--accent-soft); color:var(--accent); margin-bottom:8px; letter-spacing:.5px; }
@@ -111,7 +131,7 @@
     .ord-h1 { margin:2px 0 0; font-size:28px; font-weight:900; color:#022c22; line-height:1.1; }
     .ord-count { font-size:12.5px; font-weight:700; color:var(--muted); }
     .ord-card {
-      background:#fff; border:1px solid #d1fae5; border-left:4px solid #f59e0b;
+      background:rgba(255,255,255,.96); border:1px solid #d1fae5; border-left:4px solid #f59e0b;
       border-radius:16px; padding:12px; margin-bottom:12px;
       box-shadow:0 3px 12px rgba(6,95,70,.06);
     }
@@ -130,7 +150,7 @@
     .pill-pending { background:#fef3c7; color:#b45309; }
     .pill-fail { background:#fee2e2; color:#b91c1c; }
 
-    .id-box { background:#fff; border:1px solid #bbf7d0; border-radius:16px; padding:12px; margin-bottom:14px; }
+    .id-box { background:rgba(255,255,255,.96); border:1px solid #bbf7d0; border-radius:16px; padding:12px; margin-bottom:14px; }
     .id-row { display:flex; gap:8px; }
     .id-row input { flex:1; padding:10px 12px; border-radius:10px; border:1px solid #bbf7d0; font-size:13.5px; font-family:inherit; outline:none; }
     .check-btn { border:0; background:var(--accent); color:#fff; border-radius:10px; padding:0 15px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; font-family:'Outfit',sans-serif; }
@@ -141,7 +161,7 @@
     .hist-chip { border:1px solid #bbf7d0; background:#f0fdf4; color:#064e3b; border-radius:999px; padding:5px 10px; font-size:11px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
     .hist-del { color:#64748b; font-weight:900; padding-left:2px; }
 
-    .pkg-card { background:#fff; border:1px solid #d1fae5; border-radius:18px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 2px 8px rgba(6,95,70,.05); }
+    .pkg-card { background:rgba(255,255,255,.96); border:1px solid #d1fae5; border-radius:18px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 2px 8px rgba(6,95,70,.05); }
     .pkg-card.in-cart { border:2px solid var(--accent); background:#f0fdf4; }
     .pkg-thumb { width:100%; aspect-ratio:1/1; background:#e6f3ec; overflow:hidden; }
     .pkg-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
@@ -166,7 +186,7 @@
     .btn-soft { background:var(--accent-soft); color:#065f46; }
 
     /* Clean Footer */
-    .store-footer { margin-top:28px; padding:20px 16px; background:#fff; border:1px solid #d1fae5; border-radius:20px; }
+    .store-footer { margin-top:28px; padding:20px 16px; background:rgba(255,255,255,.96); border:1px solid #d1fae5; border-radius:20px; }
     .ft-top { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:14px; border-bottom:1px solid #e6f3ec; }
     .ft-brand { display:flex; align-items:center; gap:10px; }
     .ft-brand img { width:38px; height:38px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); }
@@ -206,6 +226,7 @@
   </style>
 </head>
 <body>
+  <div id="ambientBg" aria-hidden="true"></div>
   <div id="toast" class="toast"></div>
 
   <div class="topbar">
@@ -353,6 +374,10 @@
         <div><span>Amount</span><strong id="mAmount">—</strong></div>
         <div><span>Status</span><strong style="color:#065f46;">Delivered ✓</strong></div>
       </div>
+      <div id="mVoucherBox" style="display:none;margin-bottom:14px;text-align:left;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:10px 12px;">
+        <div style="font-size:11px;font-weight:800;color:#065f46;margin-bottom:6px;">VOUCHER CODE(S)</div>
+        <div id="mVoucherList"></div>
+      </div>
       <button class="modal-btn" onclick="closeCompleteModal()">እሺ (DONE)</button>
     </div>
   </div>
@@ -425,6 +450,34 @@
         .replace(/"/g, '&quot;');
     }
 
+    function initAmbientBackground() {
+      const box = document.getElementById('ambientBg');
+      if (!box) return;
+      const icons = [
+        '/assets/1797788958227.jpg',
+        '/assets/1797788825114.jpg',
+        '/assets/IMG_20261221_074020_158.jpg',
+        '/assets/Screenshot_20261221_073827_Telegram.jpg',
+        '/assets/IMG_20261221_073600_619.jpg',
+        '/assets/1797788946253.jpg',
+        '/assets/1797826837105.jpg'
+      ];
+      const spots = [
+        { left:'6%', top:'14%', size:62, rot:'-10deg', dx:'16px', dy:'-22px', dur:'24s' },
+        { left:'74%', top:'18%', size:54, rot:'12deg', dx:'-18px', dy:'-20px', dur:'28s' },
+        { left:'16%', top:'46%', size:50, rot:'8deg', dx:'20px', dy:'-24px', dur:'30s' },
+        { left:'80%', top:'52%', size:64, rot:'-8deg', dx:'-16px', dy:'-28px', dur:'26s' },
+        { left:'10%', top:'78%', size:58, rot:'-14deg', dx:'18px', dy:'-18px', dur:'29s' },
+        { left:'68%', top:'80%', size:52, rot:'9deg', dx:'-20px', dy:'-22px', dur:'25s' },
+        { left:'46%', top:'34%', size:46, rot:'-5deg', dx:'14px', dy:'-16px', dur:'32s' }
+      ];
+      box.innerHTML = spots.map((s, i) => `
+        <img class="amb-icon" src="${API_BASE}${icons[i % icons.length]}" alt="" loading="lazy"
+          style="left:${s.left};top:${s.top};width:${s.size}px;height:${s.size}px;--rot:${s.rot};--dx:${s.dx};--dy:${s.dy};--dur:${s.dur};" />
+      `).join('');
+    }
+    initAmbientBackground();
+
     function syncTgBack(show) {
       if (!tg?.BackButton) return;
       if (show) tg.BackButton.show(); else tg.BackButton.hide();
@@ -457,12 +510,37 @@
       window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3500);
     }
 
+    window.copyVoucherCode = (code) => {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      showToast('Voucher code copied: ' + code);
+    };
+
     function showCompleteModal(order) {
       if (!order) return;
       document.getElementById('mOrderId').textContent = order.orderId || '—';
       document.getElementById('mProduct').textContent = order.product || '—';
       document.getElementById('mPlayerId').textContent = order.playerId || '—';
       document.getElementById('mAmount').textContent = (order.amount || 0) + ' ETB';
+
+      const vBox = document.getElementById('mVoucherBox');
+      const vList = document.getElementById('mVoucherList');
+      const codes = Array.isArray(order.voucherCodes) ? order.voucherCodes : [];
+      if (vBox && vList && codes.length) {
+        vBox.style.display = 'block';
+        vList.innerHTML = codes.map((c) => {
+          const rawCode = String(c.code || c);
+          const safeCode = escText(rawCode);
+          const jsCode = rawCode.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+          return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;">
+            <code style="font-weight:800;color:#022c22;">${safeCode}</code>
+            <button class="btn-sm btn-green" onclick="copyVoucherCode('${jsCode}')">Copy</button>
+          </div>`;
+        }).join('');
+      } else if (vBox) {
+        vBox.style.display = 'none';
+      }
       document.getElementById('orderCompleteModal').style.display = 'flex';
     }
     window.closeCompleteModal = () => {
@@ -493,10 +571,10 @@
 
     function getFlashDisplaySold(deal, index) {
       const limit = Math.max(1, Number(deal.limit || 50));
-      const base = Math.max(0, Number(deal.sold || 0));
       const presets = { ff_lvl_30: 14, ff_lvl_6: 8, pubg_60: 21, ff_110: 19 };
-      if (base > 0) return Math.min(limit, base);
       if (presets[deal.id] !== undefined) return Math.min(limit, presets[deal.id]);
+      const base = Math.max(0, Number(deal.sold || 0));
+      if (base > 0 && base !== 8) return Math.min(limit, base);
       let h = 0;
       const key = String(deal.id || index);
       for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) % 1000;
@@ -828,12 +906,20 @@
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) { if (!silent) showToast(data.error || 'Order አልተገኘም።'); return; }
 
+        const mergedOrder = {
+          ...(data.order || {}),
+          orderId: data.order?.orderId || orderId,
+          status: data.status,
+          voucherCodes: data.order?.voucherCodes || []
+        };
+
         const list = getSavedOrders();
         let found = list.find(o => o.orderId === orderId);
         if (found) {
           found.status = data.status;
           if (data.order?.product) found.product = data.order.product;
           if (data.order?.service) found.service = data.order.service;
+          if (data.order?.voucherCodes) found.voucherCodes = data.order.voucherCodes;
           localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
         } else if (data.order) {
           saveLocalOrder({
@@ -842,6 +928,7 @@
             product: data.order.product,
             amount: data.order.amount,
             playerId: data.order.playerId,
+            voucherCodes: data.order.voucherCodes || [],
             status: data.status,
             checkoutUrl: ''
           });
@@ -852,7 +939,7 @@
 
         if (data.status === 'COMPLETED') {
           if (pollTimers[orderId]) { clearInterval(pollTimers[orderId]); delete pollTimers[orderId]; }
-          showCompleteModal(data.order || found);
+          showCompleteModal(mergedOrder);
         } else {
           if (!silent) showToast(data.message || ('Status: ' + data.status));
           startBackgroundPoll(orderId);
@@ -924,7 +1011,10 @@
 
         let bottomHtml = '';
         if (isDone) {
-          bottomHtml = '<div class="delivered-banner">✅ ትዕዛዝዎ በተሳካ ሁኔታ ተልኳል! (Delivered)</div>';
+          const vCodes = Array.isArray(o.voucherCodes) && o.voucherCodes.length
+            ? `<div style="margin-top:6px;">${o.voucherCodes.map(c => `<code style="margin-right:8px;">${escText(c.code || c)}</code>`).join('')}</div>`
+            : '';
+          bottomHtml = `<div class="delivered-banner">✅ ትዕዛዝዎ በተሳካ ሁኔታ ተልኳል! (Delivered)${vCodes}</div>`;
         } else if (!isFail && alreadyChecked) {
           bottomHtml = `
             <div class="checking-banner">⏳ ክፍያዎ እየተረጋገጠ ነው... እንደተላከ ራሱ Delivered ይላል።</div>
@@ -1094,6 +1184,7 @@
       };
     });
     document.getElementById('search').oninput = renderHome;
+    initAmbientBackground();
     loadCatalog();
     loadPromotions();
     handlePaymentReturn();
