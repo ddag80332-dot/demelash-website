@@ -18,110 +18,51 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@500;700;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg:#06120d;
-      --bg-2:#0b1d15;
-      --card:#0e2219;
-      --card-2:#132b20;
-      --ink:#ecfdf5;
-      --muted:#86a898;
-      --accent:#10b981;
-      --accent-2:#34d399;
-      --accent-dark:#065f46;
-      --gold:#fbbf24;
-      --accent-soft:rgba(16,185,129,.16);
-      --border:rgba(52,211,153,.2);
+      --bg:#06120d; --bg-2:#0b1d15; --card:#0e2219; --card-2:#132b20;
+      --ink:#ecfdf5; --muted:#86a898; --accent:#10b981; --accent-2:#34d399;
+      --gold:#fbbf24; --accent-soft:rgba(16,185,129,.16); --border:rgba(52,211,153,.2);
     }
     * { box-sizing:border-box; }
     body {
-      margin:0;
-      font-family:'Plus Jakarta Sans','Noto Sans Ethiopic',system-ui,sans-serif;
+      margin:0; font-family:'Plus Jakarta Sans','Noto Sans Ethiopic',system-ui,sans-serif;
       background:radial-gradient(circle at top right, rgba(16,185,129,.14), transparent 42%), var(--bg);
-      color:var(--ink);
-      padding-bottom:145px;
-      -webkit-font-smoothing:antialiased;
-      position:relative;
-      overflow-x:hidden;
+      color:var(--ink); padding-bottom:145px; -webkit-font-smoothing:antialiased; position:relative; overflow-x:hidden;
     }
     h1, h2, .brand, .sec-title, .card-title, .tab, .nav button { font-family:'Outfit','Noto Sans Ethiopic',sans-serif; }
 
-    /* Christmas Falling Snow (Dots + ❄) */
+    /* Snowfall */
     #snowLayer { position:fixed; inset:0; z-index:4; pointer-events:none; overflow:hidden; }
-    .snowflake {
-      position:absolute; top:-16px; border-radius:50%; background:#fff;
-      opacity:.72; filter:blur(.2px);
-      animation:snowFall linear infinite;
-    }
-    .snowflake.star {
-      background:transparent; border-radius:0; filter:none;
-      color:#e6fffa; font-size:12px; line-height:1;
-      text-shadow:0 0 6px rgba(255,255,255,.75);
-      opacity:.82;
-    }
-    @keyframes snowFall {
-      0% { transform:translate3d(0, -14px, 0) rotate(0deg); }
-      100% { transform:translate3d(var(--sway, 26px), 105vh, 0) rotate(180deg); }
-    }
+    .snowflake { position:absolute; top:-16px; border-radius:50%; background:#fff; opacity:.72; filter:blur(.2px); animation:snowFall linear infinite; }
+    .snowflake.star { background:transparent; border-radius:0; filter:none; color:#e6fffa; font-size:12px; line-height:1; text-shadow:0 0 6px rgba(255,255,255,.75); opacity:.82; }
+    @keyframes snowFall { 0% { transform:translate3d(0, -14px, 0) rotate(0deg); } 100% { transform:translate3d(var(--sway, 26px), 105vh, 0) rotate(180deg); } }
 
-    /* Draped Hanging Christmas Lights SVG */
-    .xmas-garland-svg {
-      position:absolute; top:0; left:0; width:100%; height:26px;
-      pointer-events:none; z-index:1; overflow:visible;
-    }
+    /* Draped Lights */
+    .xmas-garland-svg { position:absolute; top:0; left:0; width:100%; height:26px; pointer-events:none; z-index:1; overflow:visible; }
     .x-glow { animation:bulbTwinkle 2.4s ease-in-out infinite alternate; }
-    .x-glow.d2 { animation-delay:.7s; }
-    .x-glow.d3 { animation-delay:1.4s; }
-    @keyframes bulbTwinkle {
-      0% { opacity:.45; }
-      100% { opacity:1; }
-    }
+    .x-glow.d2 { animation-delay:.7s; } .x-glow.d3 { animation-delay:1.4s; }
+    @keyframes bulbTwinkle { 0% { opacity:.45; } 100% { opacity:1; } }
 
-    /* Santa Hat next to Brand Name */
-    .santa-hat {
-      width:18px; height:18px; display:inline-block; vertical-align:-2px;
-      margin-left:3px; flex-shrink:0;
-      filter:drop-shadow(0 1px 3px rgba(0,0,0,.45));
-    }
+    .santa-hat { width:18px; height:18px; display:inline-block; vertical-align:-2px; margin-left:3px; flex-shrink:0; filter:drop-shadow(0 1px 3px rgba(0,0,0,.45)); }
 
-    /* Unique Snow Drift on ALL Cards (FF, PUBG, Flash Deals, Packages) & Buttons */
+    /* Snow on Cards & Buttons */
     .card, .flash-card, .pkg-card { position:relative; }
     .card::after, .flash-card::after, .pkg-card::after {
-      content:''; position:absolute; top:0; right:0; width:64%; height:14px;
-      pointer-events:none; z-index:3;
+      content:''; position:absolute; top:0; right:0; width:64%; height:14px; pointer-events:none; z-index:3;
       background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 20' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' fill-opacity='0.9' d='M10,0 L120,0 L120,14 C108,16 98,6 84,11 C70,15 58,4 42,9 C28,13 18,4 10,0 Z'/%3E%3C/svg%3E");
-      background-size:100% 100%;
-      filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));
+      background-size:100% 100%; filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));
     }
     .signin-btn, .tab, .install-btn { position:relative; overflow:visible; }
     .signin-btn::before, .tab.active::before, .install-btn::before {
-      content:''; position:absolute; left:8px; right:8px; top:-5px; height:9px;
-      pointer-events:none;
+      content:''; position:absolute; left:8px; right:8px; top:-5px; height:9px; pointer-events:none;
       background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' d='M0,14 C16,3 34,15 54,7 C74,1 92,14 120,10 L120,18 L0,18 Z'/%3E%3C/svg%3E");
-      background-size:100% 100%;
-      filter:drop-shadow(0 1px 2px rgba(255,255,255,.35));
+      background-size:100% 100%; filter:drop-shadow(0 1px 2px rgba(255,255,255,.35));
     }
+    body.no-xmas #snowLayer, body.no-xmas .xmas-garland-svg, body.no-xmas .santa-hat,
+    body.no-xmas .card::after, body.no-xmas .flash-card::after, body.no-xmas .pkg-card::after,
+    body.no-xmas .signin-btn::before, body.no-xmas .tab.active::before, body.no-xmas .install-btn::before { display:none !important; }
 
-    body.no-xmas #snowLayer,
-    body.no-xmas .xmas-garland-svg,
-    body.no-xmas .santa-hat,
-    body.no-xmas .card::after,
-    body.no-xmas .flash-card::after,
-    body.no-xmas .pkg-card::after,
-    body.no-xmas .signin-btn::before,
-    body.no-xmas .tab.active::before,
-    body.no-xmas .install-btn::before { display:none !important; }
-
-    /* Animated Side-Drifting Game Logo Background (Subtle) */
-    #ambientBg {
-      position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
-      opacity:.06;
-    }
-    .amb-icon {
-      position:absolute; border-radius:18px; object-fit:cover;
-      box-shadow:0 8px 24px rgba(0,0,0,.45);
-      border:1px solid rgba(52,211,153,.22);
-      animation:ambSideDrift var(--dur, 34s) ease-in-out infinite alternate;
-      will-change:transform;
-    }
+    #ambientBg { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; opacity:.06; }
+    .amb-icon { position:absolute; border-radius:18px; object-fit:cover; box-shadow:0 8px 24px rgba(0,0,0,.45); border:1px solid rgba(52,211,153,.22); animation:ambSideDrift var(--dur, 34s) ease-in-out infinite alternate; will-change:transform; }
     @keyframes ambSideDrift {
       0% { transform:translate3d(0, 0, 0) rotate(var(--rot, -6deg)) scale(1); }
       50% { transform:translate3d(var(--drift-x, 42px), var(--dy, -9px), 0) rotate(calc(var(--rot, -6deg) + 5deg)) scale(1.03); }
@@ -130,115 +71,95 @@
 
     .topbar, .wrap, .cart-bar, .nav-wrap, .modal-overlay, .toast { position:relative; z-index:3; }
     .topbar {
-      position:sticky; top:0; z-index:25;
-      background:rgba(6,18,13,.92); backdrop-filter:blur(12px);
-      border-bottom:1px solid var(--border);
-      padding:16px 14px 10px; display:flex; align-items:center; justify-content:space-between; gap:8px;
-      overflow:hidden;
+      position:sticky; top:0; z-index:25; background:rgba(6,18,13,.92); backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--border); padding:16px 14px 10px; display:flex; align-items:center; justify-content:space-between; gap:8px; overflow:hidden;
     }
     .topbar-inner { width:100%; max-width:960px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:8px; position:relative; z-index:2; }
-    .brand { font-weight:900; color:#fff; font-size:15.5px; letter-spacing:.4px; display:flex; align-items:center; gap:8px; cursor:pointer; min-width:0; }
+    .brand { font-weight:900; color:#fff; font-size:15px; letter-spacing:.4px; display:flex; align-items:center; gap:8px; cursor:pointer; min-width:0; }
     .brand-logo { width:34px; height:34px; border-radius:10px; object-fit:cover; border:2px solid var(--accent); box-shadow:0 0 12px rgba(16,185,129,.45); flex-shrink:0; }
     .brand-txt { display:flex; flex-direction:column; line-height:1.1; }
     .brand-title-row { display:inline-flex; align-items:center; }
-    .brand-txt small { font-size:9px; color:var(--accent-2); letter-spacing:.9px; font-weight:700; margin-top:1px; }
+    .brand-txt small { font-size:8.5px; color:var(--accent-2); letter-spacing:.8px; font-weight:700; margin-top:1px; }
     .back-btn { border:1px solid var(--border); background:var(--card-2); color:var(--accent-2); border-radius:999px; padding:5px 10px; font-size:12px; font-weight:800; cursor:pointer; }
     .top-actions { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+    .lang-btn {
+      font-size:11px; font-weight:800; padding:7px 10px; border-radius:999px;
+      background:var(--card-2); color:#d1fae5; border:1px solid var(--border); cursor:pointer; font-family:'Outfit',sans-serif;
+    }
     .signin-btn {
-      font-size:12px; font-weight:800; padding:7px 13px; border-radius:999px;
+      font-size:11.5px; font-weight:800; padding:7px 11px; border-radius:999px;
       background:rgba(16,185,129,.14); color:#fff; border:1px solid rgba(52,211,153,.45);
-      cursor:pointer; display:inline-flex; align-items:center; gap:6px; font-family:'Outfit',sans-serif;
+      cursor:pointer; display:inline-flex; align-items:center; gap:5px; font-family:'Outfit',sans-serif;
     }
     .signin-btn.logged { background:rgba(16,185,129,.22); border-color:var(--accent-2); color:#d1fae5; }
     .signin-btn img { width:18px; height:18px; border-radius:50%; object-fit:cover; }
     .wrap { max-width:960px; margin:0 auto; padding:12px 14px; }
 
-    /* Auto-Sliding Banner Carousel */
-    .carousel-wrap { margin-bottom:14px; }
-    .carousel-track {
-      display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth;
-      border-radius:20px; border:1px solid var(--border);
-      box-shadow:0 10px 28px rgba(0,0,0,.38);
+    /* Trust Strip & Quick Track */
+    .trust-strip {
+      display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;
+      background:rgba(16,185,129,.08); border:1px solid var(--border); border-radius:12px;
+      padding:8px 12px; margin-bottom:12px; font-size:11px; font-weight:800; color:#a7f3d0;
     }
+    .quick-track {
+      display:none; align-items:center; justify-content:space-between; gap:10px;
+      background:rgba(245,158,11,.14); border:1px solid rgba(251,191,36,.4); border-radius:14px;
+      padding:10px 12px; margin-bottom:12px; cursor:pointer;
+    }
+    .quick-track b { font-size:12.5px; color:#fde68a; display:block; }
+    .quick-track small { font-size:11px; color:#fef3c7; }
+
+    /* Carousel */
+    .carousel-wrap { margin-bottom:12px; }
+    .carousel-track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; border-radius:20px; border:1px solid var(--border); box-shadow:0 10px 28px rgba(0,0,0,.38); }
     .carousel-track::-webkit-scrollbar { display:none; }
     .carousel-slide {
-      min-width:100%; scroll-snap-align:start; position:relative; cursor:pointer;
-      min-height:165px; display:flex; align-items:center; justify-content:space-between;
-      padding:18px; overflow:hidden;
-      background:radial-gradient(circle at 85% 20%, rgba(16,185,129,.32), transparent 50%),
-                 linear-gradient(135deg, #031f15 0%, #064e3b 55%, #047857 100%);
+      min-width:100%; scroll-snap-align:start; position:relative; cursor:pointer; min-height:160px;
+      display:flex; align-items:center; justify-content:space-between; padding:18px; overflow:hidden;
+      background:radial-gradient(circle at 85% 20%, rgba(16,185,129,.32), transparent 50%), linear-gradient(135deg, #031f15 0%, #064e3b 55%, #047857 100%);
     }
     .carousel-slide img.bg-banner { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.35; }
     .carousel-content { position:relative; z-index:2; max-width:68%; }
     .carousel-tag { display:inline-block; font-size:10px; font-weight:900; color:#022c22; background:var(--gold); padding:3px 9px; border-radius:999px; margin-bottom:7px; letter-spacing:.6px; }
-    .carousel-title { margin:0 0 5px; font-size:21px; font-weight:900; color:#fff; line-height:1.15; font-family:'Outfit','Noto Sans Ethiopic',sans-serif; }
-    .carousel-sub { margin:0; font-size:12.5px; color:#d1fae5; line-height:1.4; }
-    .carousel-art {
-      position:relative; z-index:2; width:74px; height:74px; border-radius:18px;
-      object-fit:cover; border:2px solid rgba(52,211,153,.55);
-      box-shadow:0 8px 20px rgba(0,0,0,.4); flex-shrink:0;
-    }
-    .carousel-dots { display:flex; justify-content:center; gap:6px; margin-top:10px; }
+    .carousel-title { margin:0 0 5px; font-size:20px; font-weight:900; color:#fff; line-height:1.15; font-family:'Outfit','Noto Sans Ethiopic',sans-serif; }
+    .carousel-sub { margin:0; font-size:12px; color:#d1fae5; line-height:1.4; }
+    .carousel-art { position:relative; z-index:2; width:72px; height:72px; border-radius:18px; object-fit:cover; border:2px solid rgba(52,211,153,.55); box-shadow:0 8px 20px rgba(0,0,0,.4); flex-shrink:0; }
+    .carousel-dots { display:flex; justify-content:center; gap:6px; margin-top:8px; }
     .c-dot { width:8px; height:8px; border-radius:999px; background:rgba(134,168,152,.35); border:0; padding:0; cursor:pointer; transition:all .2s; }
     .c-dot.active { width:24px; background:var(--accent-2); }
 
-    /* Unique Bottom-Placed Install App Card */
+    /* Install App Card */
     .install-card {
       display:flex; align-items:center; justify-content:space-between; gap:12px;
       background:linear-gradient(135deg, rgba(6,78,59,.45), rgba(14,34,25,.95));
-      border:1px solid rgba(52,211,153,.32); border-radius:18px;
-      padding:14px 16px; margin-top:22px;
-      box-shadow:0 8px 22px rgba(0,0,0,.32);
+      border:1px solid rgba(52,211,153,.32); border-radius:18px; padding:14px 16px; margin-top:22px; box-shadow:0 8px 22px rgba(0,0,0,.32);
     }
     .install-info b { display:block; font-size:14px; color:#fff; margin-bottom:2px; }
     .install-info small { font-size:11.5px; color:var(--muted); }
-    .install-btn {
-      border:0; background:linear-gradient(135deg,#059669,#34d399);
-      color:#022c22; font-weight:900; font-size:12px; padding:10px 15px; border-radius:12px;
-      cursor:pointer; white-space:nowrap; font-family:'Outfit',sans-serif;
-      box-shadow:0 4px 14px rgba(16,185,129,.35);
-    }
+    .install-btn { border:0; background:linear-gradient(135deg,#059669,#34d399); color:#022c22; font-weight:900; font-size:12px; padding:10px 15px; border-radius:12px; cursor:pointer; white-space:nowrap; font-family:'Outfit',sans-serif; box-shadow:0 4px 14px rgba(16,185,129,.35); }
 
-    .hero {
-      background: radial-gradient(circle at 85% 20%, rgba(16,185,129,.28), transparent 45%),
-                  linear-gradient(135deg, #031a12 0%, #064e3b 60%, #047857 100%);
-      color:#fff; border-radius:20px; padding:18px; margin-bottom:14px;
-      border:1px solid rgba(52,211,153,.32);
-      box-shadow:0 10px 28px rgba(0,0,0,.35);
-      position:relative; overflow:hidden;
-    }
+    .hero { background: radial-gradient(circle at 85% 20%, rgba(16,185,129,.28), transparent 45%), linear-gradient(135deg, #031a12 0%, #064e3b 60%, #047857 100%); color:#fff; border-radius:20px; padding:18px; margin-bottom:14px; border:1px solid rgba(52,211,153,.32); box-shadow:0 10px 28px rgba(0,0,0,.35); position:relative; overflow:hidden; }
     .hero small { color:var(--gold); letter-spacing:1.3px; font-weight:900; font-size:10.5px; display:block; }
     .hero h1 { margin:4px 0 6px; font-size:22px; font-weight:900; color:#fff; }
     .hero p { margin:0; color:#d1fae5; font-size:13px; line-height:1.45; }
 
-    .search {
-      width:100%; padding:13px 16px; border-radius:14px;
-      border:1px solid var(--border); background:var(--card); color:var(--ink);
-      font-size:14px; margin-bottom:12px; font-family:inherit; outline:none;
-    }
+    .search { width:100%; padding:13px 16px; border-radius:14px; border:1px solid var(--border); background:var(--card); color:var(--ink); font-size:14px; margin-bottom:12px; font-family:inherit; outline:none; }
     .search::placeholder { color:var(--muted); }
     .search:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(16,185,129,.18); }
 
     .tabs { display:flex; gap:8px; overflow-x:auto; padding:6px 0 6px; margin-bottom:10px; }
     .tabs::-webkit-scrollbar { display:none; }
-    .tab {
-      border:1px solid var(--border); background:var(--card); color:#a7c4b5;
-      padding:8px 15px; border-radius:999px; font-size:12px; font-weight:800;
-      white-space:nowrap; cursor:pointer; letter-spacing:.3px;
-    }
+    .tab { border:1px solid var(--border); background:var(--card); color:#a7c4b5; padding:8px 15px; border-radius:999px; font-size:12px; font-weight:800; white-space:nowrap; cursor:pointer; letter-spacing:.3px; }
     .tab.active { background:var(--accent); color:#022c22; border-color:var(--accent-2); box-shadow:0 4px 14px rgba(16,185,129,.3); }
     .sec-title { font-size:15.5px; font-weight:900; margin:18px 0 10px; text-transform:uppercase; color:var(--accent-2); letter-spacing:.7px; display:flex; align-items:center; gap:8px; }
     .live-dot { width:8px; height:8px; border-radius:50%; background:#ef4444; box-shadow:0 0 8px #ef4444; display:inline-block; animation:livePulse 1.4s infinite; }
+    .online-dot { width:8px; height:8px; border-radius:50%; background:#34d399; box-shadow:0 0 8px #34d399; display:inline-block; animation:livePulse 1.6s infinite; }
     @keyframes livePulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:.4;transform:scale(.8);} }
 
     .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
     @media (min-width: 720px) { .grid { grid-template-columns:repeat(4,1fr); gap:16px; } }
 
-    .card {
-      background:var(--card); border:1px solid var(--border); border-radius:20px;
-      overflow:hidden; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.28);
-      display:flex; flex-direction:column; transition:transform .14s, border-color .15s;
-    }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:20px; overflow:hidden; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.28); display:flex; flex-direction:column; transition:transform .14s, border-color .15s; }
     .card:hover { transform:translateY(-2px); border-color:var(--accent-2); }
     .thumb { width:100%; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; font-size:15px; text-align:center; overflow:hidden; background:#091811; }
     .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
@@ -246,7 +167,31 @@
     .card-title { font-size:13px; font-weight:800; color:#fff; text-transform:uppercase; }
     .card-sub { font-size:10px; font-weight:700; color:var(--accent-2); margin-top:3px; letter-spacing:.6px; }
 
-    /* Giveaway Banner */
+    /* Popular Badge on Packages */
+    .pop-badge { position:absolute; top:8px; left:8px; z-index:4; background:linear-gradient(135deg,#f59e0b,#ef4444); color:#fff; font-size:9.5px; font-weight:900; padding:3px 7px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,.4); }
+
+    /* Account & Referral View */
+    .acc-profile { display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--border); border-radius:18px; padding:14px; margin-bottom:14px; }
+    .acc-avatar { width:52px; height:52px; border-radius:14px; object-fit:cover; border:2px solid var(--accent); background:var(--card-2); display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0; }
+    .acc-meta b { display:block; font-size:16px; color:#fff; }
+    .acc-meta small { font-size:12px; color:var(--muted); }
+    .ref-card { background:linear-gradient(135deg, rgba(6,78,59,.55), var(--card)); border:1px solid rgba(52,211,153,.35); border-radius:20px; padding:16px; margin-bottom:16px; box-shadow:0 8px 24px rgba(0,0,0,.32); }
+    .ref-tag { font-size:10.5px; font-weight:900; letter-spacing:1.2px; color:var(--accent-2); text-transform:uppercase; }
+    .ref-title { margin:4px 0 4px; font-size:19px; font-weight:900; color:#fff; }
+    .ref-sub { margin:0 0 12px; font-size:12px; color:#a7c4b5; line-height:1.45; }
+    .ref-stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+    .ref-stat { background:rgba(6,18,13,.65); border:1px solid var(--border); border-radius:14px; padding:12px; text-align:center; }
+    .ref-stat b { display:block; font-size:18px; color:#fff; font-family:'Outfit',sans-serif; }
+    .ref-stat small { font-size:11px; color:var(--muted); font-weight:700; }
+    .ref-btn { width:100%; border:0; background:linear-gradient(135deg,#059669,#34d399); color:#022c22; padding:12px; border-radius:12px; font-size:13.5px; font-weight:900; cursor:pointer; font-family:'Outfit',sans-serif; }
+
+    .acc-menu { background:var(--card); border:1px solid var(--border); border-radius:18px; overflow:hidden; margin-bottom:14px; }
+    .acc-item { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px; border-bottom:1px solid var(--border); cursor:pointer; text-decoration:none; color:#fff; font-weight:700; font-size:13.5px; }
+    .acc-item:last-child { border-bottom:0; }
+    .acc-item-l { display:flex; align-items:center; gap:10px; }
+    .acc-badge-247 { font-size:10px; font-weight:900; padding:3px 8px; border-radius:999px; background:rgba(16,185,129,.2); color:#34d399; display:inline-flex; align-items:center; gap:5px; }
+
+    /* Giveaway, Flash, Announcement, Orders, Modals */
     .gw-card { background:linear-gradient(135deg,#052e1f,#065f46); color:#fff; border-radius:20px; padding:16px; margin-bottom:14px; border:1px solid rgba(251,191,36,.42); box-shadow:0 8px 22px rgba(0,0,0,.35); }
     .gw-top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
     .gw-tag { font-size:10px; font-weight:900; padding:4px 9px; border-radius:999px; background:var(--gold); color:#022c22; letter-spacing:.5px; }
@@ -258,7 +203,6 @@
     .gw-timer { font-size:13px; font-weight:900; color:#fde68a; font-family:'Outfit',sans-serif; }
     .gw-btn { border:0; background:#fff; color:#022c22; padding:9px 15px; border-radius:999px; font-size:12px; font-weight:900; cursor:pointer; font-family:'Outfit',sans-serif; }
 
-    /* Flash Deals */
     .flash-row { display:flex; gap:12px; overflow-x:auto; padding-bottom:8px; margin-bottom:14px; }
     .flash-row::-webkit-scrollbar { display:none; }
     .flash-card { min-width:182px; max-width:182px; background:var(--card); border:1px solid var(--border); border-radius:18px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.3); cursor:pointer; flex-shrink:0; }
@@ -275,7 +219,6 @@
     .flash-meta { display:flex; justify-content:space-between; font-size:10px; font-weight:800; color:#f87171; font-family:'Outfit',sans-serif; }
     .flash-sold { color:var(--muted); }
 
-    /* Announcement */
     .ann-card { background:var(--card); border:1px solid var(--border); border-radius:20px; overflow:hidden; margin-top:20px; box-shadow:0 6px 20px rgba(0,0,0,.3); }
     .ann-img { width:100%; max-height:180px; object-fit:cover; display:block; }
     .ann-inner { padding:16px 18px 18px; }
@@ -284,18 +227,12 @@
     .ann-body { font-size:13px; color:#a7c4b5; line-height:1.5; margin:0 0 12px; }
     .ann-btn { display:inline-block; background:var(--accent); color:#022c22; text-decoration:none; padding:9px 15px; border-radius:10px; font-size:12px; font-weight:900; font-family:'Outfit',sans-serif; }
 
-    /* Orders View */
     .ord-header { display:flex; align-items:flex-end; justify-content:space-between; margin:6px 0 14px; }
     .ord-crumb { font-size:10.5px; font-weight:900; letter-spacing:1.4px; color:var(--accent-2); text-transform:uppercase; }
     .ord-h1 { margin:2px 0 0; font-size:28px; font-weight:900; color:#fff; line-height:1.1; }
     .ord-count { font-size:12.5px; font-weight:700; color:var(--muted); }
-    .ord-card {
-      background:var(--card); border:1px solid var(--border); border-left:4px solid #f59e0b;
-      border-radius:16px; padding:12px; margin-bottom:12px;
-      box-shadow:0 4px 16px rgba(0,0,0,.28);
-    }
-    .ord-card.st-done { border-left-color:#10b981; }
-    .ord-card.st-fail { border-left-color:#ef4444; }
+    .ord-card { background:var(--card); border:1px solid var(--border); border-left:4px solid #f59e0b; border-radius:16px; padding:12px; margin-bottom:12px; box-shadow:0 4px 16px rgba(0,0,0,.28); }
+    .ord-card.st-done { border-left-color:#10b981; } .ord-card.st-fail { border-left-color:#ef4444; }
     .ord-row { display:flex; align-items:center; gap:12px; }
     .ord-thumb { width:56px; height:56px; border-radius:12px; object-fit:cover; flex-shrink:0; background:#022c22; border:1px solid var(--border); }
     .ord-info { flex:1; min-width:0; }
@@ -314,8 +251,7 @@
     .id-row input { flex:1; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:#fff; font-size:13.5px; font-family:inherit; outline:none; }
     .check-btn { border:0; background:var(--accent); color:#022c22; border-radius:10px; padding:0 15px; font-size:12px; font-weight:900; cursor:pointer; white-space:nowrap; font-family:'Outfit',sans-serif; }
     .id-status { margin-top:8px; font-size:12px; font-weight:700; color:var(--muted); text-align:left; }
-    .id-status.ok { color:#34d399; }
-    .id-status.err { color:#f87171; }
+    .id-status.ok { color:#34d399; } .id-status.err { color:#f87171; }
     .id-hist { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
     .hist-chip { border:1px solid var(--border); background:var(--card-2); color:#d1fae5; border-radius:999px; padding:5px 10px; font-size:11px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
     .hist-del { color:var(--muted); font-weight:900; padding-left:2px; }
@@ -341,8 +277,7 @@
     .delivered-banner { margin-top:10px; padding:8px 11px; background:rgba(16,185,129,.16); border:1px solid rgba(52,211,153,.35); color:#34d399; border-radius:10px; font-size:12px; font-weight:800; }
     .checking-banner { margin-top:10px; padding:8px 11px; background:rgba(245,158,11,.14); border:1px solid rgba(251,191,36,.35); color:#fde68a; border-radius:10px; font-size:12px; font-weight:800; }
     .btn-sm { border:0; border-radius:8px; padding:7px 12px; font-size:12px; font-weight:800; cursor:pointer; font-family:'Outfit',sans-serif; text-decoration:none; display:inline-block; }
-    .btn-green { background:var(--accent); color:#022c22; }
-    .btn-soft { background:var(--accent-soft); color:var(--accent-2); }
+    .btn-green { background:var(--accent); color:#022c22; } .btn-soft { background:var(--accent-soft); color:var(--accent-2); }
 
     .store-footer { margin-top:20px; padding:20px 16px; background:var(--card); border:1px solid var(--border); border-radius:20px; }
     .ft-top { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:14px; border-bottom:1px solid var(--border); }
@@ -382,8 +317,7 @@
       position:relative; pointer-events:auto; width:100%; max-width:460px;
       background:rgba(11,29,21,.95); backdrop-filter:blur(14px);
       border:1px solid var(--border); border-radius:26px; padding:6px 8px;
-      display:grid; grid-template-columns:repeat(4,1fr); gap:4px;
-      box-shadow:0 12px 30px rgba(0,0,0,.55);
+      display:grid; grid-template-columns:repeat(4,1fr); gap:4px; box-shadow:0 12px 30px rgba(0,0,0,.55);
     }
     .nav button { border:0; background:transparent; border-radius:20px; padding:7px 4px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:10px; font-weight:800; color:var(--muted); cursor:pointer; transition:background .15s, color .15s; letter-spacing:.3px; }
     .nav button svg { width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
@@ -396,7 +330,6 @@
   <div id="toast" class="toast"></div>
 
   <div class="topbar">
-    <!-- Draped Hanging Christmas Lights -->
     <svg class="xmas-garland-svg" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0,2 Q55,20 115,4 Q195,22 285,4 Q345,20 400,2" fill="none" stroke="rgba(52,211,153,0.35)" stroke-width="1.3"/>
       <circle class="x-glow" cx="35" cy="11" r="3" fill="#fbbf24"/>
@@ -425,21 +358,36 @@
         </div>
       </div>
       <div class="top-actions">
+        <button id="langBtn" class="lang-btn" onclick="toggleLang()">🌐 EN</button>
         <button id="signInBtn" class="signin-btn" onclick="openAuthModal()">Sign In</button>
       </div>
     </div>
   </div>
 
+  <!-- HOME VIEW -->
   <div class="wrap" id="homeView">
-    <!-- Auto-Sliding Banner Carousel -->
+    <div id="quickTrackBar" class="quick-track" onclick="switchView('orders')">
+      <div>
+        <b id="qtTitle">⏳ Pending Order</b>
+        <small id="qtSub">Tap to check status</small>
+      </div>
+      <span class="btn-sm btn-green" data-i18n="track">TRACK →</span>
+    </div>
+
     <div class="carousel-wrap">
       <div id="bannerTrack" class="carousel-track"></div>
       <div id="bannerDots" class="carousel-dots"></div>
     </div>
 
+    <div class="trust-strip">
+      <span>⚡ <span data-i18n="t_auto">30s Auto Delivery</span></span>
+      <span>🛡️ <span data-i18n="t_ver">Verified Reseller</span></span>
+      <span><span class="online-dot"></span> 24/7 Support</span>
+    </div>
+
     <input id="search" class="search" placeholder="Search games, gift cards..." />
     <div class="tabs" id="tabs">
-      <button class="tab active" data-tab="all">ALL</button>
+      <button class="tab active" data-tab="all" data-i18n="tab_all">ALL</button>
       <button class="tab" data-tab="topup">TOP UP</button>
       <button class="tab" data-tab="tg">TELEGRAM PREMIUM &amp; STARS</button>
       <button class="tab" data-tab="manual">MANUAL TOP-UP</button>
@@ -450,13 +398,12 @@
     <div id="homeGrid">Loading services...</div>
     <div id="announceBox"></div>
 
-    <!-- Unique Install App Card (Placed neatly above Footer) -->
     <div class="install-card" id="installBar">
       <div class="install-info">
         <b>📲 ደመላሽ TOP UP App</b>
-        <small>በፍጥነት ለመግዛት ስልክዎ ላይ እንደ App ይጫኑት</small>
+        <small data-i18n="install_sub">በፍጥነት ለመግዛት ስልክዎ ላይ እንደ App ይጫኑት</small>
       </div>
-      <button class="install-btn" onclick="triggerInstallApp()">↓ Install App</button>
+      <button class="install-btn" onclick="triggerInstallApp()" data-i18n="install_btn">↓ Install App</button>
     </div>
 
     <div class="store-footer">
@@ -465,7 +412,7 @@
           <img src="https://freefire-bot-19vi.onrender.com/assets/logo.jpg" alt="Logo" onerror="this.style.display='none'" />
           <div>
             <b>ደመላሽ TOP UP</b>
-            <small>INDEPENDENT RESELLER • ETHIOPIA</small>
+            <small>24/7 SUPPORT • ETHIOPIA</small>
           </div>
         </div>
         <a class="ft-tg" href="https://t.me/MRPROFF13" target="_blank" rel="noopener">✈ @MRPROFF13</a>
@@ -480,18 +427,19 @@
     </div>
   </div>
 
+  <!-- GAME VIEW -->
   <div class="wrap" id="gameView" style="display:none">
     <div class="hero" id="gameHero"></div>
     <div id="catTabs" class="tabs" style="display:none"></div>
     <div id="pkgContainer"></div>
   </div>
 
-  <!-- Orders View -->
+  <!-- ORDERS VIEW -->
   <div class="wrap" id="ordersView" style="display:none">
     <div class="ord-header">
       <div>
         <div class="ord-crumb">DEMELASH / ORDERS</div>
-        <h1 class="ord-h1">Orders</h1>
+        <h1 class="ord-h1" data-i18n="orders_title">Orders</h1>
       </div>
       <span id="ordersCount" class="ord-count">0 shown</span>
     </div>
@@ -511,29 +459,67 @@
     </div>
 
     <div id="ordersList"></div>
-
-    <div class="store-footer">
-      <div class="ft-top">
-        <div class="ft-brand">
-          <img src="https://freefire-bot-19vi.onrender.com/assets/logo.jpg" alt="Logo" onerror="this.style.display='none'" />
-          <div>
-            <b>ደመላሽ TOP UP</b>
-            <small>INDEPENDENT RESELLER • ETHIOPIA</small>
-          </div>
-        </div>
-        <a class="ft-tg" href="https://t.me/MRPROFF13" target="_blank" rel="noopener">✈ @MRPROFF13</a>
-      </div>
-      <div class="ft-bottom">
-        <span>© 2026 ደመላሽ TOP UP</span>
-        <button class="ft-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button>
-      </div>
-      <div class="ft-disclaimer">
-        Independent third-party digital top-up reseller. Not affiliated with Garena, Krafton, ByteDance, or Telegram.
-      </div>
-    </div>
   </div>
 
-  <!-- Telegram Account / Sign In Modal -->
+  <!-- ACCOUNT & REFERRAL VIEW -->
+  <div class="wrap" id="accountView" style="display:none">
+    <div class="ord-header">
+      <div>
+        <div class="ord-crumb">DEMELASH / ACCOUNT</div>
+        <h1 class="ord-h1" data-i18n="acc_title">Account</h1>
+      </div>
+    </div>
+
+    <div class="acc-profile" id="accProfileBox">
+      <div class="acc-avatar" id="accAvatar">👤</div>
+      <div class="acc-meta" style="flex:1;">
+        <b id="accName">Guest User</b>
+        <small id="accSub" data-i18n="acc_guest_sub">Sign in with Telegram to earn 3 ETB per invite</small>
+      </div>
+      <button id="accSignBtn" class="btn-sm btn-green" onclick="openAuthModal()">Sign In</button>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-tag">INVITE &amp; EARN</div>
+      <h2 class="ref-title" data-i18n="ref_title">በእያንዳንዱ ሰው 3 ብር ያግኙ!</h2>
+      <p class="ref-sub" data-i18n="ref_sub">የእርስዎን ሊንክ ለጓደኛዎ ይላኩ። በሊንክዎ ገብተው የመጀመሪያውን ትዕዛዝ ሲገዙ 3 ETB ይቆጠርልዎታል (Fake አካውንት አይቆጠርም)።</p>
+      <div class="ref-stats">
+        <div class="ref-stat">
+          <b id="refInvited">0</b>
+          <small data-i18n="ref_inv_lbl">Invited</small>
+        </div>
+        <div class="ref-stat">
+          <b id="refEarned" style="color:var(--accent-2);">0 ETB</b>
+          <small data-i18n="ref_earn_lbl">Earned (ETB)</small>
+        </div>
+      </div>
+      <button class="ref-btn" onclick="copyReferralLink()" data-i18n="ref_btn">↗ Share &amp; Copy Invite Link</button>
+    </div>
+
+    <div class="sec-title" style="margin-top:10px;" data-i18n="acc_help">ACCOUNT &amp; HELP</div>
+    <div class="acc-menu">
+      <div class="acc-item" onclick="toggleLang()">
+        <div class="acc-item-l"><span>🌐</span><span id="accLangLabel">Language • አማርኛ</span></div>
+        <span style="color:var(--muted);">›</span>
+      </div>
+      <div class="acc-item" onclick="switchView('orders')">
+        <div class="acc-item-l"><span>📦</span><span data-i18n="order_hist">Order History</span></div>
+        <span style="color:var(--muted);">›</span>
+      </div>
+      <a class="acc-item" href="https://t.me/DEMELASH_F1" target="_blank" rel="noopener">
+        <div class="acc-item-l"><span>💬</span><span data-i18n="cust_sup">Customer Support</span></div>
+        <span class="acc-badge-247"><span class="online-dot"></span> 24/7 ONLINE</span>
+      </a>
+      <a class="acc-item" href="https://t.me/MRPROFF13" target="_blank" rel="noopener">
+        <div class="acc-item-l"><span>✈️</span><span>Telegram Channel (@MRPROFF13)</span></div>
+        <span style="color:var(--muted);">›</span>
+      </a>
+    </div>
+
+    <button id="accLogoutBtn" class="btn-sm btn-soft" style="width:100%;padding:12px;display:none;" onclick="logoutTelegram()">Sign Out</button>
+  </div>
+
+  <!-- Telegram Sign In Modal -->
   <div id="authModal" class="modal-overlay">
     <div class="modal-box" style="text-align:left;">
       <div class="ck-head">
@@ -542,11 +528,8 @@
       </div>
       <div id="authLoggedOut">
         <h2 style="font-size:18px;margin-bottom:6px;">Connect with Telegram</h2>
-        <p class="modal-sub" style="margin-bottom:14px;">ትዕዛዞችዎን በአንድ ቦታ ለማየት እና የ Telegram ማሳወቂያ ለማግኘት በ Telegram ይግቡ።</p>
+        <p class="modal-sub" style="margin-bottom:14px;">ትዕዛዞችዎን በአንድ ቦታ ለማየት እና Referral ሊንክ ለማግኘት በ Telegram ይግቡ።</p>
         <div id="tgLoginWidgetBox" style="display:flex;justify-content:center;padding:10px 0;"></div>
-        <p style="font-size:11.5px;color:var(--muted);line-height:1.45;margin:10px 0 0;">
-          To see existing bot orders and receive instant delivery alerts on Telegram, connect your Telegram account above.
-        </p>
       </div>
       <div id="authLoggedIn" style="display:none;">
         <div class="modal-details">
@@ -567,7 +550,6 @@
         <span id="ckStepNum" class="ck-step-pill">1 / 2</span>
         <button class="ck-close" onclick="closeCheckoutModal()">✕</button>
       </div>
-
       <div class="ck-summary-card">
         <div class="ck-sum-top">
           <span id="ckGameTitle">—</span>
@@ -575,7 +557,6 @@
         </div>
         <div id="ckItemsList" class="ck-sum-items"></div>
       </div>
-
       <div id="ckStep1">
         <h2 style="text-align:left;font-size:17px;">Enter Account ID</h2>
         <p id="ckPrompt" class="modal-sub" style="text-align:left;margin-bottom:10px;">Player ID / Username ያስገቡ</p>
@@ -584,7 +565,6 @@
         <div id="idHistory" class="id-hist" style="margin-bottom:14px;"></div>
         <button id="ckNextBtn" class="modal-btn" onclick="verifyAndNext()">CHECK &amp; CONTINUE →</button>
       </div>
-
       <div id="ckStep2" style="display:none;">
         <h2 style="text-align:left;font-size:18px;">Confirm checkout</h2>
         <p class="modal-sub" style="text-align:left;margin-bottom:12px;">ከመክፈልዎ በፊት አካውንቱ ትክክል መሆኑን ያረጋግጡ።</p>
@@ -642,23 +622,24 @@
     <button id="checkoutBtn" onclick="openCheckoutModal()">ግዛ (PAY NOW)</button>
   </div>
 
+  <!-- Bottom Nav: HOME | ORDERS | 24/7 HELP | ACCOUNT -->
   <div class="nav-wrap">
     <div class="nav">
       <button id="nav-home" class="active" onclick="switchView('home')">
         <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
-        <span>HOME</span>
+        <span data-i18n="nav_home">HOME</span>
       </button>
       <button id="nav-orders" onclick="switchView('orders')">
         <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
-        <span>ORDERS</span>
-      </button>
-      <button onclick="window.open('https://t.me/MRPROFF13','_blank')">
-        <svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
-        <span>CHANNEL</span>
+        <span data-i18n="nav_orders">ORDERS</span>
       </button>
       <button onclick="window.open('https://t.me/DEMELASH_F1','_blank')">
         <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>SUPPORT</span>
+        <span>24/7 HELP</span>
+      </button>
+      <button id="nav-account" onclick="switchView('account')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span data-i18n="nav_acc">ACCOUNT</span>
       </button>
     </div>
   </div>
@@ -672,17 +653,97 @@
     const PAID_CLICK_KEY = 'demelash_paid_clicked_v1';
     const CHECKED_ONCE_KEY = 'demelash_checked_once_v1';
     const TG_AUTH_KEY = 'demelash_tg_user_v1';
+    const LANG_KEY = 'demelash_lang_v1';
+    const REF_KEY = 'demelash_ref_by_v1';
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+
+    (function captureRef() {
+      const ref = new URLSearchParams(window.location.search).get('ref');
+      if (ref && /^\d+$/.test(ref) && !localStorage.getItem(REF_KEY)) {
+        try { localStorage.setItem(REF_KEY, ref); } catch {}
+      }
+    })();
+
+    const I18N = {
+      am: {
+        t_auto: '30 ሰከንድ ፈጣን መላኪያ', t_ver: 'ታማኝ Reseller', track: 'ተከታተል →',
+        install_sub: 'በፍጥነት ለመግዛት ስልክዎ ላይ እንደ App ይጫኑት', install_btn: '↓ አፕ ጫን',
+        orders_title: 'ትዕዛዞች', acc_title: 'አካውንት',
+        acc_guest_sub: 'በእያንዳንዱ ሰው 3 ብር ለማግኘት በ Telegram ይግቡ',
+        ref_title: 'በእያንዳንዱ ሰው 3 ብር ያግኙ!',
+        ref_sub: 'ሊንክዎን ለጓደኛዎ ይላኩ። በሊንክዎ ገብተው የመጀመሪያውን ትዕዛዝ ሲገዙ 3 ETB ይቆጠርልዎታል (Fake አካውንት አይቆጠርም)።',
+        ref_inv_lbl: 'የተጋበዙ', ref_earn_lbl: 'ያገኙት (ETB)', ref_btn: '↗ Share & Copy Invite Link',
+        acc_help: 'አካውንት እና እገዛ', order_hist: 'የትዕዛዝ ታሪክ', cust_sup: 'የደንበኛ እገዛ',
+        nav_home: 'መነሻ', nav_orders: 'ትዕዛዞች', nav_acc: 'አካውንት', tab_all: 'ሁሉም'
+      },
+      en: {
+        t_auto: '30s Auto Delivery', t_ver: 'Verified Reseller', track: 'TRACK →',
+        install_sub: 'Install on your home screen for instant access', install_btn: '↓ Install App',
+        orders_title: 'Orders', acc_title: 'Account',
+        acc_guest_sub: 'Sign in with Telegram to earn 3 ETB per invite',
+        ref_title: 'Earn 3 ETB per invited friend!',
+        ref_sub: 'Share your invite link. You earn 3 ETB after your friend completes their first order (Anti-fake protected).',
+        ref_inv_lbl: 'Invited', ref_earn_lbl: 'Earned (ETB)', ref_btn: '↗ Share & Copy Invite Link',
+        acc_help: 'ACCOUNT & HELP', order_hist: 'Order History', cust_sup: 'Customer Support',
+        nav_home: 'HOME', nav_orders: 'ORDERS', nav_acc: 'ACCOUNT', tab_all: 'ALL'
+      }
+    };
+    let curLang = localStorage.getItem(LANG_KEY) || 'am';
+    function applyLang() {
+      const dict = I18N[curLang] || I18N.am;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        if (dict[k]) el.textContent = dict[k];
+      });
+      const lb = document.getElementById('langBtn');
+      if (lb) lb.textContent = curLang === 'am' ? '🌐 EN' : '🌐 አማ';
+      const al = document.getElementById('accLangLabel');
+      if (al) al.textContent = curLang === 'am' ? 'Language • አማርኛ' : 'Language • English';
+    }
+    window.toggleLang = () => {
+      curLang = curLang === 'am' ? 'en' : 'am';
+      try { localStorage.setItem(LANG_KEY, curLang); } catch {}
+      applyLang();
+    };
 
     const tg = window.Telegram?.WebApp;
-    if (tg) {
-      try { tg.ready(); tg.expand(); } catch {}
-    }
+    if (tg) { try { tg.ready(); tg.expand(); } catch {} }
     const TG_INIT_DATA = tg?.initData || '';
 
     function getActiveTgUser() {
       if (tg?.initDataUnsafe?.user) return tg.initDataUnsafe.user;
       try { return JSON.parse(localStorage.getItem(TG_AUTH_KEY) || 'null'); } catch { return null; }
     }
+
+    async function loadReferralStats() {
+      const u = getActiveTgUser();
+      if (!u?.id) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/miniapp/referral?userId=${encodeURIComponent(u.id)}`);
+        const data = await res.json();
+        if (data.ok) {
+          document.getElementById('refInvited').textContent = data.invitedCount || 0;
+          document.getElementById('refEarned').textContent = (data.earnedBirr || 0) + ' ETB';
+        }
+      } catch {}
+    }
+
+    window.copyReferralLink = () => {
+      const u = getActiveTgUser();
+      if (!u?.id) {
+        showToast(curLang === 'am' ? 'መጀመሪያ በ Telegram Sign In ያድርጉ!' : 'Please Sign In with Telegram first!');
+        return openAuthModal();
+      }
+      const link = `${SITE_URL}/?ref=${u.id}`;
+      if (navigator.share) {
+        navigator.share({ title: 'ደመላሽ TOP UP', text: 'Free Fire & PUBG Top-Up በቅጽበት!', url: link }).catch(() => {});
+      }
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(link).catch(() => {});
+      showToast('Invite link copied: ' + link);
+    };
 
     function updateAuthUI() {
       const user = getActiveTgUser();
@@ -698,11 +759,23 @@
         document.getElementById('authName').textContent = [user.first_name, user.last_name].filter(Boolean).join(' ') || 'User';
         document.getElementById('authUsername').textContent = user.username ? ('@' + user.username) : '—';
         document.getElementById('authId').textContent = user.id;
+
+        document.getElementById('accName').textContent = [user.first_name, user.last_name].filter(Boolean).join(' ') || 'User';
+        document.getElementById('accSub').textContent = 'Telegram ID: ' + user.id;
+        document.getElementById('accSignBtn').style.display = 'none';
+        document.getElementById('accLogoutBtn').style.display = 'block';
+        if (user.photo_url) {
+          document.getElementById('accAvatar').innerHTML = `<img src="${escText(user.photo_url)}" style="width:100%;height:100%;border-radius:12px;object-fit:cover;" />`;
+        }
+        loadReferralStats();
       } else {
         btn.classList.remove('logged');
         btn.textContent = 'Sign In';
         if (outBox) outBox.style.display = 'block';
         if (inBox) inBox.style.display = 'none';
+        document.getElementById('accName').textContent = 'Guest User';
+        document.getElementById('accSignBtn').style.display = 'inline-block';
+        document.getElementById('accLogoutBtn').style.display = 'none';
       }
     }
 
@@ -714,7 +787,7 @@
       try {
         await fetch(API_BASE + '/api/miniapp/auth/telegram', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(user)
+          body: JSON.stringify({ ...user, refBy: localStorage.getItem(REF_KEY) || null })
         });
       } catch {}
     };
@@ -735,17 +808,12 @@
       }
       document.getElementById('authModal').style.display = 'flex';
     };
-    window.closeAuthModal = () => {
-      document.getElementById('authModal').style.display = 'none';
-    };
+    window.closeAuthModal = () => { document.getElementById('authModal').style.display = 'none'; };
     window.logoutTelegram = () => {
       try { localStorage.removeItem(TG_AUTH_KEY); } catch {}
-      updateAuthUI();
-      closeAuthModal();
-      showToast('Logged out.');
+      updateAuthUI(); closeAuthModal(); showToast('Logged out.');
     };
 
-    // PWA Install App (Handles Telegram Mini App vs Chrome)
     let deferredInstallPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -760,11 +828,10 @@
         showToast('በ Chrome እየተከፈተ ነው... እዚያ Install App ይጫኑ!');
         setTimeout(() => tg.openLink(SITE_URL), 700);
       } else {
-        showToast('በ Chrome ሜኑ (⋮) → "Install app" ወይም "Add to Home screen" ይጫኑ!');
+        showToast('በ Chrome ሜኑ (⋮) → "Install app" ይጫኑ!');
       }
     };
 
-    // Snowfall Generator (20 soft dots + 6 ❄)
     function initSnowfall() {
       const layer = document.getElementById('snowLayer');
       if (!layer) return;
@@ -789,7 +856,6 @@
     }
     initSnowfall();
 
-    // Auto-Sliding Banner Carousel
     let bannerTimer = null;
     const DEFAULT_BANNERS = [
       { tag:'⚡ INSTANT TOP-UP', title:'FREE FIRE DIAMONDS', sub:'110 Diamonds, Level Up & Memberships በቅጽበት!', img:'/assets/1797788958227.jpg', svcKey:'freefire' },
@@ -802,7 +868,6 @@
       const track = document.getElementById('bannerTrack');
       const dots = document.getElementById('bannerDots');
       if (!track || !dots) return;
-
       track.innerHTML = items.map((b) => {
         const artUrl = fullImgUrl(b.img);
         const clickAct = b.svcKey ? `openGame('${escText(b.svcKey)}')` : (b.url ? `window.open('${escText(b.url)}','_blank')` : '');
@@ -817,9 +882,7 @@
             ${artUrl ? `<img class="carousel-art" src="${escText(artUrl)}" alt="${escText(b.title)}" />` : ''}
           </div>`;
       }).join('');
-
       dots.innerHTML = items.map((_, i) => `<button class="c-dot ${i === 0 ? 'active' : ''}" onclick="goBanner(${i})"></button>`).join('');
-
       let idx = 0;
       window.goBanner = (n) => {
         idx = n % items.length;
@@ -833,32 +896,18 @@
       };
       clearInterval(bannerTimer);
       bannerTimer = setInterval(() => {
-        if (document.getElementById('homeView').style.display !== 'none') {
-          window.goBanner((idx + 1) % items.length);
-        }
+        if (document.getElementById('homeView').style.display !== 'none') window.goBanner((idx + 1) % items.length);
       }, 4200);
     }
 
     function escText(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function initAmbientBackground() {
       const box = document.getElementById('ambientBg');
       if (!box) return;
-      const icons = [
-        '/assets/1797788958227.jpg',
-        '/assets/1797788825114.jpg',
-        '/assets/IMG_20261221_074020_158.jpg',
-        '/assets/Screenshot_20261221_073827_Telegram.jpg',
-        '/assets/IMG_20261221_073600_619.jpg',
-        '/assets/1797788946253.jpg',
-        '/assets/1797826837105.jpg'
-      ];
+      const icons = ['/assets/1797788958227.jpg','/assets/1797788825114.jpg','/assets/IMG_20261221_074020_158.jpg','/assets/Screenshot_20261221_073827_Telegram.jpg','/assets/IMG_20261221_073600_619.jpg','/assets/1797788946253.jpg','/assets/1797826837105.jpg'];
       const spots = [
         { left:'4%', top:'14%', size:62, rot:'-8deg', driftX:'46px', dy:'-8px', dur:'34s' },
         { left:'68%', top:'18%', size:54, rot:'10deg', driftX:'-48px', dy:'-10px', dur:'38s' },
@@ -868,10 +917,7 @@
         { left:'64%', top:'80%', size:52, rot:'8deg', driftX:'-46px', dy:'-10px', dur:'35s' },
         { left:'42%', top:'34%', size:46, rot:'-5deg', driftX:'36px', dy:'-7px', dur:'44s' }
       ];
-      box.innerHTML = spots.map((s, i) => `
-        <img class="amb-icon" src="${API_BASE}${icons[i % icons.length]}" alt="" loading="lazy"
-          style="left:${s.left};top:${s.top};width:${s.size}px;height:${s.size}px;--rot:${s.rot};--drift-x:${s.driftX};--dy:${s.dy};--dur:${s.dur};" />
-      `).join('');
+      box.innerHTML = spots.map((s, i) => `<img class="amb-icon" src="${API_BASE}${icons[i % icons.length]}" alt="" loading="lazy" style="left:${s.left};top:${s.top};width:${s.size}px;height:${s.size}px;--rot:${s.rot};--drift-x:${s.driftX};--dy:${s.dy};--dur:${s.dur};" />`).join('');
     }
     initAmbientBackground();
 
@@ -891,6 +937,7 @@
     let activeTab = 'all', currentGameKey = null, activeCatKey = 'all', cart = {}, busy = false;
     let verifiedPlayer = null, orderFilter = 'all';
     const pollTimers = {};
+    const POPULAR_IDS = new Set(['ff_110', 'ff_weekly', 'ff_lvl_30', 'pubg_60', 'pubg_325', 'stars_50', 'prem_3m']);
 
     const SECTIONS = [
       { key: 'topup', title: 'TOP UP' },
@@ -901,16 +948,13 @@
 
     function showToast(msg) {
       const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.style.display = 'block';
+      el.textContent = msg; el.style.display = 'block';
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3500);
     }
 
     window.copyVoucherCode = (code) => {
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(code).catch(() => {});
-      }
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(code).catch(() => {});
       showToast('Voucher code copied: ' + code);
     };
 
@@ -920,7 +964,6 @@
       document.getElementById('mProduct').textContent = order.product || '—';
       document.getElementById('mPlayerId').textContent = order.playerId || '—';
       document.getElementById('mAmount').textContent = (order.amount || 0) + ' ETB';
-
       const vBox = document.getElementById('mVoucherBox');
       const vList = document.getElementById('mVoucherList');
       const codes = Array.isArray(order.voucherCodes) ? order.voucherCodes : [];
@@ -928,31 +971,18 @@
         vBox.style.display = 'block';
         vList.innerHTML = codes.map((c) => {
           const rawCode = String(c.code || c);
-          const safeCode = escText(rawCode);
           const jsCode = rawCode.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-          return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;">
-            <code style="font-weight:800;color:#ecfdf5;">${safeCode}</code>
-            <button class="btn-sm btn-green" onclick="copyVoucherCode('${jsCode}')">Copy</button>
-          </div>`;
+          return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;"><code style="font-weight:800;color:#ecfdf5;">${escText(rawCode)}</code><button class="btn-sm btn-green" onclick="copyVoucherCode('${jsCode}')">Copy</button></div>`;
         }).join('');
-      } else if (vBox) {
-        vBox.style.display = 'none';
-      }
+      } else if (vBox) vBox.style.display = 'none';
       document.getElementById('orderCompleteModal').style.display = 'flex';
     }
-    window.closeCompleteModal = () => {
-      document.getElementById('orderCompleteModal').style.display = 'none';
-    };
+    window.closeCompleteModal = () => { document.getElementById('orderCompleteModal').style.display = 'none'; };
 
-    function getList(key) {
-      try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; }
-    }
+    function getList(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } }
     function addToList(key, val) {
       const list = getList(key);
-      if (!list.includes(val)) {
-        list.push(val);
-        try { localStorage.setItem(key, JSON.stringify(list)); } catch {}
-      }
+      if (!list.includes(val)) { list.push(val); try { localStorage.setItem(key, JSON.stringify(list)); } catch {} }
     }
 
     window.openPayLink = (orderId, url) => {
@@ -962,11 +992,7 @@
       renderOrders();
     };
 
-    function fullImgUrl(url) {
-      if (!url) return '';
-      return url.startsWith('http') ? url : (API_BASE + url);
-    }
-
+    function fullImgUrl(url) { return !url ? '' : (url.startsWith('http') ? url : (API_BASE + url)); }
     function getFlashDisplaySold(deal) {
       const limit = Math.max(1, Number(deal.limit || 50));
       const base = Math.max(0, Number(deal.baseSold ?? deal.sold ?? 0));
@@ -974,9 +1000,7 @@
       return Math.min(limit, base + real);
     }
 
-    function getAllHistory() {
-      try { return JSON.parse(localStorage.getItem(HIST_KEY) || '{}'); } catch { return {}; }
-    }
+    function getAllHistory() { try { return JSON.parse(localStorage.getItem(HIST_KEY) || '{}'); } catch { return {}; } }
     function saveIdToHistory(svcKey, id, name) {
       if (!svcKey || !id) return;
       const all = getAllHistory();
@@ -1014,13 +1038,21 @@
       }).join('');
     }
 
-    function getSavedOrders() {
-      try { return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); } catch { return []; }
-    }
+    function getSavedOrders() { try { return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); } catch { return []; } }
     function saveLocalOrder(ord) {
       const list = getSavedOrders().filter(o => o.orderId !== ord.orderId);
       list.unshift(ord);
       try { localStorage.setItem(ORDERS_KEY, JSON.stringify(list.slice(0, 30))); } catch {}
+      updateQuickTrack();
+    }
+    function updateQuickTrack() {
+      const bar = document.getElementById('quickTrackBar');
+      if (!bar) return;
+      const pending = getSavedOrders().find(o => ['PENDING','PROCESSING','PROCESSING_RETRY'].includes(String(o.status || '').toUpperCase()));
+      if (!pending) { bar.style.display = 'none'; return; }
+      document.getElementById('qtTitle').textContent = `⏳ ${pending.orderId} (${pending.status})`;
+      document.getElementById('qtSub').textContent = `${pending.product} • ${pending.amount} ETB`;
+      bar.style.display = 'flex';
     }
 
     async function loadCatalog() {
@@ -1035,28 +1067,27 @@
     }
 
     function setNav(name) {
-      ['home','orders'].forEach(k => {
+      ['home','orders','account'].forEach(k => {
         const el = document.getElementById('nav-' + k);
         if (el) el.classList.toggle('active', k === name);
       });
     }
 
     window.switchView = (view) => {
-      ['homeView','gameView','ordersView'].forEach(id => { document.getElementById(id).style.display = 'none'; });
+      ['homeView','gameView','ordersView','accountView'].forEach(id => { document.getElementById(id).style.display = 'none'; });
       document.getElementById('cartBar').style.display = 'none';
       document.getElementById('backBtn').style.display = view === 'home' ? 'none' : 'inline-block';
       document.getElementById('topTitle').textContent = 'ደመላሽ TOP UP';
       syncTgBack(view !== 'home');
-      if (view === 'home') { document.getElementById('homeView').style.display = 'block'; setNav('home'); }
+      if (view === 'home') { document.getElementById('homeView').style.display = 'block'; setNav('home'); updateQuickTrack(); }
       if (view === 'orders') { document.getElementById('ordersView').style.display = 'block'; setNav('orders'); renderOrders(); }
+      if (view === 'account') { document.getElementById('accountView').style.display = 'block'; setNav('account'); updateAuthUI(); }
       window.scrollTo(0, 0);
     };
 
     function renderCardHtml(key, g) {
       const imgSrc = fullImgUrl(g.img);
-      const thumbHtml = imgSrc
-        ? `<div class="thumb"><img src="${escText(imgSrc)}" alt="${escText(g.title)}" loading="lazy" /></div>`
-        : `<div class="thumb">${escText(g.title)}</div>`;
+      const thumbHtml = imgSrc ? `<div class="thumb"><img src="${escText(imgSrc)}" alt="${escText(g.title)}" loading="lazy" /></div>` : `<div class="thumb">${escText(g.title)}</div>`;
       return `<div class="card" onclick="openGame('${escText(key)}')">${thumbHtml}<div class="card-body"><div class="card-title">${escText(g.title)}</div><div class="card-sub">${escText(g.sub)}</div></div></div>`;
     }
 
@@ -1065,12 +1096,9 @@
       const targetSections = activeTab === 'all' ? SECTIONS : SECTIONS.filter(s => s.key === activeTab);
       let html = '';
       for (const sec of targetSections) {
-        const entries = Object.entries(GAMES).filter(([, g]) =>
-          g.group === sec.key && (!q || (g.title + ' ' + g.sub).toLowerCase().includes(q))
-        );
+        const entries = Object.entries(GAMES).filter(([, g]) => g.group === sec.key && (!q || (g.title + ' ' + g.sub).toLowerCase().includes(q)));
         if (!entries.length) continue;
-        html += '<div class="sec-title">' + escText(sec.title) + '</div><div class="grid">' +
-          entries.map(([key, g]) => renderCardHtml(key, g)).join('') + '</div>';
+        html += '<div class="sec-title">' + escText(sec.title) + '</div><div class="grid">' + entries.map(([key, g]) => renderCardHtml(key, g)).join('') + '</div>';
       }
       document.getElementById('homeGrid').innerHTML = html || '<div class="ord-card">ምንም አልተገኘም።</div>';
     }
@@ -1078,24 +1106,18 @@
     window.openGame = (key) => {
       currentGameKey = key; activeCatKey = 'all'; cart = {};
       const g = GAMES[key]; if (!g) return;
-      ['homeView','ordersView'].forEach(id => document.getElementById(id).style.display = 'none');
+      ['homeView','ordersView','accountView'].forEach(id => document.getElementById(id).style.display = 'none');
       document.getElementById('gameView').style.display = 'block';
       document.getElementById('backBtn').style.display = 'inline-block';
       document.getElementById('topTitle').textContent = g.title;
       syncTgBack(true);
       document.getElementById('gameHero').innerHTML = '<small>' + escText(g.sub) + '</small><h1>' + escText(g.title) + '</h1><p>የሚፈልጉትን Package መርጠው «ግዛ» ይጫኑ።</p>';
-
       const catTabs = document.getElementById('catTabs');
       if (g.categories.length > 1) {
         catTabs.style.display = 'flex';
-        catTabs.innerHTML = '<button class="tab active" onclick="pickCat(\'all\', this)">ALL</button>' +
-          g.categories.map(c => `<button class="tab" onclick="pickCat('${escText(c.key)}', this)">${escText(c.name)}</button>`).join('');
-      } else {
-        catTabs.style.display = 'none';
-      }
-      renderPackages();
-      updateCartBar();
-      window.scrollTo(0, 0);
+        catTabs.innerHTML = '<button class="tab active" onclick="pickCat(\'all\', this)">ALL</button>' + g.categories.map(c => `<button class="tab" onclick="pickCat('${escText(c.key)}', this)">${escText(c.name)}</button>`).join('');
+      } else catTabs.style.display = 'none';
+      renderPackages(); updateCartBar(); window.scrollTo(0, 0);
     };
 
     window.pickCat = (catKey, btn) => {
@@ -1112,11 +1134,12 @@
         <div class="grid">${c.items.map(p => {
           const qty = cart[p.id] || 0;
           const itemImgSrc = fullImgUrl(p.img || g.pkgImg);
+          const popTag = POPULAR_IDS.has(p.id) ? '<span class="pop-badge">🔥 POPULAR</span>' : '';
           const imgHtml = itemImgSrc ? `<div class="pkg-thumb"><img src="${escText(itemImgSrc)}" alt="${escText(p.label)}" loading="lazy" /></div>` : '';
           const actionHtml = qty > 0
             ? `<div class="qty-ctrl"><button class="qty-btn" onclick="changeQty('${escText(p.id)}', -1)">-</button><b>${qty}</b><button class="qty-btn" onclick="changeQty('${escText(p.id)}', 1)">+</button></div>`
             : `<button class="add-btn" onclick="changeQty('${escText(p.id)}', 1)">+ ADD</button>`;
-          return `<div class="pkg-card ${qty > 0 ? 'in-cart' : ''}">${imgHtml}<div class="pkg-foot"><div class="pkg-name">${escText(p.label)}</div><div class="pkg-meta"><span class="price">${escText(p.price)} ETB</span>${actionHtml}</div></div></div>`;
+          return `<div class="pkg-card ${qty > 0 ? 'in-cart' : ''}">${popTag}${imgHtml}<div class="pkg-foot"><div class="pkg-name">${escText(p.label)}</div><div class="pkg-meta"><span class="price">${escText(p.price)} ETB</span>${actionHtml}</div></div></div>`;
         }).join('')}</div>
       `).join('');
     }
@@ -1134,11 +1157,7 @@
       let count = 0, total = 0, lines = [];
       for (const [id, qty] of Object.entries(cart)) {
         const pkg = allItems.find(p => p.id === id);
-        if (pkg) {
-          count += qty;
-          total += pkg.price * qty;
-          lines.push(`${pkg.label} × ${qty} (${pkg.price * qty} ETB)`);
-        }
+        if (pkg) { count += qty; total += pkg.price * qty; lines.push(`${pkg.label} × ${qty} (${pkg.price * qty} ETB)`); }
       }
       return { count, total, lines };
     }
@@ -1156,7 +1175,6 @@
       const g = GAMES[currentGameKey];
       const { count, total, lines } = getCartSummaryData();
       if (!g || count === 0) return showToast('እባክዎ ቢያንስ 1 Package ይምረጡ።');
-
       verifiedPlayer = null;
       document.getElementById('ckGameTitle').textContent = g.title;
       document.getElementById('ckTotalAmt').textContent = total + ' ETB';
@@ -1167,36 +1185,21 @@
       document.getElementById('promoInput').value = '';
       document.getElementById('idStatus').textContent = '';
       document.getElementById('idStatus').className = 'id-status';
-
       document.getElementById('ckStepNum').textContent = '1 / 2';
       document.getElementById('ckStep1').style.display = 'block';
       document.getElementById('ckStep2').style.display = 'none';
-
       renderIdHistory();
       document.getElementById('checkoutModal').style.display = 'flex';
     };
-
-    window.closeCheckoutModal = () => {
-      document.getElementById('checkoutModal').style.display = 'none';
-    };
-
-    window.backToStep1 = () => {
-      document.getElementById('ckStepNum').textContent = '1 / 2';
-      document.getElementById('ckStep1').style.display = 'block';
-      document.getElementById('ckStep2').style.display = 'none';
-    };
-
-    window.resetVerify = () => {
-      const el = document.getElementById('idStatus');
-      el.textContent = ''; el.className = 'id-status';
-    };
+    window.closeCheckoutModal = () => { document.getElementById('checkoutModal').style.display = 'none'; };
+    window.backToStep1 = () => { document.getElementById('ckStepNum').textContent = '1 / 2'; document.getElementById('ckStep1').style.display = 'block'; document.getElementById('ckStep2').style.display = 'none'; };
+    window.resetVerify = () => { const el = document.getElementById('idStatus'); el.textContent = ''; el.className = 'id-status'; };
 
     window.verifyAndNext = async () => {
       const playerId = document.getElementById('playerIdInput').value.trim();
       const el = document.getElementById('idStatus');
       const btn = document.getElementById('ckNextBtn');
       if (!playerId) { el.textContent = 'እባክዎ መጀመሪያ Player ID / Username ያስገቡ።'; el.className = 'id-status err'; return; }
-
       btn.disabled = true; btn.textContent = 'Checking ID...';
       el.textContent = 'አካውንትዎን እያረጋገጠ ነው...'; el.className = 'id-status';
       try {
@@ -1205,36 +1208,24 @@
           body: JSON.stringify({ svcKey: currentGameKey, playerId })
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) {
-          el.textContent = data.error || 'Invalid Player ID! እባክዎ ትክክለኛ ID ያስገቡ።';
-          el.className = 'id-status err';
-          return;
-        }
-
+        if (!res.ok || !data.ok) { el.textContent = data.error || 'Invalid Player ID!'; el.className = 'id-status err'; return; }
         verifiedPlayer = { id: playerId, name: data.name || playerId };
         saveIdToHistory(currentGameKey, playerId, data.name || '');
-
         const { total } = getCartSummaryData();
         document.getElementById('ckUserName').textContent = verifiedPlayer.name;
         document.getElementById('ckGameId').textContent = verifiedPlayer.id;
         document.getElementById('ckConfirmTotal').textContent = total + ' ETB';
-
         document.getElementById('ckStepNum').textContent = '2 / 2';
         document.getElementById('ckStep1').style.display = 'none';
         document.getElementById('ckStep2').style.display = 'block';
-      } catch {
-        el.textContent = 'ኔትወርክ ችግር አጋጥሟል። እንደገና ይሞክሩ።';
-        el.className = 'id-status err';
-      } finally {
-        btn.disabled = false; btn.textContent = 'CHECK & CONTINUE →';
-      }
+      } catch { el.textContent = 'ኔትወርክ ችግር አጋጥሟል።'; el.className = 'id-status err'; }
+      finally { btn.disabled = false; btn.textContent = 'CHECK & CONTINUE →'; }
     };
 
     window.confirmCheckout = async () => {
       if (busy || !verifiedPlayer) return;
       const items = Object.entries(cart).map(([id, qty]) => ({ id, qty }));
       if (!items.length) return showToast('እባክዎ ቢያንስ 1 Package ይምረጡ።');
-
       busy = true;
       const btn = document.getElementById('confirmPayBtn');
       btn.disabled = true; btn.textContent = 'Creating Payment...';
@@ -1244,38 +1235,24 @@
         const res = await fetch(API_BASE + '/api/miniapp/checkout', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            svcKey: currentGameKey,
-            items,
-            playerId: verifiedPlayer.id,
-            promoCode: promoCode || null,
-            returnUrl: SITE_URL,
-            initData: TG_INIT_DATA,
-            tgUser: tgUser || null
+            svcKey: currentGameKey, items, playerId: verifiedPlayer.id,
+            promoCode: promoCode || null, returnUrl: SITE_URL,
+            initData: TG_INIT_DATA, tgUser: tgUser || null,
+            refBy: localStorage.getItem(REF_KEY) || null
           })
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok || !data.checkoutUrl) {
-          return showToast(data.error || 'የክፍያ ሊንክ መፍጠር አልተቻለም።');
-        }
+        if (!res.ok || !data.ok || !data.checkoutUrl) return showToast(data.error || 'የክፍያ ሊንክ መፍጠር አልተቻለም።');
         const { lines } = getCartSummaryData();
         saveLocalOrder({
-          orderId: data.orderId,
-          svcKey: currentGameKey,
-          service: GAMES[currentGameKey]?.title || currentGameKey,
-          product: lines.join(', '),
-          amount: data.amount,
-          playerId: verifiedPlayer.id,
-          status: 'PENDING',
-          checkoutUrl: data.checkoutUrl
+          orderId: data.orderId, svcKey: currentGameKey, service: GAMES[currentGameKey]?.title || currentGameKey,
+          product: lines.join(', '), amount: data.amount, playerId: verifiedPlayer.id,
+          status: 'PENDING', checkoutUrl: data.checkoutUrl
         });
-        cart = {}; renderPackages(); updateCartBar();
-        closeCheckoutModal();
+        cart = {}; renderPackages(); updateCartBar(); closeCheckoutModal();
         window.location.href = data.checkoutUrl;
-      } catch {
-        showToast('ኔትወርክ ችግር አጋጥሟል።');
-      } finally {
-        busy = false; btn.disabled = false; btn.textContent = 'Confirm';
-      }
+      } catch { showToast('ኔትወርክ ችግር አጋጥሟል።'); }
+      finally { busy = false; btn.disabled = false; btn.textContent = 'Confirm'; }
     };
 
     function startBackgroundPoll(orderId) {
@@ -1289,10 +1266,7 @@
     }
 
     window.checkOrder = async (orderId, btnEl, silent = false) => {
-      if (!silent) {
-        addToList(CHECKED_ONCE_KEY, orderId);
-        renderOrders();
-      }
+      if (!silent) { addToList(CHECKED_ONCE_KEY, orderId); renderOrders(); }
       try {
         const tgUser = getActiveTgUser();
         const res = await fetch(API_BASE + '/api/miniapp/check-status', {
@@ -1301,14 +1275,7 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) { if (!silent) showToast(data.error || 'Order አልተገኘም።'); return; }
-
-        const mergedOrder = {
-          ...(data.order || {}),
-          orderId: data.order?.orderId || orderId,
-          status: data.status,
-          voucherCodes: data.order?.voucherCodes || []
-        };
-
+        const mergedOrder = { ...(data.order || {}), orderId: data.order?.orderId || orderId, status: data.status, voucherCodes: data.order?.voucherCodes || [] };
         const list = getSavedOrders();
         let found = list.find(o => o.orderId === orderId);
         if (found) {
@@ -1318,21 +1285,9 @@
           if (data.order?.voucherCodes) found.voucherCodes = data.order.voucherCodes;
           localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
         } else if (data.order) {
-          saveLocalOrder({
-            orderId: data.order.orderId,
-            service: data.order.service || '',
-            product: data.order.product,
-            amount: data.order.amount,
-            playerId: data.order.playerId,
-            voucherCodes: data.order.voucherCodes || [],
-            status: data.status,
-            checkoutUrl: ''
-          });
-          found = data.order;
+          saveLocalOrder({ orderId: data.order.orderId, service: data.order.service || '', product: data.order.product, amount: data.order.amount, playerId: data.order.playerId, voucherCodes: data.order.voucherCodes || [], status: data.status, checkoutUrl: '' });
         }
-
-        renderOrders();
-
+        renderOrders(); updateQuickTrack();
         if (data.status === 'COMPLETED') {
           if (pollTimers[orderId]) { clearInterval(pollTimers[orderId]); delete pollTimers[orderId]; }
           showCompleteModal(mergedOrder);
@@ -1340,9 +1295,7 @@
           if (!silent) showToast(data.message || ('Status: ' + data.status));
           startBackgroundPoll(orderId);
         }
-      } catch {
-        if (!silent) showToast('ኔትወርክ ችግር አጋጥሟል።');
-      }
+      } catch { if (!silent) showToast('ኔትወርክ ችግር አጋጥሟል።'); }
     };
 
     window.trackManualOrder = () => {
@@ -1350,13 +1303,11 @@
       if (!id) return showToast('እባክዎ Order ID ያስገቡ።');
       checkOrder(id);
     };
-
     window.setOrderFilter = (filter, btn) => {
       orderFilter = filter;
       document.querySelectorAll('#orderFilterTabs .tab').forEach(b => b.classList.toggle('active', b === btn));
       renderOrders();
     };
-
     function getOrderThumb(o) {
       if (o.svcKey && GAMES[o.svcKey]?.img) return fullImgUrl(GAMES[o.svcKey].img);
       const txt = ((o.service || '') + ' ' + (o.product || '')).toLowerCase();
@@ -1375,7 +1326,6 @@
       const allOrders = getSavedOrders();
       const paidClicked = getList(PAID_CLICK_KEY);
       const checkedOnce = getList(CHECKED_ONCE_KEY);
-
       const orders = allOrders.filter(o => {
         const st = String(o.status || 'PENDING').toUpperCase();
         if (orderFilter === 'delivered') return st === 'COMPLETED';
@@ -1383,85 +1333,39 @@
         if (orderFilter === 'failed') return st === 'EXPIRED' || st === 'CANCELLED' || st === 'FAILED';
         return true;
       });
-
       if (countEl) countEl.textContent = orders.length + ' shown';
-      if (!orders.length) {
-        el.innerHTML = '<div class="ord-card" style="text-align:center;color:var(--muted);font-weight:700;padding:22px;">ምንም ትዕዛዝ አልተገኘም።</div>';
-        return;
-      }
-
+      if (!orders.length) { el.innerHTML = '<div class="ord-card" style="text-align:center;color:var(--muted);font-weight:700;padding:22px;">ምንም ትዕዛዝ አልተገኘም።</div>'; return; }
       el.innerHTML = orders.map(o => {
         const st = String(o.status || 'PENDING').toUpperCase();
-        const isDone = st === 'COMPLETED';
-        const isFail = st === 'EXPIRED' || st === 'CANCELLED' || st === 'FAILED';
-        const hasPaidClick = paidClicked.includes(o.orderId);
-        const alreadyChecked = checkedOnce.includes(o.orderId);
-
+        const isDone = st === 'COMPLETED', isFail = ['EXPIRED','CANCELLED','FAILED'].includes(st);
+        const hasPaidClick = paidClicked.includes(o.orderId), alreadyChecked = checkedOnce.includes(o.orderId);
         const cardCls = isDone ? 'st-done' : (isFail ? 'st-fail' : '');
         const pillCls = isDone ? 'pill-done' : (isFail ? 'pill-fail' : 'pill-pending');
         const pillText = isDone ? '• Delivered' : (isFail ? '• ' + st : '• Pending');
-        const thumbUrl = getOrderThumb(o);
-        const gameTitle = o.service || o.product || 'Order';
         const safeOrd = escText(o.orderId);
         const safeUrl = String(o.checkoutUrl || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-
         let bottomHtml = '';
         if (isDone) {
-          const vCodes = Array.isArray(o.voucherCodes) && o.voucherCodes.length
-            ? `<div style="margin-top:6px;">${o.voucherCodes.map(c => `<code style="margin-right:8px;">${escText(c.code || c)}</code>`).join('')}</div>`
-            : '';
+          const vCodes = Array.isArray(o.voucherCodes) && o.voucherCodes.length ? `<div style="margin-top:6px;">${o.voucherCodes.map(c => `<code style="margin-right:8px;">${escText(c.code || c)}</code>`).join('')}</div>` : '';
           bottomHtml = `<div class="delivered-banner">✅ ትዕዛዝዎ በተሳካ ሁኔታ ተልኳል! (Delivered)${vCodes}</div>`;
         } else if (!isFail && alreadyChecked) {
-          bottomHtml = `
-            <div class="checking-banner">⏳ ክፍያዎ እየተረጋገጠ ነው... እንደተላከ ራሱ Delivered ይላል።</div>
-            ${o.checkoutUrl && st === 'PENDING' ? `<div class="order-actions"><button class="btn-sm btn-soft" onclick="openPayLink('${safeOrd}','${safeUrl}')">Pay Now</button></div>` : ''}
-          `;
+          bottomHtml = `<div class="checking-banner">⏳ ክፍያዎ እየተረጋገጠ ነው...</div>${o.checkoutUrl && st === 'PENDING' ? `<div class="order-actions"><button class="btn-sm btn-soft" onclick="openPayLink('${safeOrd}','${safeUrl}')">Pay Now</button></div>` : ''}`;
         } else if (!isFail) {
-          bottomHtml = `
-            <div class="order-actions">
-              ${o.checkoutUrl && st === 'PENDING' ? `<button class="btn-sm btn-soft" onclick="openPayLink('${safeOrd}','${safeUrl}')">Pay Now</button>` : ''}
-              ${hasPaidClick ? `<button class="btn-sm btn-green" onclick="checkOrder('${safeOrd}', this)">Check Status</button>` : ''}
-            </div>
-          `;
+          bottomHtml = `<div class="order-actions">${o.checkoutUrl && st === 'PENDING' ? `<button class="btn-sm btn-soft" onclick="openPayLink('${safeOrd}','${safeUrl}')">Pay Now</button>` : ''}${hasPaidClick ? `<button class="btn-sm btn-green" onclick="checkOrder('${safeOrd}', this)">Check Status</button>` : ''}</div>`;
         }
-
-        return `
-          <div class="ord-card ${cardCls}">
-            <div class="ord-row">
-              <img class="ord-thumb" src="${escText(thumbUrl)}" alt="" onerror="this.src='${API_BASE}/assets/logo.jpg'" />
-              <div class="ord-info">
-                <div class="ord-id">#${safeOrd}</div>
-                <div class="ord-game">${escText(gameTitle)}</div>
-                <div class="ord-pkg">${escText(o.product)} • ID: ${escText(o.playerId)}</div>
-              </div>
-              <div class="ord-right">
-                <span class="status-pill ${pillCls}">${escText(pillText)}</span>
-                <span class="ord-price">${escText(o.amount)} ETB</span>
-              </div>
-            </div>
-            ${bottomHtml}
-          </div>
-        `;
+        return `<div class="ord-card ${cardCls}"><div class="ord-row"><img class="ord-thumb" src="${escText(getOrderThumb(o))}" alt="" onerror="this.src='${API_BASE}/assets/logo.jpg'" /><div class="ord-info"><div class="ord-id">#${safeOrd}</div><div class="ord-game">${escText(o.service || o.product || 'Order')}</div><div class="ord-pkg">${escText(o.product)} • ID: ${escText(o.playerId)}</div></div><div class="ord-right"><span class="status-pill ${pillCls}">${escText(pillText)}</span><span class="ord-price">${escText(o.amount)} ETB</span></div></div>${bottomHtml}</div>`;
       }).join('');
     }
 
     function formatLeft(iso) {
       const diff = Math.max(0, new Date(iso).getTime() - Date.now());
       if (diff <= 0) return 'EXPIRED';
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
+      const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
       return d > 0 ? `${d}d ${h}h ${m}m ${s}s` : `${h}h ${m}m ${s}s`;
     }
-
     function startPromoTimers() {
       clearInterval(window._promoTick);
-      window._promoTick = setInterval(() => {
-        document.querySelectorAll('[data-ends]').forEach(el => {
-          el.textContent = formatLeft(el.dataset.ends);
-        });
-      }, 1000);
+      window._promoTick = setInterval(() => { document.querySelectorAll('[data-ends]').forEach(el => { el.textContent = formatLeft(el.dataset.ends); }); }, 1000);
     }
 
     async function loadPromotions() {
@@ -1469,111 +1373,47 @@
         const res = await fetch(API_BASE + '/api/miniapp/promotions');
         const data = await res.json();
         if (!data.ok) return;
-
-        if (data.xmasTheme === false) document.body.classList.add('no-xmas');
-        else document.body.classList.remove('no-xmas');
-
-        if (Array.isArray(data.banners) && data.banners.length) {
-          renderBanners(data.banners);
-        }
+        if (data.xmasTheme === false) document.body.classList.add('no-xmas'); else document.body.classList.remove('no-xmas');
+        if (Array.isArray(data.banners) && data.banners.length) renderBanners(data.banners);
 
         const g = data.giveaway;
         if (g && g.active) {
           const gwImg = g.img ? `<img class="gw-img" src="${escText(fullImgUrl(g.img))}" alt="" />` : '';
-          const gwHeading = g.game ? `${escText(g.title)} — ${escText(g.game)}` : escText(g.title);
-          document.getElementById('giveawayBox').innerHTML = `
-            <div class="gw-card">
-              <div class="gw-top">
-                <span class="gw-tag">🎁 FREE GIVEAWAY</span>
-                <span class="gw-stats">${escText(g.winnersCount)} winners • <span id="gwJoined">${escText(g.joinedCount)}</span> joined</span>
-              </div>
-              <div class="gw-body">
-                ${gwImg}
-                <div class="gw-title">${gwHeading}</div>
-              </div>
-              <div class="gw-foot">
-                <div class="gw-timer">⏱ <span data-ends="${escText(g.endsAt)}">${formatLeft(g.endsAt)}</span></div>
-                <button class="gw-btn" onclick="openGiveawayModal()">Enter for free ↗</button>
-              </div>
-            </div>`;
-        } else {
-          document.getElementById('giveawayBox').innerHTML = '';
-        }
+          document.getElementById('giveawayBox').innerHTML = `<div class="gw-card"><div class="gw-top"><span class="gw-tag">🎁 FREE GIVEAWAY</span><span class="gw-stats">${escText(g.winnersCount)} winners • <span id="gwJoined">${escText(g.joinedCount)}</span> joined</span></div><div class="gw-body">${gwImg}<div class="gw-title">${g.game ? `${escText(g.title)} — ${escText(g.game)}` : escText(g.title)}</div></div><div class="gw-foot"><div class="gw-timer">⏱ <span data-ends="${escText(g.endsAt)}">${formatLeft(g.endsAt)}</span></div><button class="gw-btn" onclick="openGiveawayModal()">Enter for free ↗</button></div></div>`;
+        } else document.getElementById('giveawayBox').innerHTML = '';
 
         const deals = data.flashDeals || [];
         if (deals.length) {
-          document.getElementById('flashBox').innerHTML = `
-            <div class="sec-title">⚡ FLASH DEALS <span class="live-dot" aria-hidden="true"></span></div>
-            <div class="flash-row">${deals.map((d) => {
-              const limit = Math.max(1, Number(d.limit || 50));
-              const sold = getFlashDisplaySold(d);
-              const pct = Math.min(100, Math.round((sold / limit) * 100));
-              const dImg = d.img ? `<img class="flash-img" src="${escText(fullImgUrl(d.img))}" alt="${escText(d.label)}" loading="lazy" />` : '';
-              return `
-                <div class="flash-card" onclick="openGame('${escText(d.svcKey)}')">
-                  <span class="flash-badge">${escText(d.discountText)}</span>
-                  ${dImg}
-                  <div class="flash-inner">
-                    <div class="flash-game">${escText(d.game)}</div>
-                    <div class="flash-name">${escText(d.label)}</div>
-                    <div class="flash-prices">
-                      <span class="flash-new">${escText(d.newPrice)} ETB</span>
-                      <span class="flash-old">${escText(d.oldPrice)}</span>
-                    </div>
-                    <div class="flash-bar"><div class="flash-bar-fill" style="width:${pct}%"></div></div>
-                    <div class="flash-meta"><span class="flash-sold">${sold}/${limit}</span><span data-ends="${escText(d.endsAt)}">${formatLeft(d.endsAt)}</span></div>
-                  </div>
-                </div>`;
-            }).join('')}</div>`;
-        } else {
-          document.getElementById('flashBox').innerHTML = '';
-        }
+          document.getElementById('flashBox').innerHTML = `<div class="sec-title">⚡ FLASH DEALS <span class="live-dot"></span></div><div class="flash-row">${deals.map((d) => {
+            const limit = Math.max(1, Number(d.limit || 50)), sold = getFlashDisplaySold(d), pct = Math.min(100, Math.round((sold / limit) * 100));
+            const dImg = d.img ? `<img class="flash-img" src="${escText(fullImgUrl(d.img))}" alt="${escText(d.label)}" loading="lazy" />` : '';
+            return `<div class="flash-card" onclick="openGame('${escText(d.svcKey)}')"><span class="flash-badge">${escText(d.discountText)}</span>${dImg}<div class="flash-inner"><div class="flash-game">${escText(d.game)}</div><div class="flash-name">${escText(d.label)}</div><div class="flash-prices"><span class="flash-new">${escText(d.newPrice)} ETB</span><span class="flash-old">${escText(d.oldPrice)}</span></div><div class="flash-bar"><div class="flash-bar-fill" style="width:${pct}%"></div></div><div class="flash-meta"><span class="flash-sold">${sold}/${limit}</span><span data-ends="${escText(d.endsAt)}">${formatLeft(d.endsAt)}</span></div></div></div>`;
+          }).join('')}</div>`;
+        } else document.getElementById('flashBox').innerHTML = '';
 
         const a = data.announcement;
         if (a && a.active) {
           const aImg = a.img ? `<img class="ann-img" src="${escText(fullImgUrl(a.img))}" alt="Announcement" />` : '';
-          document.getElementById('announceBox').innerHTML = `
-            <div class="ann-card">
-              ${aImg}
-              <div class="ann-inner">
-                <span class="ann-badge">📢 ${escText(a.badge)}</span>
-                <h3 class="ann-title">${escText(a.title)}</h3>
-                <p class="ann-body">${escText(a.body)}</p>
-                ${a.btnUrl ? `<a class="ann-btn" href="${escText(a.btnUrl)}" target="_blank" rel="noopener">${escText(a.btnText || 'Learn More')}</a>` : ''}
-              </div>
-            </div>`;
-        } else {
-          document.getElementById('announceBox').innerHTML = '';
-        }
-
+          document.getElementById('announceBox').innerHTML = `<div class="ann-card">${aImg}<div class="ann-inner"><span class="ann-badge">📢 ${escText(a.badge)}</span><h3 class="ann-title">${escText(a.title)}</h3><p class="ann-body">${escText(a.body)}</p>${a.btnUrl ? `<a class="ann-btn" href="${escText(a.btnUrl)}" target="_blank" rel="noopener">${escText(a.btnText || 'Learn More')}</a>` : ''}</div></div>`;
+        } else document.getElementById('announceBox').innerHTML = '';
         startPromoTimers();
       } catch {}
     }
 
     window.openGiveawayModal = () => {
       const u = getActiveTgUser();
-      if (u?.username) {
-        const cEl = document.getElementById('gwContact');
-        if (cEl && !cEl.value) cEl.value = '@' + u.username;
-      }
+      if (u?.username) { const cEl = document.getElementById('gwContact'); if (cEl && !cEl.value) cEl.value = '@' + u.username; }
       document.getElementById('giveawayModal').style.display = 'flex';
     };
-
     window.submitGiveaway = async () => {
-      const playerId = document.getElementById('gwPlayerId').value.trim();
-      const contact = document.getElementById('gwContact').value.trim();
-      const tgUser = getActiveTgUser();
+      const playerId = document.getElementById('gwPlayerId').value.trim(), contact = document.getElementById('gwContact').value.trim(), tgUser = getActiveTgUser();
       if (!playerId) return showToast('እባክዎ Player ID / ስልክ ያስገቡ።');
       try {
-        const res = await fetch(API_BASE + '/api/miniapp/giveaway/join', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ playerId, contact, tgUser: tgUser || null })
-        });
+        const res = await fetch(API_BASE + '/api/miniapp/giveaway/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ playerId, contact, tgUser: tgUser || null }) });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) return showToast(data.error || 'መመዝገብ አልተቻለም።');
         document.getElementById('giveawayModal').style.display = 'none';
-        const jEl = document.getElementById('gwJoined');
-        if (jEl) jEl.textContent = data.joinedCount;
+        const jEl = document.getElementById('gwJoined'); if (jEl) jEl.textContent = data.joinedCount;
         showToast(data.message);
       } catch { showToast('ኔትወርክ ችግር አጋጥሟል።'); }
     };
@@ -1582,11 +1422,7 @@
       const params = new URLSearchParams(window.location.search);
       const orderId = (params.get('order') || params.get('orderId') || '').trim();
       if (!orderId) return;
-
-      addToList(PAID_CLICK_KEY, orderId);
-      switchView('orders');
-      await checkOrder(orderId);
-
+      addToList(PAID_CLICK_KEY, orderId); switchView('orders'); await checkOrder(orderId);
       try { window.history.replaceState({}, document.title, window.location.pathname); } catch {}
     }
 
@@ -1599,11 +1435,8 @@
     });
     document.getElementById('search').oninput = renderHome;
 
-    updateAuthUI();
-    renderBanners(DEFAULT_BANNERS);
-    loadCatalog();
-    loadPromotions();
-    handlePaymentReturn();
+    applyLang(); updateAuthUI(); updateQuickTrack(); renderBanners(DEFAULT_BANNERS);
+    loadCatalog(); loadPromotions(); handlePaymentReturn();
   </script>
 </body>
 </html>
