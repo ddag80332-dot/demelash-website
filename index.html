@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ደመላሽ TOP UP — Official Store</title>
+  <title>ደመላሽ TOP UP — Digital Top-Up Reseller</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
     body { margin:0; font-family:'Plus Jakarta Sans','Noto Sans Ethiopic',system-ui,sans-serif; background:var(--bg); color:var(--ink); padding-bottom:145px; -webkit-font-smoothing:antialiased; position:relative; overflow-x:hidden; }
     h1, h2, .brand, .sec-title, .card-title, .tab, .nav button { font-family:'Outfit','Noto Sans Ethiopic',sans-serif; }
 
-    /* Animated Floating Game Logo Background (BTR-style ambient layer) */
+    /* Animated Floating Game Logo Background */
     #ambientBg {
       position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
       opacity:.22;
@@ -194,6 +194,7 @@
     .ft-brand small { font-size:10.5px; color:var(--muted); font-weight:700; }
     .ft-tg { font-size:11.5px; font-weight:800; color:var(--accent); text-decoration:none; background:var(--accent-soft); padding:6px 11px; border-radius:999px; }
     .ft-bottom { display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:11.5px; color:var(--muted); font-weight:600; }
+    .ft-disclaimer { margin-top:10px; padding-top:10px; border-top:1px solid #e6f3ec; font-size:10.5px; color:#64748b; line-height:1.45; }
     .ft-top-btn { border:0; background:transparent; color:var(--accent); font-weight:800; font-size:11.5px; cursor:pointer; }
 
     .modal-overlay { position:fixed; inset:0; background:rgba(2,44,34,.68); backdrop-filter:blur(5px); display:none; align-items:center; justify-content:center; z-index:100; padding:16px; }
@@ -253,7 +254,7 @@
       <div class="badges">
         <span class="badge">⚡ INSTANT</span>
         <span class="badge">🛡️ 100% SECURE</span>
-        <span class="badge">👑 OFFICIAL STORE</span>
+        <span class="badge">👑 TRUSTED RESELLER</span>
       </div>
     </div>
     <input id="search" class="search" placeholder="Search games, gift cards..." />
@@ -268,6 +269,26 @@
     <div id="flashBox"></div>
     <div id="homeGrid">Loading services...</div>
     <div id="announceBox"></div>
+
+    <div class="store-footer">
+      <div class="ft-top">
+        <div class="ft-brand">
+          <img src="https://freefire-bot-19vi.onrender.com/assets/logo.jpg" alt="Logo" onerror="this.style.display='none'" />
+          <div>
+            <b>ደመላሽ TOP UP</b>
+            <small>INDEPENDENT RESELLER • ETHIOPIA</small>
+          </div>
+        </div>
+        <a class="ft-tg" href="https://t.me/MRPROFF13" target="_blank" rel="noopener">✈ @MRPROFF13</a>
+      </div>
+      <div class="ft-bottom">
+        <span>© 2026 ደመላሽ TOP UP</span>
+        <button class="ft-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button>
+      </div>
+      <div class="ft-disclaimer">
+        Independent third-party digital top-up reseller. Not affiliated with Garena, Krafton, ByteDance, or Telegram. We never request account passwords—only public in-game Player IDs.
+      </div>
+    </div>
   </div>
 
   <div class="wrap" id="gameView" style="display:none">
@@ -308,7 +329,7 @@
           <img src="https://freefire-bot-19vi.onrender.com/assets/logo.jpg" alt="Logo" onerror="this.style.display='none'" />
           <div>
             <b>ደመላሽ TOP UP</b>
-            <small>OFFICIAL STORE • ETHIOPIA</small>
+            <small>INDEPENDENT RESELLER • ETHIOPIA</small>
           </div>
         </div>
         <a class="ft-tg" href="https://t.me/MRPROFF13" target="_blank" rel="noopener">✈ @MRPROFF13</a>
@@ -316,6 +337,9 @@
       <div class="ft-bottom">
         <span>© 2026 ደመላሽ TOP UP</span>
         <button class="ft-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button>
+      </div>
+      <div class="ft-disclaimer">
+        Independent third-party digital top-up reseller. Not affiliated with Garena, Krafton, ByteDance, or Telegram.
       </div>
     </div>
   </div>
