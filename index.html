@@ -739,12 +739,12 @@
     function renderPackages() {
       const g = GAMES[currentGameKey]; if (!g) return;
       const cats = activeCatKey === 'all' ? g.categories : g.categories.filter(c => c.key === activeCatKey);
-      const pkgImgSrc = fullImgUrl(g.pkgImg);
       document.getElementById('pkgContainer').innerHTML = cats.map(c => `
         <div class="sec-title">${escText(c.name)}</div>
         <div class="grid">${c.items.map(p => {
           const qty = cart[p.id] || 0;
-          const imgHtml = pkgImgSrc ? `<div class="pkg-thumb"><img src="${escText(pkgImgSrc)}" alt="${escText(p.label)}" loading="lazy" /></div>` : '';
+          const itemImgSrc = fullImgUrl(p.img || g.pkgImg);
+          const imgHtml = itemImgSrc ? `<div class="pkg-thumb"><img src="${escText(itemImgSrc)}" alt="${escText(p.label)}" loading="lazy" /></div>` : '';
           const actionHtml = qty > 0
             ? `<div class="qty-ctrl"><button class="qty-btn" onclick="changeQty('${escText(p.id)}', -1)">-</button><b>${qty}</b><button class="qty-btn" onclick="changeQty('${escText(p.id)}', 1)">+</button></div>`
             : `<button class="add-btn" onclick="changeQty('${escText(p.id)}', 1)">+ ADD</button>`;
