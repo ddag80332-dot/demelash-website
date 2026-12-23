@@ -62,27 +62,17 @@
       100% { transform:translate3d(var(--sway, 26px), 105vh, 0) rotate(180deg); }
     }
 
-    /* Subtle Top Edge Christmas Lights */
-    .xmas-lights {
-      position:absolute; top:0; left:0; right:0; height:14px;
-      display:flex; justify-content:space-around; align-items:flex-start;
-      pointer-events:none; z-index:1; padding:0 8px;
+    /* Draped Hanging Christmas Lights SVG */
+    .xmas-garland-svg {
+      position:absolute; top:0; left:0; width:100%; height:26px;
+      pointer-events:none; z-index:1; overflow:visible;
     }
-    .xmas-lights::before {
-      content:''; position:absolute; top:2px; left:0; right:0; height:1px;
-      background:rgba(52,211,153,.22);
-    }
-    .x-bulb {
-      width:5px; height:7px; border-radius:50% 50% 60% 60%;
-      margin-top:2px; opacity:.85;
-      animation:bulbTwinkle 2.6s ease-in-out infinite alternate;
-    }
-    .x-bulb.b1 { background:#fbbf24; box-shadow:0 0 7px rgba(251,191,36,.75); animation-delay:0s; }
-    .x-bulb.b2 { background:#ef4444; box-shadow:0 0 7px rgba(239,68,68,.7); animation-delay:.6s; }
-    .x-bulb.b3 { background:#34d399; box-shadow:0 0 7px rgba(52,211,153,.75); animation-delay:1.2s; }
+    .x-glow { animation:bulbTwinkle 2.4s ease-in-out infinite alternate; }
+    .x-glow.d2 { animation-delay:.7s; }
+    .x-glow.d3 { animation-delay:1.4s; }
     @keyframes bulbTwinkle {
-      0% { opacity:.45; transform:scale(.9); }
-      100% { opacity:1; transform:scale(1.1); }
+      0% { opacity:.45; }
+      100% { opacity:1; }
     }
 
     /* Santa Hat next to Brand Name */
@@ -92,32 +82,33 @@
       filter:drop-shadow(0 1px 3px rgba(0,0,0,.45));
     }
 
-    /* Natural Fluffy Snow Drift on Buttons & Nav */
-    .snow-cap, .nav-snow {
-      position:absolute; left:3px; right:3px; top:-6px; height:11px;
-      pointer-events:none; border-radius:0; background:none; box-shadow:none;
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' d='M0,12 C12,2 24,14 38,8 C52,2 64,15 78,7 C92,1 106,13 120,9 L120,18 L0,18 Z'/%3E%3C/svg%3E");
+    /* Unique Snow Drift on ALL Cards (FF, PUBG, Flash Deals, Packages) & Buttons */
+    .card, .flash-card, .pkg-card { position:relative; }
+    .card::after, .flash-card::after, .pkg-card::after {
+      content:''; position:absolute; top:0; right:0; width:64%; height:14px;
+      pointer-events:none; z-index:3;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 20' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' fill-opacity='0.9' d='M10,0 L120,0 L120,14 C108,16 98,6 84,11 C70,15 58,4 42,9 C28,13 18,4 10,0 Z'/%3E%3C/svg%3E");
       background-size:100% 100%;
-      filter:drop-shadow(0 2px 3px rgba(255,255,255,.35));
-      opacity:.95;
+      filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));
     }
-    .nav-snow { left:14px; right:14px; top:-8px; height:13px; }
-    .signin-btn, .tab.active, .install-btn { position:relative; overflow:visible; }
-    .signin-btn::before, .tab.active::before {
-      content:''; position:absolute; left:6px; right:6px; top:-5px; height:9px;
+    .signin-btn, .tab, .install-btn { position:relative; overflow:visible; }
+    .signin-btn::before, .tab.active::before, .install-btn::before {
+      content:''; position:absolute; left:8px; right:8px; top:-5px; height:9px;
       pointer-events:none;
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' d='M0,13 C15,3 30,14 48,7 C66,1 82,14 100,8 C108,5 115,10 120,12 L120,18 L0,18 Z'/%3E%3C/svg%3E");
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' d='M0,14 C16,3 34,15 54,7 C74,1 92,14 120,10 L120,18 L0,18 Z'/%3E%3C/svg%3E");
       background-size:100% 100%;
-      filter:drop-shadow(0 1px 2px rgba(255,255,255,.3));
+      filter:drop-shadow(0 1px 2px rgba(255,255,255,.35));
     }
 
     body.no-xmas #snowLayer,
-    body.no-xmas .xmas-lights,
+    body.no-xmas .xmas-garland-svg,
     body.no-xmas .santa-hat,
-    body.no-xmas .snow-cap,
-    body.no-xmas .nav-snow,
+    body.no-xmas .card::after,
+    body.no-xmas .flash-card::after,
+    body.no-xmas .pkg-card::after,
     body.no-xmas .signin-btn::before,
-    body.no-xmas .tab.active::before { display:none !important; }
+    body.no-xmas .tab.active::before,
+    body.no-xmas .install-btn::before { display:none !important; }
 
     /* Animated Side-Drifting Game Logo Background (Subtle) */
     #ambientBg {
@@ -142,7 +133,7 @@
       position:sticky; top:0; z-index:25;
       background:rgba(6,18,13,.92); backdrop-filter:blur(12px);
       border-bottom:1px solid var(--border);
-      padding:13px 14px 10px; display:flex; align-items:center; justify-content:space-between; gap:8px;
+      padding:16px 14px 10px; display:flex; align-items:center; justify-content:space-between; gap:8px;
       overflow:hidden;
     }
     .topbar-inner { width:100%; max-width:960px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:8px; position:relative; z-index:2; }
@@ -162,23 +153,8 @@
     .signin-btn img { width:18px; height:18px; border-radius:50%; object-fit:cover; }
     .wrap { max-width:960px; margin:0 auto; padding:12px 14px; }
 
-    /* Install App Bar (PWA) */
-    .install-bar {
-      display:flex; align-items:center; justify-content:space-between; gap:10px;
-      background:var(--card); border:1px solid var(--border); border-radius:16px;
-      padding:10px 12px; margin-bottom:14px;
-      box-shadow:0 6px 18px rgba(0,0,0,.28);
-    }
-    .install-left { font-size:12.5px; font-weight:700; color:#d1fae5; display:flex; align-items:center; gap:7px; }
-    .install-btn {
-      border:0; background:linear-gradient(135deg,#059669,#10b981);
-      color:#022c22; font-weight:900; font-size:12px; padding:9px 14px; border-radius:12px;
-      cursor:pointer; white-space:nowrap; font-family:'Outfit',sans-serif;
-      box-shadow:0 4px 14px rgba(16,185,129,.35);
-    }
-
     /* Auto-Sliding Banner Carousel */
-    .carousel-wrap { margin-bottom:16px; }
+    .carousel-wrap { margin-bottom:14px; }
     .carousel-track {
       display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth;
       border-radius:20px; border:1px solid var(--border);
@@ -187,8 +163,8 @@
     .carousel-track::-webkit-scrollbar { display:none; }
     .carousel-slide {
       min-width:100%; scroll-snap-align:start; position:relative; cursor:pointer;
-      min-height:170px; display:flex; align-items:center; justify-content:space-between;
-      padding:20px 18px; overflow:hidden;
+      min-height:165px; display:flex; align-items:center; justify-content:space-between;
+      padding:18px; overflow:hidden;
       background:radial-gradient(circle at 85% 20%, rgba(16,185,129,.32), transparent 50%),
                  linear-gradient(135deg, #031f15 0%, #064e3b 55%, #047857 100%);
     }
@@ -198,13 +174,30 @@
     .carousel-title { margin:0 0 5px; font-size:21px; font-weight:900; color:#fff; line-height:1.15; font-family:'Outfit','Noto Sans Ethiopic',sans-serif; }
     .carousel-sub { margin:0; font-size:12.5px; color:#d1fae5; line-height:1.4; }
     .carousel-art {
-      position:relative; z-index:2; width:76px; height:76px; border-radius:18px;
+      position:relative; z-index:2; width:74px; height:74px; border-radius:18px;
       object-fit:cover; border:2px solid rgba(52,211,153,.55);
       box-shadow:0 8px 20px rgba(0,0,0,.4); flex-shrink:0;
     }
     .carousel-dots { display:flex; justify-content:center; gap:6px; margin-top:10px; }
     .c-dot { width:8px; height:8px; border-radius:999px; background:rgba(134,168,152,.35); border:0; padding:0; cursor:pointer; transition:all .2s; }
     .c-dot.active { width:24px; background:var(--accent-2); }
+
+    /* Unique Bottom-Placed Install App Card */
+    .install-card {
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      background:linear-gradient(135deg, rgba(6,78,59,.45), rgba(14,34,25,.95));
+      border:1px solid rgba(52,211,153,.32); border-radius:18px;
+      padding:14px 16px; margin-top:22px;
+      box-shadow:0 8px 22px rgba(0,0,0,.32);
+    }
+    .install-info b { display:block; font-size:14px; color:#fff; margin-bottom:2px; }
+    .install-info small { font-size:11.5px; color:var(--muted); }
+    .install-btn {
+      border:0; background:linear-gradient(135deg,#059669,#34d399);
+      color:#022c22; font-weight:900; font-size:12px; padding:10px 15px; border-radius:12px;
+      cursor:pointer; white-space:nowrap; font-family:'Outfit',sans-serif;
+      box-shadow:0 4px 14px rgba(16,185,129,.35);
+    }
 
     .hero {
       background: radial-gradient(circle at 85% 20%, rgba(16,185,129,.28), transparent 45%),
@@ -268,10 +261,10 @@
     /* Flash Deals */
     .flash-row { display:flex; gap:12px; overflow-x:auto; padding-bottom:8px; margin-bottom:14px; }
     .flash-row::-webkit-scrollbar { display:none; }
-    .flash-card { min-width:182px; max-width:182px; background:var(--card); border:1px solid var(--border); border-radius:18px; overflow:hidden; position:relative; box-shadow:0 6px 18px rgba(0,0,0,.3); cursor:pointer; flex-shrink:0; }
+    .flash-card { min-width:182px; max-width:182px; background:var(--card); border:1px solid var(--border); border-radius:18px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.3); cursor:pointer; flex-shrink:0; }
     .flash-img { width:100%; height:105px; object-fit:cover; display:block; background:#022c22; }
     .flash-inner { padding:10px 12px 12px; }
-    .flash-badge { position:absolute; top:8px; left:8px; background:#dc2626; color:#fff; font-size:10px; font-weight:900; padding:3px 8px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,.35); }
+    .flash-badge { position:absolute; top:8px; left:8px; z-index:4; background:#dc2626; color:#fff; font-size:10px; font-weight:900; padding:3px 8px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,.35); }
     .flash-game { font-size:10.5px; font-weight:700; color:var(--muted); margin-bottom:2px; }
     .flash-name { font-size:13px; font-weight:900; color:#fff; margin-bottom:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .flash-prices { display:flex; align-items:baseline; gap:6px; margin-bottom:7px; }
@@ -351,7 +344,7 @@
     .btn-green { background:var(--accent); color:#022c22; }
     .btn-soft { background:var(--accent-soft); color:var(--accent-2); }
 
-    .store-footer { margin-top:28px; padding:20px 16px; background:var(--card); border:1px solid var(--border); border-radius:20px; }
+    .store-footer { margin-top:20px; padding:20px 16px; background:var(--card); border:1px solid var(--border); border-radius:20px; }
     .ft-top { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:14px; border-bottom:1px solid var(--border); }
     .ft-brand { display:flex; align-items:center; gap:10px; }
     .ft-brand img { width:38px; height:38px; border-radius:50%; object-fit:cover; border:2px solid var(--accent); }
@@ -403,11 +396,18 @@
   <div id="toast" class="toast"></div>
 
   <div class="topbar">
-    <div class="xmas-lights" aria-hidden="true">
-      <span class="x-bulb b1"></span><span class="x-bulb b2"></span><span class="x-bulb b3"></span>
-      <span class="x-bulb b1"></span><span class="x-bulb b2"></span><span class="x-bulb b3"></span>
-      <span class="x-bulb b1"></span><span class="x-bulb b2"></span><span class="x-bulb b3"></span>
-    </div>
+    <!-- Draped Hanging Christmas Lights -->
+    <svg class="xmas-garland-svg" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,2 Q55,20 115,4 Q195,22 285,4 Q345,20 400,2" fill="none" stroke="rgba(52,211,153,0.35)" stroke-width="1.3"/>
+      <circle class="x-glow" cx="35" cy="11" r="3" fill="#fbbf24"/>
+      <circle class="x-glow d2" cx="78" cy="12" r="3" fill="#ef4444"/>
+      <circle class="x-glow d3" cx="155" cy="13" r="3" fill="#34d399"/>
+      <circle class="x-glow" cx="200" cy="15" r="3" fill="#fbbf24"/>
+      <circle class="x-glow d2" cx="245" cy="13" r="3" fill="#ef4444"/>
+      <circle class="x-glow d3" cx="322" cy="12" r="3" fill="#34d399"/>
+      <circle class="x-glow" cx="365" cy="11" r="3" fill="#fbbf24"/>
+    </svg>
+
     <div class="topbar-inner">
       <div class="brand" onclick="switchView('home')">
         <button id="backBtn" class="back-btn" style="display:none" onclick="event.stopPropagation();switchView('home')">←</button>
@@ -431,15 +431,6 @@
   </div>
 
   <div class="wrap" id="homeView">
-    <!-- Install App Bar -->
-    <div class="install-bar" id="installBar">
-      <div class="install-left">✦ <span>ደመላሽ TOP UP on your home screen</span></div>
-      <button class="install-btn" onclick="triggerInstallApp()">
-        <span class="snow-cap" aria-hidden="true"></span>
-        ↓ Install App
-      </button>
-    </div>
-
     <!-- Auto-Sliding Banner Carousel -->
     <div class="carousel-wrap">
       <div id="bannerTrack" class="carousel-track"></div>
@@ -458,6 +449,15 @@
     <div id="flashBox"></div>
     <div id="homeGrid">Loading services...</div>
     <div id="announceBox"></div>
+
+    <!-- Unique Install App Card (Placed neatly above Footer) -->
+    <div class="install-card" id="installBar">
+      <div class="install-info">
+        <b>📲 ደመላሽ TOP UP App</b>
+        <small>በፍጥነት ለመግዛት ስልክዎ ላይ እንደ App ይጫኑት</small>
+      </div>
+      <button class="install-btn" onclick="triggerInstallApp()">↓ Install App</button>
+    </div>
 
     <div class="store-footer">
       <div class="ft-top">
@@ -644,7 +644,6 @@
 
   <div class="nav-wrap">
     <div class="nav">
-      <div class="nav-snow" aria-hidden="true"></div>
       <button id="nav-home" class="active" onclick="switchView('home')">
         <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
         <span>HOME</span>
@@ -746,7 +745,7 @@
       showToast('Logged out.');
     };
 
-    // PWA Install App
+    // PWA Install App (Handles Telegram Mini App vs Chrome)
     let deferredInstallPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -757,8 +756,11 @@
         deferredInstallPrompt.prompt();
         await deferredInstallPrompt.userChoice;
         deferredInstallPrompt = null;
+      } else if (tg?.openLink && TG_INIT_DATA) {
+        showToast('በ Chrome እየተከፈተ ነው... እዚያ Install App ይጫኑ!');
+        setTimeout(() => tg.openLink(SITE_URL), 700);
       } else {
-        showToast('በ Chrome ሜኑ (⋮) → "Add to Home screen" በመጫን እንደ App ይጫኑት!');
+        showToast('በ Chrome ሜኑ (⋮) → "Install app" ወይም "Add to Home screen" ይጫኑ!');
       }
     };
 
