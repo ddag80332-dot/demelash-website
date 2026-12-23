@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ደመላሽ TOP UP — Independent third-party digital top-up reseller for games, gift cards, and Telegram services." />
+  <link rel="canonical" href="https://demelash.store/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://demelash.store/" />
+  <meta property="og:title" content="ደመላሽ TOP UP — Digital Top-Up Reseller" />
+  <meta property="og:description" content="Free Fire, PUBG Mobile, Poppo Live, Gift Cards, Telegram Stars, Premium እና TikTok Coin በቅጽበት ይግዙ።" />
   <title>ደመላሽ TOP UP — Digital Top-Up Reseller</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +20,7 @@
     body { margin:0; font-family:'Plus Jakarta Sans','Noto Sans Ethiopic',system-ui,sans-serif; background:var(--bg); color:var(--ink); padding-bottom:145px; -webkit-font-smoothing:antialiased; position:relative; overflow-x:hidden; }
     h1, h2, .brand, .sec-title, .card-title, .tab, .nav button { font-family:'Outfit','Noto Sans Ethiopic',sans-serif; }
 
-    /* Animated Floating Game Logo Background */
+    /* Animated Side-Drifting Game Logo Background */
     #ambientBg {
       position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
       opacity:.22;
@@ -23,13 +29,13 @@
       position:absolute; border-radius:18px; object-fit:cover;
       box-shadow:0 8px 24px rgba(6,95,70,.12);
       border:1px solid rgba(16,185,129,.22);
-      animation:ambFloat var(--dur, 26s) ease-in-out infinite alternate;
+      animation:ambSideDrift var(--dur, 34s) ease-in-out infinite alternate;
       will-change:transform;
     }
-    @keyframes ambFloat {
+    @keyframes ambSideDrift {
       0% { transform:translate3d(0, 0, 0) rotate(var(--rot, -6deg)) scale(1); }
-      50% { transform:translate3d(var(--dx, 18px), var(--dy, -26px), 0) rotate(calc(var(--rot, -6deg) + 8deg)) scale(1.04); }
-      100% { transform:translate3d(calc(var(--dx, 18px) * -0.7), var(--dy, -26px), 0) rotate(calc(var(--rot, -6deg) - 5deg)) scale(.98); }
+      50% { transform:translate3d(var(--drift-x, 42px), var(--dy, -9px), 0) rotate(calc(var(--rot, -6deg) + 5deg)) scale(1.03); }
+      100% { transform:translate3d(calc(var(--drift-x, 42px) * -1), calc(var(--dy, -9px) * -0.5), 0) rotate(calc(var(--rot, -6deg) - 5deg)) scale(.99); }
     }
 
     .topbar, .wrap, .cart-bar, .nav-wrap, .modal-overlay, .toast { position:relative; z-index:1; }
@@ -77,12 +83,6 @@
     .card:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(6,95,70,.12); }
     .thumb { width:100%; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; font-size:15px; text-align:center; overflow:hidden; background:#e6f3ec; }
     .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
-    .t-pubg { background:linear-gradient(135deg,#0f766e,#064e3b); }
-    .t-ff { background:linear-gradient(135deg,#047857,#022c22); }
-    .t-stars { background:linear-gradient(135deg,#0d9488,#115e59); }
-    .t-prem { background:linear-gradient(135deg,#059669,#065f46); }
-    .t-tt { background:linear-gradient(135deg,#111827,#064e3b); }
-    .t-vouch { background:linear-gradient(135deg,#15803d,#052e16); }
     .card-body { padding:11px 8px 12px; text-align:center; background:#fff; }
     .card-title { font-size:13px; font-weight:800; color:#0f172a; text-transform:uppercase; }
     .card-sub { font-size:10px; font-weight:700; color:var(--accent); margin-top:3px; letter-spacing:.6px; }
@@ -185,7 +185,6 @@
     .btn-green { background:var(--accent); color:#fff; }
     .btn-soft { background:var(--accent-soft); color:#065f46; }
 
-    /* Clean Footer */
     .store-footer { margin-top:28px; padding:20px 16px; background:rgba(255,255,255,.96); border:1px solid #d1fae5; border-radius:20px; }
     .ft-top { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:14px; border-bottom:1px solid #e6f3ec; }
     .ft-brand { display:flex; align-items:center; gap:10px; }
@@ -316,7 +315,7 @@
 
     <div class="id-box">
       <div class="id-row">
-        <input id="trackOrderInput" placeholder="Track Order ID (ለምሳሌ ORD-251346645)" />
+        <input id="trackOrderInput" placeholder="Track Order ID (e.g. ORD-251346645)" />
         <button class="check-btn" onclick="trackManualOrder()">CHECK</button>
       </div>
     </div>
@@ -412,7 +411,7 @@
       <div class="success-icon">🎁</div>
       <h2>Enter Giveaway</h2>
       <p class="modal-sub">በነፃ ለመሳተፍ Player ID እና Telegram Username ያስገቡ</p>
-      <input id="gwPlayerId" class="promo-input" style="margin-bottom:10px;" placeholder="Player ID (ለምሳሌ 15391179488)" />
+      <input id="gwPlayerId" class="promo-input" style="margin-bottom:10px;" placeholder="Player ID (e.g. 15391179488)" />
       <input id="gwContact" class="promo-input" style="margin-bottom:14px;" placeholder="Telegram @username (optional)" />
       <button class="modal-btn" onclick="submitGiveaway()">ENTER FOR FREE</button>
       <button class="btn-sm btn-soft" style="width:100%;margin-top:8px;" onclick="document.getElementById('giveawayModal').style.display='none'">Cancel</button>
@@ -449,6 +448,7 @@
   </div>
 
   <script>
+    const SITE_URL = 'https://demelash.store';
     const API_BASE = 'https://freefire-bot-19vi.onrender.com';
     const HIST_KEY = 'demelash_web_id_history_v1';
     const ORDERS_KEY = 'demelash_web_orders_v1';
@@ -487,17 +487,17 @@
         '/assets/1797826837105.jpg'
       ];
       const spots = [
-        { left:'6%', top:'14%', size:62, rot:'-10deg', dx:'16px', dy:'-22px', dur:'24s' },
-        { left:'74%', top:'18%', size:54, rot:'12deg', dx:'-18px', dy:'-20px', dur:'28s' },
-        { left:'16%', top:'46%', size:50, rot:'8deg', dx:'20px', dy:'-24px', dur:'30s' },
-        { left:'80%', top:'52%', size:64, rot:'-8deg', dx:'-16px', dy:'-28px', dur:'26s' },
-        { left:'10%', top:'78%', size:58, rot:'-14deg', dx:'18px', dy:'-18px', dur:'29s' },
-        { left:'68%', top:'80%', size:52, rot:'9deg', dx:'-20px', dy:'-22px', dur:'25s' },
-        { left:'46%', top:'34%', size:46, rot:'-5deg', dx:'14px', dy:'-16px', dur:'32s' }
+        { left:'4%', top:'14%', size:62, rot:'-8deg', driftX:'46px', dy:'-8px', dur:'34s' },
+        { left:'68%', top:'18%', size:54, rot:'10deg', driftX:'-48px', dy:'-10px', dur:'38s' },
+        { left:'12%', top:'46%', size:50, rot:'6deg', driftX:'44px', dy:'-12px', dur:'42s' },
+        { left:'72%', top:'52%', size:64, rot:'-7deg', driftX:'-42px', dy:'-8px', dur:'36s' },
+        { left:'6%', top:'78%', size:58, rot:'-10deg', driftX:'40px', dy:'-6px', dur:'40s' },
+        { left:'64%', top:'80%', size:52, rot:'8deg', driftX:'-46px', dy:'-10px', dur:'35s' },
+        { left:'42%', top:'34%', size:46, rot:'-5deg', driftX:'36px', dy:'-7px', dur:'44s' }
       ];
       box.innerHTML = spots.map((s, i) => `
         <img class="amb-icon" src="${API_BASE}${icons[i % icons.length]}" alt="" loading="lazy"
-          style="left:${s.left};top:${s.top};width:${s.size}px;height:${s.size}px;--rot:${s.rot};--dx:${s.dx};--dy:${s.dy};--dur:${s.dur};" />
+          style="left:${s.left};top:${s.top};width:${s.size}px;height:${s.size}px;--rot:${s.rot};--drift-x:${s.driftX};--dy:${s.dy};--dur:${s.dur};" />
       `).join('');
     }
     initAmbientBackground();
@@ -583,6 +583,7 @@
     }
 
     window.openPayLink = (orderId, url) => {
+      if (!url || !/^https?:\/\//i.test(url)) return showToast('Invalid payment link.');
       addToList(PAID_CLICK_KEY, orderId);
       window.open(url, '_blank', 'noopener');
       renderOrders();
@@ -687,7 +688,7 @@
       const imgSrc = fullImgUrl(g.img);
       const thumbHtml = imgSrc
         ? `<div class="thumb"><img src="${escText(imgSrc)}" alt="${escText(g.title)}" loading="lazy" /></div>`
-        : `<div class="thumb ${escText(g.cls || '')}">${escText(g.title)}</div>`;
+        : `<div class="thumb">${escText(g.title)}</div>`;
       return `<div class="card" onclick="openGame('${escText(key)}')">${thumbHtml}<div class="card-body"><div class="card-title">${escText(g.title)}</div><div class="card-sub">${escText(g.sub)}</div></div></div>`;
     }
 
@@ -783,7 +784,6 @@
       bar.style.display = 'flex';
     }
 
-    // --- 2-Step Checkout Modal Logic ---
     window.openCheckoutModal = () => {
       const g = GAMES[currentGameKey];
       const { count, total, lines } = getCartSummaryData();
@@ -879,6 +879,7 @@
             items,
             playerId: verifiedPlayer.id,
             promoCode: promoCode || null,
+            returnUrl: SITE_URL,
             initData: TG_INIT_DATA
           })
         });
@@ -1031,7 +1032,7 @@
         const thumbUrl = getOrderThumb(o);
         const gameTitle = o.service || o.product || 'Order';
         const safeOrd = escText(o.orderId);
-        const safeUrl = escText(o.checkoutUrl || '');
+        const safeUrl = String(o.checkoutUrl || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
         let bottomHtml = '';
         if (isDone) {
