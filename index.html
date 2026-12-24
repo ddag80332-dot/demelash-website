@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://demelash.store/" />
   <meta property="og:title" content="ደመላሽ TOP UP — Digital Top-Up Reseller" />
-  <meta property="og:description" content="Free Fire, PUBG Mobile, Poppo Live, Gift Cards, Telegram Stars, Premium እና TikTok Coin በቅጽበት ይግዙ።" />
+  <meta property="og:description" content="Free Fire, PUBG Mobile, Blood Strike, Bigo Live, Poppo Live, Gift Cards, Telegram Stars, Premium እና TikTok Coin በቅጽበት ይግዙ።" />
   <meta property="og:image" content="https://freefire-bot-19vi.onrender.com/assets/logo.jpg" />
   <title>ደመላሽ TOP UP — Digital Top-Up Reseller</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -388,6 +388,7 @@
 
     .order-actions { display:flex; gap:8px; margin-top:10px; padding-top:10px; border-top:1px solid var(--border); flex-wrap:wrap; align-items:center; }
     .delivered-banner { margin-top:10px; padding:9px 12px; background:rgba(16,185,129,.16); border:1px solid rgba(52,211,153,.35); color:#34d399; border-radius:10px; font-size:12.5px; font-weight:800; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    .failed-banner { margin-top:10px; padding:9px 12px; background:rgba(239,68,68,.13); border:1px solid rgba(239,68,68,.35); color:#fca5a5; border-radius:10px; font-size:12.5px; font-weight:800; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
     .checking-banner { margin-top:10px; padding:9px 12px; background:rgba(245,158,11,.14); border:1px solid rgba(251,191,36,.35); color:#fde68a; border-radius:10px; font-size:12.5px; font-weight:800; display:flex; align-items:center; gap:6px; }
     .btn-sm { border:0; border-radius:8px; padding:8px 13px; font-size:12.5px; font-weight:800; cursor:pointer; font-family:'Outfit',sans-serif; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:5px; }
     .btn-green { background:var(--accent); color:#022c22; } .btn-soft { background:var(--accent-soft); color:var(--accent-2); }
@@ -1109,6 +1110,7 @@
     const LANG_KEY = 'demelash_lang_v1';
     const REF_KEY = 'demelash_ref_by_v1';
     const SNOW_PREF_KEY = 'demelash_snow_off_v1';
+    const ORDER_TTL_MS = 15 * 60 * 1000;
 
     /* Reusable Crisp SVG Icons (Zero Emojis) */
     const SVG_USER = `<svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>`;
@@ -1117,6 +1119,7 @@
     const SVG_GIFT = `<svg class="ic ic-sm" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>`;
     const SVG_CLOCK = `<svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`;
     const SVG_CHECK = `<svg class="ic ic-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const SVG_X = `<svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>`;
     const SVG_REPEAT = `<svg class="ic ic-sm" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`;
     const SVG_CROWN = `<svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M2 20h20M4 17l2-10 6 5 6-5 2 10z"/></svg>`;
     const SVG_BAG = `<svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`;
@@ -1228,7 +1231,7 @@
           <div class="res-card">
             <div class="res-tag">${SVG_CROWN} APPROVED RESELLER</div>
             <h2 class="res-title">Reseller Dashboard</h2>
-            <p class="res-sub">ሁሉም የ Free Fire, PUBG እና Voucher ዋጋዎች በራሱ በ Reseller ዋጋ ይታዩዎታል • ${escText(resellerData.channel || '')}</p>
+            <p class="res-sub">ሁሉም የ Free Fire, PUBG, Bigo, Blood Strike እና Voucher ዋጋዎች በራሱ በ Reseller ዋጋ ይታዩዎታል • ${escText(resellerData.channel || '')}</p>
             <div class="res-stats">
               <div class="res-stat"><b>${st.completedOrders || 0}</b><small>Orders (${st.todayOrders || 0} today)</small></div>
               <div class="res-stat"><b style="color:var(--accent-2);">${st.totalSpent || 0} ETB</b><small>Total Spent</small></div>
@@ -1552,7 +1555,8 @@
     const DEFAULT_BANNERS = [
       { tag:'INSTANT TOP-UP', title:'FREE FIRE DIAMONDS', sub:'110 Diamonds, Level Up & Memberships በቅጽበት!', img:'/assets/1797788958227.jpg', svcKey:'freefire' },
       { tag:'BEST PRICES', title:'PUBG MOBILE UC', sub:'60 UC እስከ 8100 UC — ፈጣን እና አስተማማኝ!', img:'/assets/1797788825114.jpg', svcKey:'pubg' },
-      { tag:'TELEGRAM', title:'STARS & PREMIUM', sub:'Telegram Stars እና Premium በቀላሉ በብር ይግዙ!', img:'/assets/IMG_20261221_074020_158.jpg', svcKey:'stars' }
+      { tag:'NEW GAMES', title:'BLOOD STRIKE & BIGO', sub:'Blood Strike Gold (MENA) እና Bigo Live Diamonds በቅጽበት!', img:'/assets/bloodstrike.jpeg', svcKey:'bloodstrike' },
+      { tag:'TELEGRAM', title:'STARS & PREMIUM', sub:'Telegram Stars እና Premium በቀላሉ በብር ይግዙ!', img:'/assets/01a1ecef-7773-7413-9dc9-85195317be16.jpg', svcKey:'premium' }
     ];
 
     function renderBanners(list) {
@@ -1576,7 +1580,7 @@
 
     function initAmbientBackground() {
       const box = document.getElementById('ambientBg'); if (!box) return;
-      const icons = ['/assets/1797788958227.jpg','/assets/1797788825114.jpg','/assets/IMG_20261221_074020_158.jpg','/assets/Screenshot_20261221_073827_Telegram.jpg','/assets/IMG_20261221_073600_619.jpg','/assets/1797788946253.jpg','/assets/1797826837105.jpg'];
+      const icons = ['/assets/1797788958227.jpg','/assets/1797788825114.jpg','/assets/bloodstrike.jpeg','/assets/bigo%20(1).jpeg','/assets/01a1ecef-7773-7413-9dc9-85195317be16.jpg','/assets/1797788946253.jpg','/assets/1797826837105.jpg'];
       const spots = [
         { left:'4%', top:'14%', size:62, rot:'-8deg', driftX:'46px', dy:'-8px', dur:'34s' },
         { left:'68%', top:'18%', size:54, rot:'10deg', driftX:'-48px', dy:'-10px', dur:'38s' },
@@ -1596,7 +1600,7 @@
     let GAMES = {}, activeTab = 'all', currentGameKey = null, activeCatKey = 'all', cart = {}, busy = false, verifiedPlayer = null, orderFilter = 'all';
     let catalogRetryTimer = null, deepLinkHandled = false, salesTickerTimer = null;
     const pollTimers = {};
-    const POPULAR_IDS = new Set(['ff_110', 'ff_weekly', 'ff_lvl_30', 'pubg_60', 'pubg_325', 'stars_50', 'prem_3m']);
+    const POPULAR_IDS = new Set(['ff_110', 'ff_weekly', 'ff_lvl_30', 'pubg_60', 'pubg_325', 'bigo_50', 'bigo_100', 'bs_105', 'bs_lvl_pass', 'stars_50', 'prem_3m']);
     const SECTIONS = [{ key: 'topup', title: 'TOP UP' }, { key: 'tg', title: 'TELEGRAM PREMIUM & STARS' }, { key: 'manual', title: 'MANUAL TOP-UP' }, { key: 'voucher', title: 'GIFT CARDS' }];
 
     function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.style.display = 'block'; clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3500); }
@@ -1627,14 +1631,39 @@
     function renderIdHistory() { const box = document.getElementById('idHistory'); if (!box || !currentGameKey) return; const list = getAllHistory()[currentGameKey] || []; if (!list.length) { box.innerHTML = ''; return; } box.innerHTML = list.map(x => { const label = x.name ? (x.name + ' • ' + x.id) : x.id; const safeId = String(x.id).replace(/\\/g, '\\\\').replace(/'/g, "\\'"); const safeName = String(x.name || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"); return `<span class="hist-chip" onclick="useSavedId('${safeId}','${safeName}')">${escText(label)} <span class="hist-del" onclick="removeIdHistory(event,'${safeId}')">×</span></span>`; }).join(''); }
 
     function getSavedOrders() { try { return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); } catch { return []; } }
-    function saveLocalOrder(ord) { const list = getSavedOrders().filter(o => o.orderId !== ord.orderId); list.unshift(ord); try { localStorage.setItem(ORDERS_KEY, JSON.stringify(list.slice(0, 30))); } catch {} updatePendingSticky(); }
+    function expireOldLocalOrders() {
+      const list = getSavedOrders();
+      const now = Date.now();
+      let changed = false;
+      for (const o of list) {
+        if (String(o.status || '').toUpperCase() === 'PENDING' && o.createdAt) {
+          if (now - new Date(o.createdAt).getTime() >= ORDER_TTL_MS) {
+            o.status = 'EXPIRED';
+            o.checkoutUrl = '';
+            changed = true;
+          }
+        }
+      }
+      if (changed) {
+        try { localStorage.setItem(ORDERS_KEY, JSON.stringify(list)); } catch {}
+      }
+      return list;
+    }
+    function saveLocalOrder(ord) {
+      const cleanOrd = { createdAt: new Date().toISOString(), ...ord };
+      const list = getSavedOrders().filter(o => o.orderId !== cleanOrd.orderId);
+      list.unshift(cleanOrd);
+      try { localStorage.setItem(ORDERS_KEY, JSON.stringify(list.slice(0, 30))); } catch {}
+      updatePendingSticky();
+    }
 
     /* Sticky Pending Order Bar */
     function updatePendingSticky() {
       const bar = document.getElementById('pendingSticky');
       const txt = document.getElementById('pendingStickyText');
       if (!bar || !txt) return;
-      const pending = getSavedOrders().find(o => ['PENDING', 'PROCESSING', 'PROCESSING_RETRY'].includes(String(o.status || '').toUpperCase()));
+      const list = expireOldLocalOrders();
+      const pending = list.find(o => ['PENDING', 'PROCESSING', 'PROCESSING_RETRY'].includes(String(o.status || '').toUpperCase()));
       if (pending) {
         txt.textContent = `Pending #${pending.orderId} • ${pending.product}`;
         bar.style.display = 'flex';
@@ -1660,13 +1689,15 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok || !Array.isArray(data.orders)) return;
-        const local = getSavedOrders();
+        const local = expireOldLocalOrders();
         const map = new Map();
         for (const o of local) if (o?.orderId) map.set(o.orderId, o);
         for (const o of data.orders) {
           if (!o?.orderId) continue;
           const prev = map.get(o.orderId);
-          map.set(o.orderId, prev ? { ...prev, ...o, checkoutUrl: o.checkoutUrl || prev.checkoutUrl || '' } : o);
+          const st = String(o.status || 'PENDING').toUpperCase();
+          const isFinal = ['COMPLETED', 'EXPIRED', 'CANCELLED', 'FAILED'].includes(st);
+          map.set(o.orderId, prev ? { ...prev, ...o, checkoutUrl: isFinal ? '' : (o.checkoutUrl || prev.checkoutUrl || '') } : o);
         }
         const merged = Array.from(map.values()).slice(0, 30);
         try { localStorage.setItem(ORDERS_KEY, JSON.stringify(merged)); } catch {}
@@ -1904,7 +1935,7 @@
         if (res.status === 401 || data.requireAuth) { closeCheckoutModal(); pendingAuthAction = () => openCheckoutModal(verifiedPlayer.id); return openAuthModal(data.error || 'ለመግዛት መጀመሪያ Sign In ያድርጉ።'); }
         if (!res.ok || !data.ok || !data.checkoutUrl) return showToast(data.error || 'የክፍያ ሊንክ መፍጠር አልተቻለም።');
         const { lines } = getCartSummaryData();
-        saveLocalOrder({ orderId: data.orderId, svcKey: currentGameKey, service: GAMES[currentGameKey]?.title || currentGameKey, product: lines.join(', '), orderItems: items, amount: data.amount, playerId: verifiedPlayer.id, status: 'PENDING', checkoutUrl: data.checkoutUrl });
+        saveLocalOrder({ orderId: data.orderId, svcKey: currentGameKey, service: GAMES[currentGameKey]?.title || currentGameKey, product: lines.join(', '), orderItems: items, amount: data.amount, playerId: verifiedPlayer.id, status: 'PENDING', checkoutUrl: data.checkoutUrl, createdAt: new Date().toISOString() });
         cart = {}; renderPackages(); updateCartBar(); closeCheckoutModal(); window.location.href = data.checkoutUrl;
       } catch { showToast('ኔትወርክ ችግር አጋጥሟል።'); }
       finally { busy = false; btn.disabled = false; btn.textContent = 'Confirm & Pay'; }
@@ -1931,23 +1962,54 @@
         const res = await fetch(API_BASE + '/api/miniapp/check-status', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderId, initData: TG_INIT_DATA, tgUser: tgUser || null }) });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) { if (!silent) showToast(data.error || 'Order አልተገኘም።'); return; }
-        const mergedOrder = { ...(data.order || {}), orderId: data.order?.orderId || orderId, status: data.status, voucherCodes: data.order?.voucherCodes || [] };
+        const stUpper = String(data.status || 'PENDING').toUpperCase();
+        const isTerminalFail = ['EXPIRED', 'CANCELLED', 'FAILED'].includes(stUpper);
+        const mergedOrder = {
+          ...(data.order || {}),
+          orderId: data.order?.orderId || orderId,
+          status: stUpper,
+          checkoutUrl: (stUpper === 'COMPLETED' || isTerminalFail) ? '' : (data.order?.checkoutUrl || ''),
+          voucherCodes: data.order?.voucherCodes || []
+        };
         const list = getSavedOrders(); let found = list.find(o => o.orderId === orderId);
         if (found) { Object.assign(found, mergedOrder); localStorage.setItem(ORDERS_KEY, JSON.stringify(list)); }
         else if (data.order) saveLocalOrder(mergedOrder);
         updatePendingSticky();
         renderOrders();
-        if (data.status === 'COMPLETED') { if (pollTimers[orderId]) { clearInterval(pollTimers[orderId]); delete pollTimers[orderId]; } showCompleteModal(mergedOrder); loadResellerInfo(); }
-        else { if (!silent) showToast(data.message || ('Status: ' + data.status)); startBackgroundPoll(orderId); }
+        if (stUpper === 'COMPLETED') {
+          if (pollTimers[orderId]) { clearInterval(pollTimers[orderId]); delete pollTimers[orderId]; }
+          showCompleteModal(mergedOrder);
+          loadResellerInfo();
+        } else if (isTerminalFail) {
+          if (pollTimers[orderId]) { clearInterval(pollTimers[orderId]); delete pollTimers[orderId]; }
+          if (!silent) showToast(data.message || 'የክፍያ ጊዜው አልፏል (Expired)።');
+        } else {
+          if (!silent) showToast(data.message || ('Status: ' + stUpper));
+          startBackgroundPoll(orderId);
+        }
       } catch { if (!silent) showToast('ኔትወርክ ችግር አጋጥሟል።'); }
     };
 
     window.trackManualOrder = () => { const id = document.getElementById('trackOrderInput').value.trim().toUpperCase(); if (!id) return showToast('እባክዎ Order ID ያስገቡ።'); checkOrder(id); };
     window.setOrderFilter = (filter, btn) => { orderFilter = filter; document.querySelectorAll('#orderFilterTabs .tab').forEach(b => b.classList.toggle('active', b === btn)); renderOrders(); };
-    function getOrderThumb(o) { if (o.svcKey && GAMES[o.svcKey]?.img) return fullImgUrl(GAMES[o.svcKey].img); const txt = ((o.service || '') + ' ' + (o.product || '')).toLowerCase(); if (txt.includes('free fire') || txt.includes('diamond')) return fullImgUrl(GAMES.freefire?.img); if (txt.includes('pubg') || txt.includes('uc')) return fullImgUrl(GAMES.pubg?.img); if (txt.includes('poppo')) return fullImgUrl(GAMES.poppo?.img); if (txt.includes('stars')) return fullImgUrl(GAMES.stars?.img); if (txt.includes('premium')) return fullImgUrl(GAMES.premium?.img); if (txt.includes('tiktok')) return fullImgUrl(GAMES.tiktok?.img); return API_BASE + '/assets/logo.jpg'; }
+    function getOrderThumb(o) {
+      if (o.svcKey && GAMES[o.svcKey]?.img) return fullImgUrl(GAMES[o.svcKey].img);
+      const txt = ((o.service || '') + ' ' + (o.product || '')).toLowerCase();
+      if (txt.includes('bigo')) return fullImgUrl(GAMES.bigo?.img || '/assets/bigo%20(1).jpeg');
+      if (txt.includes('blood') || txt.includes('strike')) return fullImgUrl(GAMES.bloodstrike?.img || '/assets/bloodstrike.jpeg');
+      if (txt.includes('free fire') || txt.includes('diamond')) return fullImgUrl(GAMES.freefire?.img);
+      if (txt.includes('pubg') || txt.includes('uc')) return fullImgUrl(GAMES.pubg?.img);
+      if (txt.includes('poppo')) return fullImgUrl(GAMES.poppo?.img);
+      if (txt.includes('stars')) return fullImgUrl(GAMES.stars?.img);
+      if (txt.includes('premium')) return fullImgUrl(GAMES.premium?.img || '/assets/01a1ecef-7773-7413-9dc9-85195317be16.jpg');
+      if (txt.includes('tiktok')) return fullImgUrl(GAMES.tiktok?.img);
+      return API_BASE + '/assets/logo.jpg';
+    }
 
     function renderOrders() {
-      const el = document.getElementById('ordersList'); const countEl = document.getElementById('ordersCount'); const allOrders = getSavedOrders(); const paidClicked = getList(PAID_CLICK_KEY); const checkedOnce = getList(CHECKED_ONCE_KEY);
+      const el = document.getElementById('ordersList'); const countEl = document.getElementById('ordersCount');
+      const allOrders = expireOldLocalOrders();
+      const paidClicked = getList(PAID_CLICK_KEY); const checkedOnce = getList(CHECKED_ONCE_KEY);
       const orders = allOrders.filter(o => { const st = String(o.status || 'PENDING').toUpperCase(); if (orderFilter === 'delivered') return st === 'COMPLETED'; if (orderFilter === 'pending') return st === 'PENDING' || st === 'PROCESSING' || st === 'PROCESSING_RETRY'; if (orderFilter === 'failed') return st === 'EXPIRED' || st === 'CANCELLED' || st === 'FAILED'; return true; });
       if (countEl) countEl.textContent = orders.length + ' shown';
       if (!orders.length) { el.innerHTML = '<div class="ord-card" style="text-align:center;color:var(--muted);font-weight:700;padding:22px;">ምንም ትዕዛዝ አልተገኘም።</div>'; return; }
@@ -1955,16 +2017,21 @@
         const st = String(o.status || 'PENDING').toUpperCase(); const isDone = st === 'COMPLETED', isFail = ['EXPIRED','CANCELLED','FAILED'].includes(st);
         const hasPaidClick = paidClicked.includes(o.orderId), alreadyChecked = checkedOnce.includes(o.orderId);
         const cardCls = isDone ? 'st-done' : (isFail ? 'st-fail' : ''); const pillCls = isDone ? 'pill-done' : (isFail ? 'pill-fail' : 'pill-pending');
-        const pillText = isDone ? 'Delivered' : (isFail ? st : 'Pending'); const safeOrd = escText(o.orderId); const safeUrl = String(o.checkoutUrl || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-        const canBuyAgain = isDone && o.svcKey && GAMES[o.svcKey] && Array.isArray(o.orderItems) && o.orderItems.length;
+        const pillText = isDone ? 'Delivered' : (st === 'EXPIRED' ? 'Expired' : (st === 'CANCELLED' ? 'Cancelled' : (isFail ? 'Failed' : 'Pending')));
+        const safeOrd = escText(o.orderId); const safeUrl = String(o.checkoutUrl || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const canBuyAgain = (isDone || isFail) && o.svcKey && GAMES[o.svcKey] && Array.isArray(o.orderItems) && o.orderItems.length;
         let bottomHtml = '';
         if (isDone) {
           const vCodes = Array.isArray(o.voucherCodes) && o.voucherCodes.length ? `<div style="width:100%;margin-top:4px;">${o.voucherCodes.map(c => `<code style="margin-right:8px;">${escText(c.code || c)}</code>`).join('')}</div>` : '';
           const buyAgainBtn = canBuyAgain ? `<button class="btn-sm btn-green" onclick="buyAgainOrder('${safeOrd}')">${SVG_REPEAT} Buy Again</button>` : '';
           bottomHtml = `<div class="delivered-banner"><span style="display:inline-flex;align-items:center;gap:5px;">${SVG_CHECK} Delivered</span>${buyAgainBtn}${vCodes}</div>`;
-        } else if (!isFail && alreadyChecked) {
+        } else if (isFail) {
+          const failMsg = st === 'EXPIRED' ? 'Payment Expired' : (st === 'CANCELLED' ? 'Order Cancelled' : 'Payment Failed');
+          const retryBuyBtn = canBuyAgain ? `<button class="btn-sm btn-soft" onclick="buyAgainOrder('${safeOrd}')">${SVG_REPEAT} Try Again</button>` : '';
+          bottomHtml = `<div class="failed-banner"><span style="display:inline-flex;align-items:center;gap:5px;">${SVG_X} ${failMsg}</span>${retryBuyBtn}</div>`;
+        } else if (alreadyChecked) {
           bottomHtml = `<div class="checking-banner">${SVG_CLOCK} ክፍያዎ እየተረጋገጠ ነው...</div>${o.checkoutUrl && st === 'PENDING' ? `<div class="order-actions"><button class="btn-sm btn-soft" onclick="openPayLink('${safeOrd}','${safeUrl}')">Pay Now</button></div>` : ''}`;
-        } else if (!isFail) {
+        } else {
           bottomHtml = `<div class="order-actions">${o.checkoutUrl && st === 'PENDING' ? `<button class="btn-sm btn-soft" onclick="openPayLink('${safeOrd}','${safeUrl}')">Pay Now</button>` : ''}${hasPaidClick ? `<button class="btn-sm btn-green" onclick="checkOrder('${safeOrd}', this)">Check Status</button>` : ''}</div>`;
         }
         return `<div class="ord-card ${cardCls}"><div class="ord-row"><img class="ord-thumb" src="${escText(getOrderThumb(o))}" alt="" onerror="this.src='${API_BASE}/assets/logo.jpg'" /><div class="ord-info"><div class="ord-id">#${safeOrd}</div><div class="ord-game">${escText(o.service || o.product || 'Order')}</div><div class="ord-pkg">${escText(o.product)} • ID: ${escText(o.playerId)}</div></div><div class="ord-right"><span class="status-pill ${pillCls}">${escText(pillText)}</span><span class="ord-price">${escText(o.amount)} ETB</span></div></div>${bottomHtml}</div>`;
@@ -2031,6 +2098,7 @@
 
     document.querySelectorAll('#tabs .tab').forEach(btn => { btn.onclick = () => { activeTab = btn.dataset.tab; document.querySelectorAll('#tabs .tab').forEach(b => b.classList.toggle('active', b === btn)); renderHome(); }; });
     document.getElementById('search').oninput = renderHome;
+    setInterval(() => { updatePendingSticky(); if (document.getElementById('ordersView').style.display !== 'none') renderOrders(); }, 30000);
 
     applyLang(); updateAuthUI(); updatePendingSticky(); renderBanners(DEFAULT_BANNERS); loadCatalog(1); loadPromotions(); loadRecentSales(); handlePaymentReturn();
   </script>
