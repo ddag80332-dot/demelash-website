@@ -33,16 +33,19 @@
       color:var(--ink); padding-bottom:145px; -webkit-font-smoothing:antialiased; position:relative; overflow-x:hidden;
     }
     h1, h2, .brand, .sec-title, .card-title, .tab, .nav button { font-family:'Outfit','Noto Sans Ethiopic',sans-serif; }
+    .ic { width:15px; height:15px; display:inline-block; vertical-align:-2px; flex-shrink:0; stroke:currentColor; fill:none; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round; }
+    .ic-sm { width:13px; height:13px; }
+    .ic-lg { width:19px; height:19px; }
 
-    /* Natural Multi-Direction Snowfall */
+    /* Natural Multi-Direction Snowfall (Pure CSS/SVG, Zero Emojis) */
     #snowLayer { position:fixed; inset:0; z-index:4; pointer-events:none; overflow:hidden; }
     .snowflake {
       position:absolute; top:-20px; border-radius:50%; background:#fff; opacity:.75;
       filter:blur(.2px); animation:snowDrift linear infinite; will-change:transform;
     }
     .snowflake.star {
-      background:transparent; border-radius:0; filter:none; color:#e0f2fe;
-      line-height:1; text-shadow:0 0 7px rgba(56,189,248,.75); opacity:.86;
+      background:transparent; border-radius:0; filter:drop-shadow(0 0 5px rgba(56,189,248,.75));
+      color:#e0f2fe; opacity:.85;
     }
     @keyframes snowDrift {
       0%   { transform:translate3d(0, -18px, 0) rotate(0deg); }
@@ -65,7 +68,7 @@
     .festive-left-tag {
       position:absolute; left:16px; top:40px; display:inline-flex; flex-direction:column; gap:2px;
     }
-    .festive-left-tag small { font-size:10px; font-weight:900; letter-spacing:1.4px; color:var(--gold); text-transform:uppercase; }
+    .festive-left-tag small { font-size:10px; font-weight:900; letter-spacing:1.4px; color:var(--gold); text-transform:uppercase; display:inline-flex; align-items:center; gap:5px; }
     .festive-left-tag b { font-size:17px; font-weight:900; color:#fff; font-family:'Outfit','Noto Sans Ethiopic',sans-serif; letter-spacing:.3px; }
     .f-bulb { animation:bulbTwinkle 2.2s ease-in-out infinite alternate; }
     .f-bulb.d2 { animation-delay:.55s; }
@@ -105,13 +108,11 @@
     body.no-xmas .tab.active::before, body.no-xmas .install-btn::before, body.no-xmas #snowToggleBtn { display:none !important; }
     body.snow-off #snowLayer { display:none !important; }
 
-    /* Red/White Candy Cane J */
     .candy-cane {
       position:absolute; top:10px; right:10px; z-index:4; width:26px; height:34px; pointer-events:none;
       filter:drop-shadow(0 3px 6px rgba(0,0,0,.45)); transform:rotate(12deg);
     }
 
-    /* Clean VIP border for inner package cards */
     .pkg-card { position:relative; background:var(--card); border:1px solid rgba(52,211,153,.28); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 4px 14px rgba(0,0,0,.25); }
     .pkg-card.in-cart { border:2px solid var(--accent-2); background:var(--card-2); }
 
@@ -131,7 +132,7 @@
       100% { transform:translate3d(calc(var(--drift-x, 42px) * -1), calc(var(--dy, -9px) * -0.5), 0) rotate(calc(var(--rot, -6deg) - 5deg)) scale(.99); }
     }
 
-    .topbar, .wrap, .cart-bar, .nav-wrap, .modal-overlay, .toast { position:relative; z-index:3; }
+    .topbar, .wrap, .cart-bar, .nav-wrap, .modal-overlay, .toast, .pending-sticky { position:relative; z-index:3; }
     .topbar { position:sticky; top:0; z-index:25; background:rgba(6,18,13,.95); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:14px 14px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; overflow:visible; }
     .topbar-inner { width:100%; max-width:960px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:8px; position:relative; z-index:2; }
     .brand { font-weight:900; color:#fff; font-size:17px; letter-spacing:.4px; display:flex; align-items:center; gap:9px; cursor:pointer; min-width:0; }
@@ -139,22 +140,42 @@
     .brand-txt { display:flex; flex-direction:column; line-height:1.15; }
     .brand-title-row { display:inline-flex; align-items:center; gap:5px; }
     .brand-txt small { font-size:9.5px; color:var(--accent-2); letter-spacing:.8px; font-weight:800; margin-top:2px; }
-    .back-btn { border:1px solid var(--border); background:var(--card-2); color:var(--accent-2); border-radius:999px; padding:6px 11px; font-size:13px; font-weight:800; cursor:pointer; }
+    .back-btn { border:1px solid var(--border); background:var(--card-2); color:var(--accent-2); border-radius:999px; width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0; }
     .top-actions { display:flex; align-items:center; gap:6px; flex-shrink:0; }
-    .icon-pill-btn { font-size:13px; font-weight:800; padding:7px 9px; border-radius:999px; background:var(--card-2); color:#e0f2fe; border:1px solid var(--border); cursor:pointer; line-height:1; }
-    .icon-pill-btn.off { opacity:.45; }
-    .lang-btn { font-size:12px; font-weight:800; padding:7px 10px; border-radius:999px; background:var(--card-2); color:#d1fae5; border:1px solid var(--border); cursor:pointer; font-family:'Outfit',sans-serif; }
+    .icon-pill-btn { width:34px; height:34px; border-radius:999px; background:var(--card-2); color:#e0f2fe; border:1px solid var(--border); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0; }
+    .icon-pill-btn.off { opacity:.42; }
+    .lang-btn { font-size:11.5px; font-weight:800; padding:7px 10px; border-radius:999px; background:var(--card-2); color:#d1fae5; border:1px solid var(--border); cursor:pointer; font-family:'Outfit',sans-serif; display:inline-flex; align-items:center; gap:5px; }
     .signin-btn { font-size:12.5px; font-weight:800; padding:5px 11px 5px 6px; border-radius:999px; background:rgba(16,185,129,.16); color:#fff; border:1px solid rgba(52,211,153,.45); cursor:pointer; display:inline-flex; align-items:center; gap:6px; font-family:'Outfit',sans-serif; }
     .signin-btn.logged { background:rgba(16,185,129,.22); border-color:var(--accent-2); color:#d1fae5; }
     .signin-name { max-width:74px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .tg-av-mini { width:24px; height:24px; border-radius:50%; object-fit:cover; border:1.5px solid var(--accent-2); background:linear-gradient(135deg,#059669,#34d399); color:#022c22; font-size:12px; font-weight:900; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; }
     .tg-av-mini img { width:100%; height:100%; object-fit:cover; display:block; }
 
-    .reseller-pill { display:inline-flex; align-items:center; gap:4px; background:linear-gradient(135deg,#f59e0b,#fbbf24); color:#022c22; font-size:10px; font-weight:900; padding:3px 8px; border-radius:999px; letter-spacing:.5px; vertical-align:middle; }
+    /* Sticky Pending Order Banner */
+    .pending-sticky {
+      display:none; max-width:932px; margin:8px auto 0; background:linear-gradient(90deg, rgba(245,158,11,.18), rgba(16,185,129,.14));
+      border:1px solid rgba(251,191,36,.42); border-radius:14px; padding:10px 14px; cursor:pointer;
+      align-items:center; justify-content:space-between; gap:10px; color:#fde68a; font-size:12.5px; font-weight:800;
+    }
+    .pending-sticky-l { display:flex; align-items:center; gap:8px; min-width:0; }
+    .pending-sticky-l span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .pending-sticky-btn { background:var(--gold); color:#022c22; padding:5px 10px; border-radius:999px; font-size:11px; font-weight:900; flex-shrink:0; }
+
     .wrap { max-width:960px; margin:0 auto; padding:8px 14px 12px; }
 
-    .trust-strip { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; background:rgba(16,185,129,.08); border:1px solid var(--border); border-radius:12px; padding:9px 13px; margin-bottom:12px; font-size:11.5px; font-weight:800; color:#a7f3d0; }
+    .trust-strip { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; background:rgba(16,185,129,.08); border:1px solid var(--border); border-radius:12px; padding:9px 13px; margin-bottom:10px; font-size:11.5px; font-weight:800; color:#a7f3d0; }
+    .trust-item { display:inline-flex; align-items:center; gap:5px; }
     .live-badge-pill { display:inline-flex; align-items:center; gap:6px; background:rgba(16,185,129,.18); border:1px solid rgba(52,211,153,.4); color:#6ee7b7; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:900; }
+
+    /* Live Recent Sales Ticker */
+    .recent-sales-bar {
+      display:none; align-items:center; justify-content:space-between; gap:8px;
+      background:rgba(14,34,25,.9); border:1px solid rgba(52,211,153,.24); border-radius:12px;
+      padding:8px 12px; margin-bottom:12px; font-size:12px; font-weight:700; color:#d1fae5;
+    }
+    .rs-left { display:flex; align-items:center; gap:7px; min-width:0; }
+    .rs-text { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .rs-time { font-size:11px; color:var(--accent-2); font-weight:800; white-space:nowrap; flex-shrink:0; }
 
     .carousel-wrap { margin-bottom:12px; }
     .carousel-track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; border-radius:20px; border:1px solid var(--border); box-shadow:0 10px 28px rgba(0,0,0,.38); }
@@ -162,7 +183,7 @@
     .carousel-slide { min-width:100%; scroll-snap-align:start; position:relative; cursor:pointer; min-height:170px; display:flex; align-items:center; justify-content:space-between; padding:20px 18px; overflow:hidden; background:radial-gradient(circle at 85% 20%, rgba(16,185,129,.32), transparent 50%), linear-gradient(135deg, #031f15 0%, #064e3b 55%, #047857 100%); }
     .carousel-slide img.bg-banner { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.35; }
     .carousel-content { position:relative; z-index:2; max-width:68%; }
-    .carousel-tag { display:inline-block; font-size:10.5px; font-weight:900; color:#022c22; background:var(--gold); padding:4px 10px; border-radius:999px; margin-bottom:8px; letter-spacing:.6px; }
+    .carousel-tag { display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:900; color:#022c22; background:var(--gold); padding:4px 10px; border-radius:999px; margin-bottom:8px; letter-spacing:.6px; }
     .carousel-title { margin:0 0 6px; font-size:23px; font-weight:900; color:#fff; line-height:1.15; letter-spacing:.3px; font-family:'Outfit','Noto Sans Ethiopic',sans-serif; }
     .carousel-sub { margin:0; font-size:13px; color:#d1fae5; line-height:1.45; font-weight:600; }
     .carousel-art { position:relative; z-index:2; width:76px; height:76px; border-radius:18px; object-fit:cover; border:2px solid rgba(52,211,153,.55); box-shadow:0 8px 20px rgba(0,0,0,.4); flex-shrink:0; }
@@ -170,19 +191,42 @@
     .c-dot { width:8px; height:8px; border-radius:999px; background:rgba(134,168,152,.35); border:0; padding:0; cursor:pointer; transition:all .2s; }
     .c-dot.active { width:26px; background:var(--accent-2); }
 
-    .install-card { display:flex; align-items:center; justify-content:space-between; gap:12px; background:linear-gradient(135deg, rgba(6,78,59,.45), rgba(14,34,25,.95)); border:1px solid rgba(52,211,153,.32); border-radius:18px; padding:15px 16px; margin-top:22px; box-shadow:0 8px 22px rgba(0,0,0,.32); }
-    .install-info b { display:block; font-size:15px; color:#fff; margin-bottom:2px; }
+    /* Search with Icon & Smart Package Results */
+    .search-wrap { position:relative; margin-bottom:12px; }
+    .search-ic { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
+    .search { width:100%; padding:13px 16px 13px 40px; border-radius:14px; border:1px solid var(--border); background:var(--card); color:var(--ink); font-size:14.5px; font-family:inherit; outline:none; }
+    .search::placeholder { color:var(--muted); }
+    .search:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(16,185,129,.18); }
+    .smart-results { display:none; background:var(--card); border:1px solid rgba(52,211,153,.35); border-radius:16px; margin-bottom:14px; overflow:hidden; box-shadow:0 10px 26px rgba(0,0,0,.4); }
+    .smart-head { padding:9px 14px; font-size:11px; font-weight:900; letter-spacing:.8px; color:var(--accent-2); background:rgba(16,185,129,.1); text-transform:uppercase; }
+    .smart-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 14px; border-top:1px solid var(--border); cursor:pointer; }
+    .smart-row:hover { background:var(--card-2); }
+    .smart-l { display:flex; align-items:center; gap:10px; min-width:0; }
+    .smart-l img { width:38px; height:38px; border-radius:9px; object-fit:cover; flex-shrink:0; }
+    .smart-l b { display:block; font-size:13.5px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .smart-l small { font-size:11px; color:var(--muted); font-weight:700; }
+    .smart-price { font-size:13.5px; font-weight:900; color:var(--accent-2); white-space:nowrap; font-family:'Outfit',sans-serif; }
+
+    /* Trust 3-Step & Payment Methods Strip */
+    .how-card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:16px; margin-top:20px; }
+    .how-title { font-size:13px; font-weight:900; color:var(--accent-2); letter-spacing:.9px; text-transform:uppercase; margin:0 0 12px; display:flex; align-items:center; gap:7px; }
+    .how-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+    .how-step { background:rgba(6,18,13,.6); border:1px solid var(--border); border-radius:13px; padding:10px 8px; text-align:center; }
+    .how-num { width:26px; height:26px; margin:0 auto 6px; border-radius:50%; background:var(--accent-soft); color:var(--accent-2); font-size:12px; font-weight:900; display:flex; align-items:center; justify-content:center; font-family:'Outfit',sans-serif; }
+    .how-step b { display:block; font-size:11.5px; color:#fff; margin-bottom:2px; }
+    .how-step small { font-size:10px; color:var(--muted); line-height:1.3; display:block; }
+    .pay-badges { display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding-top:12px; border-top:1px solid var(--border); }
+    .pay-pill { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:800; color:#d1fae5; background:var(--card-2); border:1px solid var(--border); padding:5px 10px; border-radius:999px; }
+
+    .install-card { display:flex; align-items:center; justify-content:space-between; gap:12px; background:linear-gradient(135deg, rgba(6,78,59,.45), rgba(14,34,25,.95)); border:1px solid rgba(52,211,153,.32); border-radius:18px; padding:15px 16px; margin-top:16px; box-shadow:0 8px 22px rgba(0,0,0,.32); }
+    .install-info b { display:flex; align-items:center; gap:6px; font-size:15px; color:#fff; margin-bottom:2px; }
     .install-info small { font-size:12px; color:var(--muted); }
-    .install-btn { border:0; background:linear-gradient(135deg,#059669,#34d399); color:#022c22; font-weight:900; font-size:13px; padding:10px 16px; border-radius:12px; cursor:pointer; white-space:nowrap; font-family:'Outfit',sans-serif; box-shadow:0 4px 14px rgba(16,185,129,.35); }
+    .install-btn { border:0; background:linear-gradient(135deg,#059669,#34d399); color:#022c22; font-weight:900; font-size:13px; padding:10px 15px; border-radius:12px; cursor:pointer; white-space:nowrap; font-family:'Outfit',sans-serif; box-shadow:0 4px 14px rgba(16,185,129,.35); display:inline-flex; align-items:center; gap:5px; }
 
     .hero { background: radial-gradient(circle at 85% 20%, rgba(16,185,129,.28), transparent 45%), linear-gradient(135deg, #031a12 0%, #064e3b 60%, #047857 100%); color:#fff; border-radius:20px; padding:20px; margin-bottom:14px; border:1px solid rgba(52,211,153,.32); box-shadow:0 10px 28px rgba(0,0,0,.35); position:relative; overflow:hidden; }
     .hero small { color:var(--gold); letter-spacing:1.3px; font-weight:900; font-size:11px; display:block; }
     .hero h1 { margin:4px 0 6px; font-size:25px; font-weight:900; color:#fff; }
     .hero p { margin:0; color:#d1fae5; font-size:13.5px; line-height:1.45; }
-
-    .search { width:100%; padding:13px 16px; border-radius:14px; border:1px solid var(--border); background:var(--card); color:var(--ink); font-size:14.5px; margin-bottom:12px; font-family:inherit; outline:none; }
-    .search::placeholder { color:var(--muted); }
-    .search:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(16,185,129,.18); }
 
     .tabs { display:flex; gap:8px; overflow-x:auto; padding:6px 0 6px; margin-bottom:10px; }
     .tabs::-webkit-scrollbar { display:none; }
@@ -204,8 +248,7 @@
     .card-title { font-size:14px; font-weight:900; color:#fff; text-transform:uppercase; letter-spacing:.3px; }
     .card-sub { font-size:10.5px; font-weight:700; color:var(--accent-2); margin-top:3px; letter-spacing:.6px; }
 
-    .pop-badge { position:absolute; top:8px; left:8px; z-index:4; background:linear-gradient(135deg,#f59e0b,#ef4444); color:#fff; font-size:10px; font-weight:900; padding:3px 8px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,.4); }
-    .res-badge-pkg { position:absolute; top:8px; right:8px; z-index:4; background:linear-gradient(135deg,#f59e0b,#fbbf24); color:#022c22; font-size:9.5px; font-weight:900; padding:3px 7px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,.4); }
+    .pop-badge { position:absolute; top:8px; left:8px; z-index:4; background:linear-gradient(135deg,#f59e0b,#ef4444); color:#fff; font-size:10px; font-weight:900; padding:3px 8px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,.4); display:inline-flex; align-items:center; gap:4px; }
 
     /* Account, Reseller & Referral View */
     .acc-profile { display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--border); border-radius:18px; padding:15px; margin-bottom:14px; }
@@ -214,15 +257,15 @@
     .acc-meta b { display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:17px; color:#fff; }
     .acc-meta small { font-size:12.5px; color:var(--muted); }
 
-    .res-card { position:relative; background:linear-gradient(135deg, rgba(180,83,9,.26), var(--card)); border:1px solid rgba(251,191,36,.42); border-radius:20px; padding:18px; margin-bottom:16px; box-shadow:0 8px 24px rgba(0,0,0,.32); overflow:hidden; }
-    .res-tag { font-size:11px; font-weight:900; letter-spacing:1.2px; color:var(--gold); text-transform:uppercase; }
+    .res-card { position:relative; background:linear-gradient(135deg, rgba(180,83,9,.24), var(--card)); border:1px solid rgba(251,191,36,.38); border-radius:20px; padding:18px; margin-bottom:16px; box-shadow:0 8px 24px rgba(0,0,0,.32); overflow:hidden; }
+    .res-tag { font-size:11px; font-weight:900; letter-spacing:1.2px; color:var(--gold); text-transform:uppercase; display:inline-flex; align-items:center; gap:5px; }
     .res-title { margin:5px 0 6px; font-size:20px; font-weight:900; color:#fff; line-height:1.2; }
     .res-sub { margin:0 0 14px; font-size:13px; color:#fde68a; line-height:1.45; }
     .res-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
     .res-stat { background:rgba(6,18,13,.65); border:1px solid rgba(251,191,36,.25); border-radius:13px; padding:11px 8px; text-align:center; }
     .res-stat b { display:block; font-size:16px; color:#fff; font-family:'Outfit',sans-serif; }
     .res-stat small { font-size:10.5px; color:var(--muted); font-weight:700; }
-    .res-apply-btn { width:100%; border:0; background:linear-gradient(135deg,#f59e0b,#fbbf24); color:#022c22; padding:13px; border-radius:12px; font-size:14px; font-weight:900; cursor:pointer; font-family:'Outfit','Noto Sans Ethiopic',sans-serif; }
+    .res-apply-btn { width:100%; border:0; background:linear-gradient(135deg,#f59e0b,#fbbf24); color:#022c22; padding:13px; border-radius:12px; font-size:14px; font-weight:900; cursor:pointer; font-family:'Outfit','Noto Sans Ethiopic',sans-serif; display:inline-flex; align-items:center; justify-content:center; gap:7px; }
 
     .ref-card { position:relative; background:linear-gradient(135deg, rgba(6,78,59,.55), var(--card)); border:1px solid rgba(52,211,153,.35); border-radius:20px; padding:18px; margin-bottom:16px; box-shadow:0 8px 24px rgba(0,0,0,.32); overflow:hidden; }
     .ref-tag { font-size:11px; font-weight:900; letter-spacing:1.2px; color:var(--accent-2); text-transform:uppercase; }
@@ -232,27 +275,48 @@
     .ref-stat { background:rgba(6,18,13,.65); border:1px solid var(--border); border-radius:14px; padding:13px; text-align:center; }
     .ref-stat b { display:block; font-size:21px; color:#fff; font-family:'Outfit',sans-serif; }
     .ref-stat small { font-size:11.5px; color:var(--muted); font-weight:700; }
-    .ref-actions { display:grid; grid-template-columns:1.35fr 1fr; gap:8px; }
-    .ref-btn { width:100%; border:0; background:linear-gradient(135deg,#059669,#34d399); color:#022c22; padding:13px; border-radius:12px; font-size:14px; font-weight:900; cursor:pointer; font-family:'Outfit',sans-serif; }
-    .wd-btn { width:100%; border:1px solid rgba(251,191,36,.5); background:rgba(251,191,36,.16); color:#fde68a; padding:13px; border-radius:12px; font-size:14px; font-weight:900; cursor:pointer; font-family:'Outfit',sans-serif; }
+    .ref-actions { display:grid; grid-template-columns:1.25fr 1fr; gap:8px; }
+    .ref-btn { width:100%; border:0; background:linear-gradient(135deg,#059669,#34d399); color:#022c22; padding:13px; border-radius:12px; font-size:14px; font-weight:900; cursor:pointer; font-family:'Outfit',sans-serif; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+    .wd-btn { width:100%; border:1px solid rgba(251,191,36,.5); background:rgba(251,191,36,.16); color:#fde68a; padding:13px; border-radius:12px; font-size:14px; font-weight:900; cursor:pointer; font-family:'Outfit',sans-serif; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
 
     .acc-menu { background:var(--card); border:1px solid var(--border); border-radius:18px; overflow:hidden; margin-bottom:14px; }
     .acc-item { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:15px 16px; border-bottom:1px solid var(--border); cursor:pointer; text-decoration:none; color:#fff; font-weight:700; font-size:14.5px; }
     .acc-item:last-child { border-bottom:0; }
-    .acc-item-l { display:flex; align-items:center; gap:10px; }
+    .acc-item-l { display:flex; align-items:center; gap:11px; }
+    .acc-ic-box { width:32px; height:32px; border-radius:10px; background:var(--accent-soft); color:var(--accent-2); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
     .acc-badge-247 { font-size:10.5px; font-weight:900; padding:4px 9px; border-radius:999px; background:rgba(16,185,129,.2); color:#34d399; display:inline-flex; align-items:center; gap:5px; }
+
+    /* Sleek Visual Withdraw / Redeem Cards (No Native Select!) */
+    .wd-bal-box { display:flex; align-items:center; justify-content:space-between; background:rgba(16,185,129,.12); border:1px solid rgba(52,211,153,.32); border-radius:13px; padding:11px 14px; margin-bottom:12px; }
+    .wd-bal-box small { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .wd-bal-box b { font-size:17px; color:var(--accent-2); font-family:'Outfit',sans-serif; }
+    .wd-methods { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
+    .wd-opt { background:var(--bg); border:1.5px solid var(--border); border-radius:14px; padding:10px 6px; text-align:center; cursor:pointer; transition:all .15s; }
+    .wd-opt.active { border-color:var(--accent-2); background:rgba(16,185,129,.16); box-shadow:0 0 0 2px rgba(52,211,153,.18); }
+    .wd-opt-ic { width:30px; height:30px; margin:0 auto 5px; border-radius:9px; background:var(--card-2); color:var(--accent-2); display:flex; align-items:center; justify-content:center; }
+    .wd-opt.active .wd-opt-ic { background:var(--accent); color:#022c22; }
+    .wd-opt b { display:block; font-size:12px; color:#fff; }
+    .wd-opt small { display:block; font-size:10px; color:var(--muted); margin-top:2px; font-weight:700; }
+    .wd-pkg-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:7px; max-height:165px; overflow-y:auto; margin-bottom:12px; padding-right:2px; }
+    .wd-pkg-chip { background:var(--bg); border:1.5px solid var(--border); border-radius:11px; padding:9px 10px; text-align:left; cursor:pointer; transition:all .14s; }
+    .wd-pkg-chip.active { border-color:var(--gold); background:rgba(251,191,36,.14); }
+    .wd-pkg-chip.locked { opacity:.48; }
+    .wd-pkg-chip b { display:block; font-size:12px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .wd-pkg-chip small { font-size:11px; color:var(--accent-2); font-weight:800; font-family:'Outfit',sans-serif; }
+    .wd-amt-row { display:flex; gap:8px; margin-bottom:12px; }
+    .wd-max-btn { border:1px solid rgba(52,211,153,.4); background:var(--accent-soft); color:var(--accent-2); border-radius:11px; padding:0 14px; font-size:12px; font-weight:900; cursor:pointer; font-family:'Outfit',sans-serif; }
 
     /* Giveaway, Flash, Announcement, Orders, Modals */
     .gw-card { position:relative; background:linear-gradient(135deg,#052e1f,#065f46); color:#fff; border-radius:20px; padding:17px; margin-bottom:14px; border:1px solid rgba(251,191,36,.42); overflow:hidden; }
     .gw-top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; padding-right:36px; }
-    .gw-tag { font-size:10.5px; font-weight:900; padding:4px 10px; border-radius:999px; background:var(--gold); color:#022c22; letter-spacing:.5px; }
+    .gw-tag { display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:900; padding:4px 10px; border-radius:999px; background:var(--gold); color:#022c22; letter-spacing:.5px; }
     .gw-stats { font-size:12px; color:#d1fae5; font-weight:700; }
     .gw-body { display:flex; align-items:center; gap:12px; margin:8px 0 12px; }
     .gw-img { width:50px; height:50px; border-radius:12px; object-fit:cover; border:1.5px solid rgba(251,191,36,.5); flex-shrink:0; }
     .gw-title { font-size:18px; font-weight:900; margin:0; font-family:'Outfit','Noto Sans Ethiopic',sans-serif; }
     .gw-foot { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
-    .gw-timer { font-size:13.5px; font-weight:900; color:#fde68a; font-family:'Outfit',sans-serif; }
-    .gw-btn { border:0; background:#fff; color:#022c22; padding:10px 16px; border-radius:999px; font-size:12.5px; font-weight:900; cursor:pointer; font-family:'Outfit',sans-serif; }
+    .gw-timer { display:inline-flex; align-items:center; gap:5px; font-size:13.5px; font-weight:900; color:#fde68a; font-family:'Outfit',sans-serif; }
+    .gw-btn { border:0; background:#fff; color:#022c22; padding:10px 16px; border-radius:999px; font-size:12.5px; font-weight:900; cursor:pointer; font-family:'Outfit',sans-serif; display:inline-flex; align-items:center; gap:5px; }
 
     .flash-row { display:flex; gap:12px; overflow-x:auto; padding-bottom:8px; margin-bottom:14px; }
     .flash-row::-webkit-scrollbar { display:none; }
@@ -273,10 +337,10 @@
     .ann-card { background:var(--card); border:1px solid var(--border); border-radius:20px; overflow:hidden; margin-top:20px; box-shadow:0 6px 20px rgba(0,0,0,.3); }
     .ann-img { width:100%; max-height:180px; object-fit:cover; display:block; }
     .ann-inner { padding:16px 18px 18px; }
-    .ann-badge { display:inline-block; font-size:10.5px; font-weight:900; padding:4px 10px; border-radius:999px; background:var(--accent-soft); color:var(--accent-2); margin-bottom:8px; letter-spacing:.5px; }
+    .ann-badge { display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:900; padding:4px 10px; border-radius:999px; background:var(--accent-soft); color:var(--accent-2); margin-bottom:8px; letter-spacing:.5px; }
     .ann-title { font-size:18px; font-weight:900; color:#fff; margin:0 0 6px; font-family:'Outfit','Noto Sans Ethiopic',sans-serif; }
     .ann-body { font-size:13.5px; color:#a7c4b5; line-height:1.5; margin:0 0 12px; }
-    .ann-btn { display:inline-block; background:var(--accent); color:#022c22; text-decoration:none; padding:10px 16px; border-radius:10px; font-size:12.5px; font-weight:900; font-family:'Outfit',sans-serif; }
+    .ann-btn { display:inline-flex; align-items:center; gap:6px; background:var(--accent); color:#022c22; text-decoration:none; padding:10px 16px; border-radius:10px; font-size:12.5px; font-weight:900; font-family:'Outfit',sans-serif; }
 
     .ord-header { display:flex; align-items:flex-end; justify-content:space-between; margin:6px 0 14px; }
     .ord-crumb { font-size:11px; font-weight:900; letter-spacing:1.4px; color:var(--accent-2); text-transform:uppercase; }
@@ -312,8 +376,6 @@
     .pkg-foot { padding:11px; display:flex; flex-direction:column; gap:6px; }
     .pkg-name { font-size:13.5px; font-weight:800; color:#fff; }
     .pkg-meta { display:flex; align-items:center; justify-content:space-between; gap:6px; }
-    .price-wrap { display:flex; flex-direction:column; line-height:1.1; }
-    .price-old { font-size:10.5px; color:#64748b; text-decoration:line-through; font-weight:700; }
     .price { font-size:14px; font-weight:900; color:var(--accent-2); font-family:'Outfit',sans-serif; }
     .add-btn { border:0; background:var(--accent-soft); color:var(--accent-2); border-radius:8px; padding:7px 11px; font-size:11.5px; font-weight:900; cursor:pointer; font-family:'Outfit',sans-serif; }
     .qty-ctrl { display:flex; align-items:center; gap:6px; }
@@ -325,44 +387,63 @@
     .cart-bar button { border:0; background:#34d399; color:#022c22; font-weight:900; padding:10px 18px; border-radius:12px; cursor:pointer; font-family:'Outfit','Noto Sans Ethiopic',sans-serif; font-size:14px; }
 
     .order-actions { display:flex; gap:8px; margin-top:10px; padding-top:10px; border-top:1px solid var(--border); flex-wrap:wrap; align-items:center; }
-    .delivered-banner { margin-top:10px; padding:9px 12px; background:rgba(16,185,129,.16); border:1px solid rgba(52,211,153,.35); color:#34d399; border-radius:10px; font-size:12.5px; font-weight:800; }
-    .checking-banner { margin-top:10px; padding:9px 12px; background:rgba(245,158,11,.14); border:1px solid rgba(251,191,36,.35); color:#fde68a; border-radius:10px; font-size:12.5px; font-weight:800; }
-    .btn-sm { border:0; border-radius:8px; padding:8px 13px; font-size:12.5px; font-weight:800; cursor:pointer; font-family:'Outfit',sans-serif; text-decoration:none; display:inline-block; }
+    .delivered-banner { margin-top:10px; padding:9px 12px; background:rgba(16,185,129,.16); border:1px solid rgba(52,211,153,.35); color:#34d399; border-radius:10px; font-size:12.5px; font-weight:800; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    .checking-banner { margin-top:10px; padding:9px 12px; background:rgba(245,158,11,.14); border:1px solid rgba(251,191,36,.35); color:#fde68a; border-radius:10px; font-size:12.5px; font-weight:800; display:flex; align-items:center; gap:6px; }
+    .btn-sm { border:0; border-radius:8px; padding:8px 13px; font-size:12.5px; font-weight:800; cursor:pointer; font-family:'Outfit',sans-serif; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:5px; }
     .btn-green { background:var(--accent); color:#022c22; } .btn-soft { background:var(--accent-soft); color:var(--accent-2); }
 
-    .store-footer { margin-top:20px; padding:20px 16px; background:var(--card); border:1px solid var(--border); border-radius:20px; }
+    .store-footer { margin-top:16px; padding:20px 16px; background:var(--card); border:1px solid var(--border); border-radius:20px; }
     .ft-top { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:14px; border-bottom:1px solid var(--border); }
     .ft-brand { display:flex; align-items:center; gap:10px; }
     .ft-brand img { width:40px; height:40px; border-radius:50%; object-fit:cover; border:2px solid var(--accent); }
     .ft-brand b { display:block; font-size:15px; color:#fff; }
     .ft-brand small { font-size:11px; color:var(--muted); font-weight:700; }
-    .ft-tg { font-size:12px; font-weight:800; color:var(--accent-2); text-decoration:none; background:var(--accent-soft); padding:7px 12px; border-radius:999px; }
+    .ft-tg { font-size:12px; font-weight:800; color:var(--accent-2); text-decoration:none; background:var(--accent-soft); padding:7px 12px; border-radius:999px; display:inline-flex; align-items:center; gap:5px; }
     .ft-bottom { display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:12px; color:var(--muted); font-weight:600; flex-wrap:wrap; gap:8px; }
     .ft-links { display:flex; gap:12px; }
     .ft-dev { margin-top:10px; padding-top:10px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; font-size:12px; color:var(--muted); font-weight:700; }
-    .ft-dev a { color:var(--gold); text-decoration:none; font-weight:900; background:rgba(251,191,36,.12); border:1px solid rgba(251,191,36,.3); padding:4px 10px; border-radius:999px; }
+    .ft-dev a { color:var(--gold); text-decoration:none; font-weight:900; background:rgba(251,191,36,.12); border:1px solid rgba(251,191,36,.3); padding:5px 11px; border-radius:999px; display:inline-flex; align-items:center; gap:5px; }
     .ft-disclaimer { margin-top:10px; padding-top:10px; border-top:1px solid var(--border); font-size:11px; color:var(--muted); line-height:1.45; }
-    .ft-top-btn { border:0; background:transparent; color:var(--accent-2); font-weight:800; font-size:12px; cursor:pointer; }
+    .ft-top-btn { border:0; background:transparent; color:var(--accent-2); font-weight:800; font-size:12px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; }
 
-    .modal-overlay { position:fixed; inset:0; background:rgba(2,12,8,.78); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; z-index:100; padding:16px; }
-    .modal-box { background:var(--card); color:var(--ink); width:100%; max-width:390px; border-radius:22px; padding:22px 20px; text-align:center; border:1px solid var(--border); box-shadow:0 20px 45px rgba(0,0,0,.55); animation:popIn .2s ease-out; max-height:92vh; overflow-y:auto; }
-    @keyframes popIn { from { transform:scale(.93); opacity:0; } to { transform:scale(1); opacity:1; } }
-    .success-icon { width:62px; height:62px; margin:0 auto 12px; border-radius:50%; background:linear-gradient(135deg,#059669,#34d399); color:#022c22; font-size:32px; font-weight:900; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(16,185,129,.35); }
-    .modal-box h2 { margin:0 0 6px; font-size:21px; color:#fff; }
-    .modal-sub { margin:0 0 14px; font-size:13.5px; color:#a7c4b5; font-weight:600; }
+    /* Native App Bottom-Sheet Modals */
+    .modal-overlay {
+      position:fixed; inset:0; background:rgba(2,12,8,.78); backdrop-filter:blur(6px);
+      display:none; align-items:flex-end; justify-content:center; z-index:100; padding:0;
+    }
+    @media (min-width: 560px) { .modal-overlay { align-items:center; padding:16px; } }
+    .modal-box {
+      background:var(--card); color:var(--ink); width:100%; max-width:440px;
+      border-radius:26px 26px 0 0; padding:14px 20px 26px; text-align:center;
+      border:1px solid var(--border); border-bottom:0; box-shadow:0 -14px 40px rgba(0,0,0,.6);
+      animation:sheetUp .24s cubic-bezier(.22,1,.36,1); max-height:92vh; overflow-y:auto;
+    }
+    @media (min-width: 560px) { .modal-box { border-radius:24px; border-bottom:1px solid var(--border); padding:20px; } }
+    .sheet-handle { width:40px; height:4px; border-radius:999px; background:rgba(134,168,152,.35); margin:0 auto 14px; }
+    @keyframes sheetUp { from { transform:translateY(48px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+    .success-icon { width:58px; height:58px; margin:0 auto 12px; border-radius:50%; background:linear-gradient(135deg,#059669,#34d399); color:#022c22; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(16,185,129,.35); }
+    .modal-box h2 { margin:0 0 6px; font-size:20px; color:#fff; }
+    .modal-sub { margin:0 0 14px; font-size:13px; color:#a7c4b5; font-weight:600; line-height:1.45; }
     .modal-details { background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:12px 14px; margin-bottom:14px; text-align:left; }
     .modal-details div { display:flex; justify-content:space-between; gap:8px; padding:5px 0; font-size:13.5px; color:var(--muted); }
     .modal-details strong { color:#fff; text-align:right; }
-    .modal-btn { width:100%; border:0; background:var(--accent); color:#022c22; padding:13px; border-radius:12px; font-size:15px; font-weight:900; cursor:pointer; font-family:'Outfit','Noto Sans Ethiopic',sans-serif; }
+    .modal-btn { width:100%; border:0; background:var(--accent); color:#022c22; padding:13px; border-radius:12px; font-size:15px; font-weight:900; cursor:pointer; font-family:'Outfit','Noto Sans Ethiopic',sans-serif; display:inline-flex; align-items:center; justify-content:center; gap:7px; }
     .modal-btn:disabled { opacity:.6; cursor:not-allowed; }
 
     .ck-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
-    .ck-head-title { font-weight:900; font-size:16px; color:#fff; font-family:'Outfit',sans-serif; }
+    .ck-head-title { font-weight:900; font-size:16px; color:#fff; font-family:'Outfit',sans-serif; display:inline-flex; align-items:center; gap:7px; }
     .ck-step-pill { font-size:11.5px; font-weight:800; color:var(--accent-2); background:var(--accent-soft); padding:4px 10px; border-radius:999px; }
-    .ck-close { border:0; background:var(--card-2); color:#fff; width:30px; height:30px; border-radius:50%; font-weight:900; cursor:pointer; }
+    .ck-close { border:0; background:var(--card-2); color:#fff; width:30px; height:30px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0; }
     .ck-summary-card { background:linear-gradient(135deg,#042419,#065f46); color:#fff; border-radius:14px; padding:13px 14px; text-align:left; margin-bottom:14px; border:1px solid rgba(52,211,153,.28); }
     .ck-sum-top { display:flex; justify-content:space-between; align-items:center; font-weight:900; font-size:15px; margin-bottom:4px; }
     .ck-sum-items { font-size:12.5px; color:#d1fae5; line-height:1.45; }
+
+    /* Floating 1-Tap Support Button */
+    .fab-support {
+      position:fixed; right:16px; bottom:92px; z-index:24; width:46px; height:46px; border-radius:50%;
+      background:linear-gradient(135deg,#059669,#34d399); color:#022c22; display:flex; align-items:center; justify-content:center;
+      box-shadow:0 8px 22px rgba(16,185,129,.42); border:2px solid rgba(236,253,245,.3); text-decoration:none;
+    }
 
     .toast { position:fixed; top:76px; left:50%; transform:translateX(-50%); background:#052e1f; color:#fff; padding:11px 18px; border-radius:12px; font-size:13.5px; font-weight:700; z-index:120; display:none; box-shadow:0 8px 24px rgba(0,0,0,.45); max-width:90%; text-align:center; border:1px solid rgba(52,211,153,.45); }
 
@@ -381,7 +462,9 @@
   <div class="topbar">
     <div class="topbar-inner">
       <div class="brand" onclick="switchView('home')">
-        <button id="backBtn" class="back-btn" style="display:none" onclick="event.stopPropagation();switchView('home')">←</button>
+        <button id="backBtn" class="back-btn" style="display:none" onclick="event.stopPropagation();switchView('home')" aria-label="Back">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
         <span class="logo-wrap">
           <img id="topLogo" class="brand-logo" src="https://freefire-bot-19vi.onrender.com/assets/logo.jpg" alt="Logo" onerror="this.style.display='none'" />
           <svg class="logo-hat" viewBox="0 0 36 28" aria-hidden="true">
@@ -394,16 +477,20 @@
         <div class="brand-txt">
           <span class="brand-title-row">
             <span id="topTitle">ደመላሽ TOP UP</span>
-            <span id="topResBadge" class="reseller-pill" style="display:none;">👑 RESELLER</span>
           </span>
           <small>ETHIOPIAN GAMING PLATFORM</small>
         </div>
       </div>
       <div class="top-actions">
-        <button id="snowToggleBtn" class="icon-pill-btn" title="Toggle Snow" onclick="toggleUserSnow()">❄️</button>
-        <button id="langBtn" class="lang-btn" onclick="toggleLang()">🌐 EN</button>
+        <button id="snowToggleBtn" class="icon-pill-btn" title="Toggle Snow" onclick="toggleUserSnow()" aria-label="Toggle Snow">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/></svg>
+        </button>
+        <button id="langBtn" class="lang-btn" onclick="toggleLang()">
+          <svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langTxt">EN</span>
+        </button>
         <button id="signInBtn" class="signin-btn" onclick="openAuthModal()">
-          <span class="tg-av-mini">👤</span>
+          <span class="tg-av-mini"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
           <span class="signin-name">Sign In</span>
           <svg class="profile-hat" viewBox="0 0 36 28" aria-hidden="true">
             <path d="M5 21 C8 6 21 2 30 10 C25 11 23 15 24 21 Z" fill="#dc2626"/>
@@ -415,7 +502,16 @@
     </div>
   </div>
 
-  <!-- Prominent Realistic 3D Festive Lights & Hanging Emerald-Gold Ornament (Static) -->
+  <!-- Sticky Pending Order Bar -->
+  <div id="pendingSticky" class="pending-sticky" onclick="openPendingOrder()">
+    <div class="pending-sticky-l">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      <span id="pendingStickyText">Pending Order</span>
+    </div>
+    <span class="pending-sticky-btn">CHECK</span>
+  </div>
+
+  <!-- Prominent Realistic 3D Festive Lights & Hanging Emerald-Gold Ornament -->
   <div class="festive-stage" aria-hidden="true">
     <svg class="festive-wire-svg" viewBox="0 0 400 36" preserveAspectRatio="none">
       <defs>
@@ -437,7 +533,10 @@
     </svg>
 
     <div class="festive-left-tag">
-      <small>✨ FESTIVE SEASON • 2026</small>
+      <small>
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        FESTIVE SEASON • 2026
+      </small>
       <b>ደመላሽ TOP UP</b>
     </div>
 
@@ -467,23 +566,17 @@
           <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
       </defs>
-
-      <!-- Left Metallic 3D Gold Star -->
       <line x1="26" y1="6" x2="26" y2="27" stroke="url(#metalGold)" stroke-width="1.3"/>
       <polygon points="26,21 29.8,29.5 39,30.4 32,36.4 34.2,45.2 26,40.4 17.8,45.2 20,36.4 13,30.4 22.2,29.5" fill="url(#metalGold)" stroke="#fef3c7" stroke-width="0.6" filter="url(#ornGlow)"/>
       <polygon points="26,21 26,33.5 29.8,29.5" fill="rgba(255,255,255,.45)"/>
-
-      <!-- Center Realistic 3D Glass Emerald-Gold Ornament -->
       <line x1="78" y1="7" x2="78" y2="29" stroke="url(#metalGold)" stroke-width="1.6"/>
       <circle cx="78" cy="28" r="4" fill="none" stroke="url(#metalGold)" stroke-width="1.8"/>
       <rect x="69" y="30" width="18" height="7" rx="2.2" fill="url(#goldCapGrad)" stroke="#78350f" stroke-width="0.6"/>
       <rect x="71" y="36" width="14" height="2.2" rx="1" fill="#fde68a"/>
       <circle cx="78" cy="64" r="28" fill="url(#realEmeraldGlass)" stroke="url(#metalGold)" stroke-width="1.8"/>
-      <!-- Inner rim shadow & realistic specular highlight -->
       <circle cx="78" cy="64" r="26.5" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/>
       <ellipse cx="66" cy="50" rx="9" ry="4.8" transform="rotate(-34 66 50)" fill="rgba(255,255,255,.34)"/>
       <circle cx="62" cy="46" r="2.2" fill="rgba(255,255,255,.65)"/>
-      <!-- Crisp Filigree Snowflake -->
       <g transform="translate(78, 64)" stroke="#ecfdf5" stroke-width="1.7" stroke-linecap="round" filter="url(#ornGlow)">
         <line x1="0" y1="-14" x2="0" y2="14"/>
         <line x1="-14" y1="0" x2="14" y2="0"/>
@@ -495,12 +588,8 @@
         <polyline points="10,-3.2 6.5,0 10,3.2" fill="none"/>
         <circle cx="0" cy="0" r="3" fill="url(#metalGold)" stroke="#fef3c7" stroke-width="0.7"/>
       </g>
-
-      <!-- Right Small Metallic Gold Star -->
       <line x1="120" y1="4" x2="120" y2="25" stroke="url(#metalGold)" stroke-width="1.1"/>
       <polygon points="120,20 122.4,25.5 128.4,26.1 123.8,30 125.2,35.8 120,32.7 114.8,35.8 116.2,30 111.6,26.1 117.6,25.5" fill="url(#metalGold)" stroke="#fef3c7" stroke-width="0.5" filter="url(#ornGlow)"/>
-
-      <!-- Twinkling 4-point starlight sparkles -->
       <path class="f-bulb" d="M44,58 L46,62 L50,64 L46,66 L44,70 L42,66 L38,64 L42,62 Z" fill="#fef3c7"/>
       <path class="f-bulb d3" d="M122,62 L123.8,65.8 L127.5,67.5 L123.8,69.2 L122,73 L120.2,69.2 L116.5,67.5 L120.2,65.8 Z" fill="#38bdf8"/>
     </svg>
@@ -515,11 +604,31 @@
 
     <div class="trust-strip">
       <span class="live-badge-pill"><span class="online-dot"></span> <span data-i18n="t_auto">Auto Delivery • 24/7</span></span>
-      <span>🛡️ <span data-i18n="t_ver">Verified Reseller</span></span>
-      <span>⚡ 30s Fast</span>
+      <span class="trust-item">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span data-i18n="t_ver">Verified Reseller</span>
+      </span>
+      <span class="trust-item">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>30s Fast</span>
+      </span>
     </div>
 
-    <input id="search" class="search" placeholder="Search games, gift cards..." />
+    <!-- Live Recent Sales Proof -->
+    <div id="recentSalesBar" class="recent-sales-bar">
+      <div class="rs-left">
+        <span class="online-dot"></span>
+        <span id="rsText" class="rs-text"></span>
+      </div>
+      <span id="rsTime" class="rs-time"></span>
+    </div>
+
+    <div class="search-wrap">
+      <svg class="ic search-ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="search" class="search" placeholder="Search games, packages (e.g. 110, Weekly, 60 UC)..." />
+    </div>
+    <div id="smartResults" class="smart-results"></div>
+
     <div class="tabs" id="tabs">
       <button class="tab active" data-tab="all" data-i18n="tab_all">ALL</button>
       <button class="tab" data-tab="topup">TOP UP</button>
@@ -539,12 +648,48 @@
     </div>
     <div id="announceBox"></div>
 
+    <!-- 3-Step Trust Guide & Payment Methods -->
+    <div class="how-card">
+      <div class="how-title">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span data-i18n="how_title">HOW IT WORKS • NO PASSWORD NEEDED</span>
+      </div>
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="how-num">1</div>
+          <b data-i18n="step1_t">ፓኬጅ ምረጥ</b>
+          <small data-i18n="step1_s">የሚፈልጉትን ጨዋታ ይምረጡ</small>
+        </div>
+        <div class="how-step">
+          <div class="how-num">2</div>
+          <b data-i18n="step2_t">ID አረጋግጥ</b>
+          <small data-i18n="step2_s">Player ID ብቻ (No Password)</small>
+        </div>
+        <div class="how-step">
+          <div class="how-num">3</div>
+          <b data-i18n="step3_t">በቅጽበት ይገባል</b>
+          <small data-i18n="step3_s">በ 30 ሰከንድ Auto ይላካል</small>
+        </div>
+      </div>
+      <div class="pay-badges">
+        <span class="pay-pill"><svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg> Telebirr</span>
+        <span class="pay-pill"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg> CBE Birr</span>
+        <span class="pay-pill"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> TikurPAY Verified</span>
+      </div>
+    </div>
+
     <div class="install-card" id="installBar">
       <div class="install-info">
-        <b>📲 ደመላሽ TOP UP App</b>
+        <b>
+          <svg class="ic" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          ደመላሽ TOP UP App
+        </b>
         <small data-i18n="install_sub">በፍጥነት ለመግዛት ስልክዎ ላይ እንደ App ይጫኑት</small>
       </div>
-      <button class="install-btn" onclick="triggerInstallApp()" data-i18n="install_btn">↓ Install App</button>
+      <button class="install-btn" onclick="triggerInstallApp()">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span data-i18n="install_btn">Install App</span>
+      </button>
     </div>
 
     <div class="store-footer">
@@ -556,18 +701,26 @@
             <small>24/7 SUPPORT • ETHIOPIA</small>
           </div>
         </div>
-        <a class="ft-tg" href="https://t.me/MRPROFF13" target="_blank" rel="noopener">✈ @MRPROFF13</a>
+        <a class="ft-tg" href="https://t.me/MRPROFF13" target="_blank" rel="noopener">
+          <svg class="ic ic-sm" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          @MRPROFF13
+        </a>
       </div>
       <div class="ft-bottom">
         <span>© 2026 ደመላሽ TOP UP</span>
         <div class="ft-links">
           <button class="ft-top-btn" onclick="openInfoModal('policy')">Terms &amp; Refund</button>
-          <button class="ft-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Top ↑</button>
+          <button class="ft-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+            Top <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
         </div>
       </div>
       <div class="ft-dev">
         <span>Website Built by</span>
-        <a href="https://t.me/DEMELASH_F1" target="_blank" rel="noopener">✈ @demelash_f1</a>
+        <a href="https://t.me/DEMELASH_F1" target="_blank" rel="noopener">
+          <svg class="ic ic-sm" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          @demelash_f1
+        </a>
       </div>
       <div class="ft-disclaimer">
         Independent third-party digital top-up reseller. Not affiliated with Garena, Krafton, ByteDance, or Telegram. We never request account passwords—only public in-game Player IDs.
@@ -619,7 +772,9 @@
     </div>
 
     <div class="acc-profile" id="accProfileBox">
-      <div class="acc-avatar" id="accAvatar">👤</div>
+      <div class="acc-avatar" id="accAvatar">
+        <svg class="ic ic-lg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </div>
       <div class="acc-meta" style="flex:1;">
         <b id="accName">Guest User</b>
         <small id="accSub" data-i18n="acc_guest_sub">Sign in with Telegram to earn 2.5 ETB per invite</small>
@@ -648,63 +803,92 @@
         </div>
       </div>
       <div class="ref-actions">
-        <button class="ref-btn" onclick="copyReferralLink()" data-i18n="ref_btn">↗ Share Link</button>
-        <button class="wd-btn" onclick="openWithdrawModal()" data-i18n="wd_btn">💸 Withdraw</button>
+        <button class="ref-btn" onclick="copyReferralLink()">
+          <svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span data-i18n="ref_btn">Share Link</span>
+        </button>
+        <button class="wd-btn" onclick="openWithdrawModal()">
+          <svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          <span data-i18n="wd_btn">Withdraw</span>
+        </button>
       </div>
     </div>
 
     <div class="sec-title" style="margin-top:10px;" data-i18n="acc_help">ACCOUNT &amp; HELP</div>
     <div class="acc-menu">
       <div class="acc-item" onclick="toggleLang()">
-        <div class="acc-item-l"><span>🌐</span><span id="accLangLabel">Language • አማርኛ</span></div>
-        <span style="color:var(--muted);">›</span>
+        <div class="acc-item-l">
+          <span class="acc-ic-box"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+          <span id="accLangLabel">Language • አማርኛ</span>
+        </div>
+        <svg class="ic" style="color:var(--muted);" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
       <div class="acc-item" onclick="switchView('orders')">
-        <div class="acc-item-l"><span>📦</span><span data-i18n="order_hist">Order History</span></div>
-        <span style="color:var(--muted);">›</span>
+        <div class="acc-item-l">
+          <span class="acc-ic-box"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+          <span data-i18n="order_hist">Order History</span>
+        </div>
+        <svg class="ic" style="color:var(--muted);" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
       <div class="acc-item" onclick="openInfoModal('faq')">
-        <div class="acc-item-l"><span>❓</span><span data-i18n="faq_lbl">How to Buy &amp; FAQ</span></div>
-        <span style="color:var(--muted);">›</span>
+        <div class="acc-item-l">
+          <span class="acc-ic-box"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+          <span data-i18n="faq_lbl">How to Buy &amp; FAQ</span>
+        </div>
+        <svg class="ic" style="color:var(--muted);" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
       <a class="acc-item" href="https://t.me/DEMELASH_F1" target="_blank" rel="noopener">
-        <div class="acc-item-l"><span>💬</span><span data-i18n="cust_sup">Customer Support</span></div>
+        <div class="acc-item-l">
+          <span class="acc-ic-box"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <span data-i18n="cust_sup">Customer Support</span>
+        </div>
         <span class="acc-badge-247"><span class="online-dot"></span> 24/7 ONLINE</span>
       </a>
       <a class="acc-item" href="https://t.me/MRPROFF13" target="_blank" rel="noopener">
-        <div class="acc-item-l"><span>✈️</span><span>Telegram Channel (@MRPROFF13)</span></div>
-        <span style="color:var(--muted);">›</span>
+        <div class="acc-item-l">
+          <span class="acc-ic-box"><svg class="ic" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+          <span>Telegram Channel (@MRPROFF13)</span>
+        </div>
+        <svg class="ic" style="color:var(--muted);" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
       </a>
     </div>
 
     <button id="accLogoutBtn" class="btn-sm btn-soft" style="width:100%;padding:12px;display:none;" onclick="logoutTelegram()">Sign Out</button>
   </div>
 
-  <!-- Install App Guide Modal -->
-  <div id="installModal" class="modal-overlay">
+  <!-- Install App Guide Bottom Sheet -->
+  <div id="installModal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'">
     <div class="modal-box" style="text-align:left;">
+      <div class="sheet-handle"></div>
       <div class="ck-head">
-        <span class="ck-head-title">📲 Install ደመላሽ App</span>
-        <button class="ck-close" onclick="document.getElementById('installModal').style.display='none'">✕</button>
+        <span class="ck-head-title">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          Install ደመላሽ App
+        </span>
+        <button class="ck-close" onclick="document.getElementById('installModal').style.display='none'"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <div style="font-size:13.5px;color:#d1fae5;line-height:1.65;">
         <b>Android (Chrome):</b><br>
-        1. ከላይ በቀኝ በኩል ያለውን <b>⋮ (3 ነጥብ)</b> ይጫኑ።<br>
+        1. ከላይ በቀኝ በኩል ያለውን <b>(3 ነጥብ ሜኑ)</b> ይጫኑ።<br>
         2. <b>«Install app»</b> ወይም <b>«Add to Home screen»</b> ይምረጡ።<br><br>
         <b>iPhone (Safari):</b><br>
-        1. ከታች ያለውን <b>Share (⬆️)</b> ይጫኑ።<br>
+        1. ከታች ያለውን <b>Share</b> አይኮን ይጫኑ።<br>
         2. <b>«Add to Home Screen»</b> ይምረጡ።
       </div>
       <button class="modal-btn" style="margin-top:14px;" onclick="document.getElementById('installModal').style.display='none'">እሺ (GOT IT)</button>
     </div>
   </div>
 
-  <!-- Reseller Application Modal -->
-  <div id="resellerModal" class="modal-overlay">
+  <!-- Reseller Application Bottom Sheet -->
+  <div id="resellerModal" class="modal-overlay" onclick="if(event.target===this)closeResellerModal()">
     <div class="modal-box" style="text-align:left;">
+      <div class="sheet-handle"></div>
       <div class="ck-head">
-        <span class="ck-head-title">👑 Become a Reseller</span>
-        <button class="ck-close" onclick="closeResellerModal()">✕</button>
+        <span class="ck-head-title">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M2 20h20M4 17l2-10 6 5 6-5 2 10z"/></svg>
+          Become a Reseller
+        </span>
+        <button class="ck-close" onclick="closeResellerModal()"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <p class="modal-sub" style="text-align:left;">የራስዎ Top-Up ቻናል / ቦት ካለዎት ይመዝገቡ። ቻናልዎ ታይቶ ሲፈቀድልዎት የ Reseller ዋጋ ይከፈትልዎታል (Deposit አያስፈልግም)።</p>
       <input id="resChannelInput" class="promo-input" style="margin-bottom:10px;" placeholder="Top-Up Channel / Bot (e.g. @MyShop or https://t.me/...)" />
@@ -713,47 +897,80 @@
     </div>
   </div>
 
-  <!-- Withdraw Modal -->
-  <div id="withdrawModal" class="modal-overlay">
+  <!-- Sleek Visual Withdraw / Redeem Bottom Sheet (No Native Select!) -->
+  <div id="withdrawModal" class="modal-overlay" onclick="if(event.target===this)closeWithdrawModal()">
     <div class="modal-box" style="text-align:left;">
+      <div class="sheet-handle"></div>
       <div class="ck-head">
-        <span class="ck-head-title">Withdraw / Redeem</span>
-        <button class="ck-close" onclick="closeWithdrawModal()">✕</button>
+        <span class="ck-head-title">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          Withdraw / Redeem
+        </span>
+        <button class="ck-close" onclick="closeWithdrawModal()"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
-      <p class="modal-sub" style="text-align:left;">የማውጫ መንገድ ይምረጡ (Admin approval ያስፈልጋል)።</p>
-      <select id="wdMethod" class="promo-input" style="margin-bottom:10px;">
-        <option value="telebirr">📱 Telebirr (Min 50 ETB)</option>
-        <option value="freefire">💎 Free Fire Diamonds (Min 100 ETB)</option>
-        <option value="pubg">🔫 PUBG Mobile UC (Min 190 ETB)</option>
-      </select>
-      <input id="wdTarget" class="promo-input" style="margin-bottom:10px;" placeholder="Telebirr Phone (09...) or Player ID" />
-      <input id="wdAmount" class="promo-input" type="number" style="margin-bottom:14px;" placeholder="Amount in ETB (e.g. 50)" />
-      <button class="modal-btn" onclick="submitWithdraw()">Submit Request</button>
+
+      <div class="wd-bal-box">
+        <small>Available Referral Balance</small>
+        <b id="wdAvailBal">0.0 ETB</b>
+      </div>
+
+      <div class="wd-methods">
+        <div id="wdOpt-telebirr" class="wd-opt active" onclick="selectWdMethod('telebirr')">
+          <div class="wd-opt-ic"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+          <b>Telebirr</b>
+          <small>Min 50 ETB</small>
+        </div>
+        <div id="wdOpt-freefire" class="wd-opt" onclick="selectWdMethod('freefire')">
+          <div class="wd-opt-ic"><svg class="ic" viewBox="0 0 24 24"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/></svg></div>
+          <b>Free Fire</b>
+          <small>Min 100 ETB</small>
+        </div>
+        <div id="wdOpt-pubg" class="wd-opt" onclick="selectWdMethod('pubg')">
+          <div class="wd-opt-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></div>
+          <b>PUBG UC</b>
+          <small>Min 190 ETB</small>
+        </div>
+      </div>
+
+      <!-- Dynamic Package Picker for Free Fire / PUBG -->
+      <div id="wdPkgWrap" style="display:none;">
+        <div style="font-size:11.5px;font-weight:800;color:var(--accent-2);margin-bottom:6px;">ባጠራቀሙት ብር የሚፈልጉትን ፓኬጅ ይምረጡ፦</div>
+        <div id="wdPkgGrid" class="wd-pkg-grid"></div>
+      </div>
+
+      <input id="wdTarget" class="promo-input" style="margin-bottom:10px;" placeholder="Telebirr Phone Number (09...)" />
+      <div class="wd-amt-row">
+        <input id="wdAmount" class="promo-input" type="number" placeholder="Amount in ETB (Min 50)" />
+        <button id="wdMaxBtn" class="wd-max-btn" type="button" onclick="fillMaxWithdraw()">MAX</button>
+      </div>
+      <button id="wdSubmitBtn" class="modal-btn" onclick="submitWithdraw()">Submit Request</button>
     </div>
   </div>
 
   <!-- Info Modal (FAQ / Terms & Refund) -->
-  <div id="infoModal" class="modal-overlay">
+  <div id="infoModal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'">
     <div class="modal-box" style="text-align:left;">
+      <div class="sheet-handle"></div>
       <div class="ck-head">
         <span id="infoTitle" class="ck-head-title">Info</span>
-        <button class="ck-close" onclick="document.getElementById('infoModal').style.display='none'">✕</button>
+        <button class="ck-close" onclick="document.getElementById('infoModal').style.display='none'"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <div id="infoBody" style="font-size:13.5px;color:#d1fae5;line-height:1.6;"></div>
       <button class="modal-btn" style="margin-top:14px;" onclick="document.getElementById('infoModal').style.display='none'">OK</button>
     </div>
   </div>
 
-  <!-- Telegram Sign In Modal -->
-  <div id="authModal" class="modal-overlay">
+  <!-- Telegram Sign In Bottom Sheet -->
+  <div id="authModal" class="modal-overlay" onclick="if(event.target===this)closeAuthModal()">
     <div class="modal-box" style="text-align:left;">
+      <div class="sheet-handle"></div>
       <div class="ck-head">
         <span class="ck-head-title">ደመላሽ Account</span>
-        <button class="ck-close" onclick="closeAuthModal()">✕</button>
+        <button class="ck-close" onclick="closeAuthModal()"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <div id="authLoggedOut">
         <h2 style="font-size:18px;margin-bottom:6px;">Connect with Telegram</h2>
-        <p class="modal-sub" style="margin-bottom:14px;">ትዕዛዞችዎን በአንድ ቦታ ለማየት፣ Reseller ለመሆን እና Referral ሊንክ ለማግኘት በ Telegram ይግቡ።</p>
+        <p id="authPromptMsg" class="modal-sub" style="margin-bottom:14px;">ትዕዛዞችዎን በአንድ ቦታ ለማየት፣ ፈጣን ግዢ ለመፈጸም እና Referral ሊንክ ለማግኘት በ Telegram ይግቡ።</p>
         <div id="tgLoginWidgetBox" style="display:flex;justify-content:center;padding:10px 0;"></div>
       </div>
       <div id="authLoggedIn" style="display:none;">
@@ -767,13 +984,14 @@
     </div>
   </div>
 
-  <!-- 2-Step Checkout Modal -->
-  <div id="checkoutModal" class="modal-overlay">
+  <!-- 2-Step Checkout Bottom Sheet (Clean: No Promo / No Reseller Text) -->
+  <div id="checkoutModal" class="modal-overlay" onclick="if(event.target===this)closeCheckoutModal()">
     <div class="modal-box">
+      <div class="sheet-handle"></div>
       <div class="ck-head">
         <span class="ck-head-title">Checkout</span>
         <span id="ckStepNum" class="ck-step-pill">1 / 2</span>
-        <button class="ck-close" onclick="closeCheckoutModal()">✕</button>
+        <button class="ck-close" onclick="closeCheckoutModal()"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="ck-summary-card">
         <div class="ck-sum-top">
@@ -788,7 +1006,7 @@
         <input id="playerIdInput" class="promo-input" placeholder="Enter Player ID / Username" oninput="resetVerify()" />
         <div id="idStatus" class="id-status"></div>
         <div id="idHistory" class="id-hist" style="margin-bottom:14px;"></div>
-        <button id="ckNextBtn" class="modal-btn" onclick="verifyAndNext()">CHECK &amp; CONTINUE →</button>
+        <button id="ckNextBtn" class="modal-btn" onclick="verifyAndNext()">CHECK &amp; CONTINUE</button>
       </div>
       <div id="ckStep2" style="display:none;">
         <h2 style="text-align:left;font-size:18px;">Confirm checkout</h2>
@@ -798,18 +1016,19 @@
           <div><span>Game ID</span><strong id="ckGameId">—</strong></div>
           <div><span>Total</span><strong id="ckConfirmTotal" style="color:var(--accent-2);">—</strong></div>
         </div>
-        <input id="promoInput" class="promo-input" style="margin-bottom:14px;" placeholder="Promo Code (optional, e.g. DEMELASH50)" />
-        <div id="resPromoNote" style="display:none;margin-bottom:12px;font-size:12px;color:var(--gold);font-weight:700;text-align:left;">👑 የ Reseller ቅናሽ ዋጋ ቀድሞውኑ ተቀንሶልዎታል።</div>
-        <button id="confirmPayBtn" class="modal-btn" onclick="confirmCheckout()">Confirm</button>
-        <button class="btn-sm btn-soft" style="width:100%;margin-top:8px;" onclick="backToStep1()">← ID ቀይር (Back)</button>
+        <button id="confirmPayBtn" class="modal-btn" onclick="confirmCheckout()">Confirm &amp; Pay</button>
+        <button class="btn-sm btn-soft" style="width:100%;margin-top:8px;" onclick="backToStep1()">ID ቀይር (Back)</button>
       </div>
     </div>
   </div>
 
-  <!-- Order Complete Modal -->
-  <div id="orderCompleteModal" class="modal-overlay">
+  <!-- Order Complete Bottom Sheet -->
+  <div id="orderCompleteModal" class="modal-overlay" onclick="if(event.target===this)closeCompleteModal()">
     <div class="modal-box">
-      <div class="success-icon">✓</div>
+      <div class="sheet-handle"></div>
+      <div class="success-icon">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
       <h2>Order Complete!</h2>
       <p class="modal-sub">ትዕዛዝዎ በተሳካ ሁኔታ ወደ አካውንትዎ ተልኳል!</p>
       <div class="modal-details">
@@ -817,21 +1036,27 @@
         <div><span>Package</span><strong id="mProduct">—</strong></div>
         <div><span>Player ID</span><strong id="mPlayerId">—</strong></div>
         <div><span>Amount</span><strong id="mAmount">—</strong></div>
-        <div><span>Status</span><strong style="color:#34d399;">Delivered ✓</strong></div>
+        <div><span>Status</span><strong style="color:#34d399;">Delivered</strong></div>
       </div>
       <div id="mVoucherBox" style="display:none;margin-bottom:14px;text-align:left;background:rgba(16,185,129,.14);border:1px solid rgba(52,211,153,.35);border-radius:12px;padding:10px 12px;">
         <div style="font-size:11px;font-weight:800;color:#34d399;margin-bottom:6px;">VOUCHER CODE(S)</div>
         <div id="mVoucherList"></div>
       </div>
-      <button class="btn-sm btn-soft" style="width:100%;padding:10px;margin-bottom:8px;" onclick="copyReceipt()">📋 Copy Receipt</button>
+      <button class="btn-sm btn-soft" style="width:100%;padding:10px;margin-bottom:8px;" onclick="copyReceipt()">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy Receipt
+      </button>
       <button class="modal-btn" onclick="closeCompleteModal()">እሺ (DONE)</button>
     </div>
   </div>
 
-  <!-- Giveaway Modal -->
-  <div id="giveawayModal" class="modal-overlay">
+  <!-- Giveaway Bottom Sheet -->
+  <div id="giveawayModal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'">
     <div class="modal-box">
-      <div class="success-icon">🎁</div>
+      <div class="sheet-handle"></div>
+      <div class="success-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+      </div>
       <h2>Enter Giveaway</h2>
       <p class="modal-sub">በነፃ ለመሳተፍ Player ID / ስልክ እና Telegram Username ያስገቡ</p>
       <input id="gwPlayerId" class="promo-input" style="margin-bottom:10px;" placeholder="Player ID / Phone (e.g. 15391179488)" />
@@ -840,6 +1065,11 @@
       <button class="btn-sm btn-soft" style="width:100%;margin-top:8px;" onclick="document.getElementById('giveawayModal').style.display='none'">Cancel</button>
     </div>
   </div>
+
+  <!-- Floating 1-Tap Support Button -->
+  <a id="fabSupport" class="fab-support" href="https://t.me/DEMELASH_F1" target="_blank" rel="noopener" title="24/7 Support">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+  </a>
 
   <div id="cartBar" class="cart-bar">
     <div>
@@ -880,6 +1110,20 @@
     const REF_KEY = 'demelash_ref_by_v1';
     const SNOW_PREF_KEY = 'demelash_snow_off_v1';
 
+    /* Reusable Crisp SVG Icons (Zero Emojis) */
+    const SVG_USER = `<svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>`;
+    const SVG_BOLT = `<svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`;
+    const SVG_FIRE = `<svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`;
+    const SVG_GIFT = `<svg class="ic ic-sm" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>`;
+    const SVG_CLOCK = `<svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`;
+    const SVG_CHECK = `<svg class="ic ic-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const SVG_REPEAT = `<svg class="ic ic-sm" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`;
+    const SVG_CROWN = `<svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M2 20h20M4 17l2-10 6 5 6-5 2 10z"/></svg>`;
+    const SVG_BAG = `<svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`;
+    const SVG_MEGA = `<svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>`;
+    const SVG_ARROW_UP_RIGHT = `<svg class="ic ic-sm" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
+    const PROFILE_HAT_SVG = `<svg class="profile-hat" viewBox="0 0 36 28" aria-hidden="true"><path d="M5 21 C8 6 21 2 30 10 C25 11 23 15 24 21 Z" fill="#dc2626"/><rect x="3" y="19" width="23" height="5.5" rx="2.7" fill="#ffffff"/><circle cx="31" cy="10.5" r="3.4" fill="#ffffff"/></svg>`;
+
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 
     (function captureRef() {
@@ -892,27 +1136,35 @@
     const I18N = {
       am: {
         t_auto: 'Auto Delivery • 24/7', t_ver: 'ታማኝ Reseller',
-        install_sub: 'በፍጥነት ለመግዛት ስልክዎ ላይ እንደ App ይጫኑት', install_btn: '↓ አፕ ጫን',
+        how_title: 'እንዴት ይሠራል • PASSWORD አያስፈልግም',
+        step1_t: 'ፓኬጅ ምረጥ', step1_s: 'የሚፈልጉትን ጨዋታ ይምረጡ',
+        step2_t: 'ID አረጋግጥ', step2_s: 'Player ID ብቻ (No Password)',
+        step3_t: 'በቅጽበት ይገባል', step3_s: 'በ 30 ሰከንድ Auto ይላካል',
+        install_sub: 'በፍጥነት ለመግዛት ስልክዎ ላይ እንደ App ይጫኑት', install_btn: 'አፕ ጫን',
         orders_title: 'ትዕዛዞች', acc_title: 'አካውንት',
         acc_guest_sub: 'በእያንዳንዱ ሰው 2.5 ብር ለማግኘት በ Telegram ይግቡ',
         ref_title: 'በእያንዳንዱ ሰው 2.5 ብር ያግኙ!',
         ref_sub: 'ሊንክዎን ለጓደኛዎ ይላኩ። @MRPROFF13 ቻናልን Join ሲሉ 2.5 ETB ይቆጠርልዎታል (Anti-fake protected)።',
-        ref_inv_lbl: 'የተጋበዙ', ref_earn_lbl: 'ያገኙት (ETB)', ref_btn: '↗ Share Link', wd_btn: '💸 Withdraw',
+        ref_inv_lbl: 'የተጋበዙ', ref_earn_lbl: 'ያገኙት (ETB)', ref_btn: 'Share Link', wd_btn: 'Withdraw',
         acc_help: 'አካውንት እና እገዛ', order_hist: 'የትዕዛዝ ታሪክ', faq_lbl: 'መመሪያ እና ጥያቄዎች', cust_sup: 'የደንበኛ እገዛ',
         nav_home: 'መነሻ', nav_orders: 'ትዕዛዞች', nav_acc: 'አካውንት', tab_all: 'ሁሉም',
-        search_ph: 'ጨዋታዎችን፣ Gift Cards ይፈልጉ...', pay_now: 'ግዛ (PAY NOW)'
+        search_ph: 'ጨዋታዎችን ወይም ፓኬጅ ይፈልጉ (110, Weekly, 60 UC)...', pay_now: 'ግዛ (PAY NOW)'
       },
       en: {
         t_auto: 'Auto Delivery • 24/7', t_ver: 'Verified Reseller',
-        install_sub: 'Install on your home screen for instant access', install_btn: '↓ Install App',
+        how_title: 'HOW IT WORKS • NO PASSWORD NEEDED',
+        step1_t: 'Pick Pack', step1_s: 'Choose your game & pack',
+        step2_t: 'Verify ID', step2_s: 'Player ID only (No Password)',
+        step3_t: 'Instant Auto', step3_s: 'Delivered in 30 seconds',
+        install_sub: 'Install on your home screen for instant access', install_btn: 'Install App',
         orders_title: 'Orders', acc_title: 'Account',
         acc_guest_sub: 'Sign in with Telegram to earn 2.5 ETB per invite',
         ref_title: 'Earn 2.5 ETB per invited friend!',
         ref_sub: 'Share your link. You earn 2.5 ETB after they join @MRPROFF13 (Anti-fake protected).',
-        ref_inv_lbl: 'Invited', ref_earn_lbl: 'Earned (ETB)', ref_btn: '↗ Share Link', wd_btn: '💸 Withdraw',
+        ref_inv_lbl: 'Invited', ref_earn_lbl: 'Earned (ETB)', ref_btn: 'Share Link', wd_btn: 'Withdraw',
         acc_help: 'ACCOUNT & HELP', order_hist: 'Order History', faq_lbl: 'How to Buy & FAQ', cust_sup: 'Customer Support',
         nav_home: 'HOME', nav_orders: 'ORDERS', nav_acc: 'ACCOUNT', tab_all: 'ALL',
-        search_ph: 'Search games, gift cards...', pay_now: 'PAY NOW'
+        search_ph: 'Search games or packs (110, Weekly, 60 UC)...', pay_now: 'PAY NOW'
       }
     };
     let curLang = localStorage.getItem(LANG_KEY) || 'am';
@@ -921,7 +1173,7 @@
       document.querySelectorAll('[data-i18n]').forEach(el => { if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n]; });
       const sEl = document.getElementById('search'); if (sEl) sEl.placeholder = dict.search_ph;
       const cBtn = document.getElementById('checkoutBtn'); if (cBtn) cBtn.textContent = dict.pay_now;
-      const lb = document.getElementById('langBtn'); if (lb) lb.textContent = curLang === 'am' ? '🌐 EN' : '🌐 አማ';
+      const lt = document.getElementById('langTxt'); if (lt) lt.textContent = curLang === 'am' ? 'EN' : 'አማ';
       const al = document.getElementById('accLangLabel'); if (al) al.textContent = curLang === 'am' ? 'Language • አማርኛ' : 'Language • English';
     }
     window.toggleLang = () => { curLang = curLang === 'am' ? 'en' : 'am'; try { localStorage.setItem(LANG_KEY, curLang); } catch {} applyLang(); };
@@ -943,8 +1195,6 @@
     if (tg) { try { tg.ready(); tg.expand(); } catch {} }
     const TG_INIT_DATA = tg?.initData || '';
 
-    const PROFILE_HAT_SVG = `<svg class="profile-hat" viewBox="0 0 36 28" aria-hidden="true"><path d="M5 21 C8 6 21 2 30 10 C25 11 23 15 24 21 Z" fill="#dc2626"/><rect x="3" y="19" width="23" height="5.5" rx="2.7" fill="#ffffff"/><circle cx="31" cy="10.5" r="3.4" fill="#ffffff"/></svg>`;
-
     function getActiveTgUser() {
       if (tg?.initDataUnsafe?.user) return tg.initDataUnsafe.user;
       try { return JSON.parse(localStorage.getItem(TG_AUTH_KEY) || 'null'); } catch { return null; }
@@ -965,19 +1215,18 @@
 
     let isResellerActive = false;
     let resellerData = { status: 'NONE', channel: '', phone: '', stats: { completedOrders: 0, todayOrders: 0, totalSpent: 0, todaySpent: 0, totalSaved: 0 } };
+    let userEarnedBirr = 0;
+    let pendingAuthAction = null;
 
     function renderResellerBox() {
       const box = document.getElementById('resellerBox');
       if (!box) return;
       const u = getActiveTgUser();
-      const topBadge = document.getElementById('topResBadge');
-      if (topBadge) topBadge.style.display = isResellerActive ? 'inline-flex' : 'none';
-
       if (isResellerActive) {
         const st = resellerData.stats || {};
         box.innerHTML = `
           <div class="res-card">
-            <div class="res-tag">👑 APPROVED RESELLER</div>
+            <div class="res-tag">${SVG_CROWN} APPROVED RESELLER</div>
             <h2 class="res-title">Reseller Dashboard</h2>
             <p class="res-sub">ሁሉም የ Free Fire, PUBG እና Voucher ዋጋዎች በራሱ በ Reseller ዋጋ ይታዩዎታል • ${escText(resellerData.channel || '')}</p>
             <div class="res-stats">
@@ -985,22 +1234,22 @@
               <div class="res-stat"><b style="color:var(--accent-2);">${st.totalSpent || 0} ETB</b><small>Total Spent</small></div>
               <div class="res-stat"><b style="color:var(--gold);">${st.totalSaved || 0} ETB</b><small>Total Saved</small></div>
             </div>
-            <button class="res-apply-btn" onclick="switchView('home')">🛒 Shop Reseller Prices</button>
+            <button class="res-apply-btn" onclick="switchView('home')">${SVG_BAG} Shop Reseller Prices</button>
           </div>`;
       } else if (resellerData.status === 'PENDING') {
         box.innerHTML = `
           <div class="res-card">
-            <div class="res-tag">⏳ RESELLER PENDING</div>
+            <div class="res-tag">${SVG_CLOCK} RESELLER PENDING</div>
             <h2 class="res-title">ጉዳዩ እየታየ ነው...</h2>
             <p class="res-sub">ጥያቄዎ ደርሷል፤ የ Top-Up ቻናልዎ (${escText(resellerData.channel || '')}) ታይቶ በቅርቡ ይፈቀድልዎታል።</p>
           </div>`;
       } else {
         box.innerHTML = `
           <div class="res-card">
-            <div class="res-tag">👑 RESELLER PROGRAM</div>
+            <div class="res-tag">${SVG_CROWN} RESELLER PROGRAM</div>
             <h2 class="res-title">Become a Reseller</h2>
             <p class="res-sub">የራስዎ Top-Up ቻናል / ቦት ካለዎት ያለ Deposit በ Reseller ዋጋ እየገዙ ይሽጡ!</p>
-            <button class="res-apply-btn" onclick="openResellerModal()">${u?.id ? '👑 Apply as Reseller' : '🔑 Sign In to Apply'}</button>
+            <button class="res-apply-btn" onclick="openResellerModal()">${SVG_CROWN} ${u?.id ? 'Apply as Reseller' : 'Sign In to Apply'}</button>
           </div>`;
       }
     }
@@ -1020,17 +1269,13 @@
           isResellerActive = Boolean(data.isReseller);
           resellerData = data;
           renderResellerBox();
-          const accName = document.getElementById('accName');
-          if (accName && isResellerActive && !accName.innerHTML.includes('RESELLER')) {
-            accName.innerHTML = `${escText([u.first_name, u.last_name].filter(Boolean).join(' ') || 'User')} <span class="reseller-pill">👑 RESELLER</span>`;
-          }
         }
       } catch { renderResellerBox(); }
     }
 
     window.openResellerModal = () => {
       const u = getActiveTgUser();
-      if (!u?.id) { showToast(curLang === 'am' ? 'መጀመሪያ በ Telegram Sign In ያድርጉ!' : 'Please Sign In first!'); return openAuthModal(); }
+      if (!u?.id) { pendingAuthAction = () => openResellerModal(); return openAuthModal('Reseller ለመመዝገብ መጀመሪያ በ Telegram Sign In ያድርጉ።'); }
       document.getElementById('resellerModal').style.display = 'flex';
     };
     window.closeResellerModal = () => { document.getElementById('resellerModal').style.display = 'none'; };
@@ -1062,38 +1307,109 @@
         const res = await fetch(`${API_BASE}/api/miniapp/referral?userId=${encodeURIComponent(u.id)}`);
         const data = await res.json();
         if (data.ok) {
+          userEarnedBirr = Number(data.earnedBirr || 0);
           document.getElementById('refInvited').textContent = data.invitedCount || 0;
-          document.getElementById('refEarned').textContent = Number(data.earnedBirr || 0).toFixed(1) + ' ETB';
+          document.getElementById('refEarned').textContent = userEarnedBirr.toFixed(1) + ' ETB';
+          const balEl = document.getElementById('wdAvailBal');
+          if (balEl) balEl.textContent = userEarnedBirr.toFixed(1) + ' ETB';
         }
       } catch {}
     }
 
     window.copyReferralLink = () => {
       const u = getActiveTgUser();
-      if (!u?.id) { showToast(curLang === 'am' ? 'መጀመሪያ በ Telegram Sign In ያድርጉ!' : 'Please Sign In first!'); return openAuthModal(); }
+      if (!u?.id) { pendingAuthAction = () => copyReferralLink(); return openAuthModal('Referral ሊንክ ለማግኘት በ Telegram Sign In ያድርጉ።'); }
       const link = `${SITE_URL}/?ref=${u.id}`;
       if (navigator.share) navigator.share({ title: 'ደመላሽ TOP UP', text: 'Free Fire & PUBG Top-Up በቅጽበት!', url: link }).catch(() => {});
       if (navigator.clipboard?.writeText) navigator.clipboard.writeText(link).catch(() => {});
       showToast('Invite link copied: ' + link);
     };
 
+    /* ---------------- SLEEK WITHDRAW / REDEEM PACKAGE PICKER ---------------- */
+    let selectedWdMethod = 'telebirr';
+    let selectedWdPkg = null;
+
     window.openWithdrawModal = () => {
       const u = getActiveTgUser();
-      if (!u?.id) { showToast(curLang === 'am' ? 'መጀመሪያ Sign In ያድርጉ!' : 'Sign In first!'); return openAuthModal(); }
+      if (!u?.id) { pendingAuthAction = () => openWithdrawModal(); return openAuthModal('Withdraw ለማድረግ መጀመሪያ Sign In ያድርጉ።'); }
+      loadReferralStats();
+      document.getElementById('wdAvailBal').textContent = userEarnedBirr.toFixed(1) + ' ETB';
+      selectWdMethod('telebirr');
       document.getElementById('withdrawModal').style.display = 'flex';
     };
     window.closeWithdrawModal = () => { document.getElementById('withdrawModal').style.display = 'none'; };
 
+    window.selectWdMethod = (method) => {
+      selectedWdMethod = method;
+      selectedWdPkg = null;
+      ['telebirr', 'freefire', 'pubg'].forEach(m => {
+        const el = document.getElementById('wdOpt-' + m);
+        if (el) el.classList.toggle('active', m === method);
+      });
+      const pkgWrap = document.getElementById('wdPkgWrap');
+      const pkgGrid = document.getElementById('wdPkgGrid');
+      const targetEl = document.getElementById('wdTarget');
+      const amtEl = document.getElementById('wdAmount');
+      const maxBtn = document.getElementById('wdMaxBtn');
+
+      if (method === 'telebirr') {
+        pkgWrap.style.display = 'none';
+        targetEl.placeholder = 'Telebirr Phone Number (09...)';
+        amtEl.readOnly = false;
+        amtEl.value = '';
+        amtEl.placeholder = 'Amount in ETB (Min 50)';
+        maxBtn.style.display = 'inline-block';
+      } else {
+        const svc = GAMES[method];
+        const minReq = method === 'freefire' ? 100 : 190;
+        const allPkgs = svc ? svc.categories.flatMap(c => c.items).filter(p => Number(p.price) >= minReq && Number(p.price) <= 5000) : [];
+        pkgWrap.style.display = allPkgs.length ? 'block' : 'none';
+        targetEl.placeholder = method === 'freefire' ? 'Free Fire Player ID' : 'PUBG Player ID';
+        amtEl.readOnly = allPkgs.length > 0;
+        amtEl.value = '';
+        amtEl.placeholder = `Select package (Min ${minReq} ETB)`;
+        maxBtn.style.display = 'none';
+
+        pkgGrid.innerHTML = allPkgs.slice(0, 14).map((p, idx) => {
+          const canAfford = userEarnedBirr >= Number(p.price);
+          const safeLbl = String(p.label).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+          return `<div class="wd-pkg-chip ${canAfford ? '' : 'locked'}" id="wdPkg-${idx}" onclick="pickWdPkg(${idx}, '${safeLbl}', ${Number(p.price)})">
+            <b>${escText(p.label)}</b>
+            <small>${escText(p.price)} ETB${canAfford ? '' : ' (Low bal)'}</small>
+          </div>`;
+        }).join('');
+      }
+    };
+
+    window.pickWdPkg = (idx, label, price) => {
+      if (userEarnedBirr < price) {
+        return showToast(`ይህን ፓኬጅ ለመውሰድ ${price} ETB ያስፈልጋል (አሁን ያለዎት ${userEarnedBirr.toFixed(1)} ETB)።`);
+      }
+      selectedWdPkg = { label, price };
+      document.querySelectorAll('.wd-pkg-chip').forEach((el, i) => el.classList.toggle('active', i === idx));
+      document.getElementById('wdAmount').value = price;
+    };
+
+    window.fillMaxWithdraw = () => {
+      const floorAmt = Math.floor(userEarnedBirr);
+      if (floorAmt < 50) return showToast('ዝቅተኛው 50 ETB ነው።');
+      document.getElementById('wdAmount').value = floorAmt;
+    };
+
     window.submitWithdraw = async () => {
       const u = getActiveTgUser(); if (!u?.id) return;
-      const method = document.getElementById('wdMethod').value;
-      const target = document.getElementById('wdTarget').value.trim();
+      const rawTarget = document.getElementById('wdTarget').value.trim();
       const amount = Number(document.getElementById('wdAmount').value);
-      if (!target || !amount) return showToast('እባክዎ መረጃውን በትክክል ይሙሉ።');
+      if (selectedWdMethod !== 'telebirr' && !selectedWdPkg) return showToast('እባክዎ የሚፈልጉትን ፓኬጅ ይምረጡ።');
+      if (!rawTarget || !amount) return showToast('እባክዎ መረጃውን በትክክል ይሙሉ።');
+
+      const finalTarget = selectedWdPkg ? `${rawTarget} [${selectedWdPkg.label}]` : rawTarget;
+      const btn = document.getElementById('wdSubmitBtn');
+      btn.disabled = true; btn.textContent = 'Submitting...';
       try {
         const res = await fetch(`${API_BASE}/api/miniapp/withdraw`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ userId: u.id, method, target, amount })
+          body: JSON.stringify({ userId: u.id, method: selectedWdMethod, target: finalTarget, amount })
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) return showToast(data.error || 'Withdraw failed.');
@@ -1101,6 +1417,7 @@
         loadReferralStats();
         showToast(data.message || 'Withdraw request sent for Admin approval!');
       } catch { showToast('ኔትወርክ ችግር አጋጥሟል።'); }
+      finally { btn.disabled = false; btn.textContent = 'Submit Request'; }
     };
 
     window.openInfoModal = (type) => {
@@ -1108,7 +1425,7 @@
       const body = document.getElementById('infoBody');
       if (type === 'faq') {
         title.textContent = 'How to Buy & FAQ';
-        body.innerHTML = '1. ጨዋታ ወይም Package ይምረጡ።<br>2. Player ID አስገብተው ያረጋግጡ።<br>3. ከከፈሉ በኋላ Orders ውስጥ በራሱ Delivered ይሆናል።<br>4. ችግር ካለ 24/7 Support (@DEMELASH_F1) ያግኙ።';
+        body.innerHTML = '1. ጨዋታ ወይም Package ይምረጡ።<br>2. Player ID አስገብተው ያረጋግጡ (Password አያስፈልግም)።<br>3. ከከፈሉ በኋላ Orders ውስጥ በራሱ Delivered ይሆናል።<br>4. ችግር ካለ 24/7 Support (@DEMELASH_F1) ያግኙ።';
       } else {
         title.textContent = 'Terms & Refund Policy';
         body.innerHTML = '• ID ተረጋግጦ ከተላከ በኋላ መመለስ አይቻልም።<br>• ክፍያ ተፈጽሞ ካልተላከ በ 24/7 Support በቅጽበት ይስተካከላል።<br>• Referral 2.5 ETB anti-fake protected ነው።';
@@ -1147,13 +1464,14 @@
         }
         loadReferralStats();
         loadResellerInfo();
+        syncCloudOrders();
       } else {
         btn.classList.remove('logged');
-        btn.innerHTML = `<span class="tg-av-mini">👤</span><span class="signin-name">Sign In</span>${PROFILE_HAT_SVG}`;
+        btn.innerHTML = `<span class="tg-av-mini">${SVG_USER}</span><span class="signin-name">Sign In</span>${PROFILE_HAT_SVG}`;
         if (outBox) outBox.style.display = 'block'; if (inBox) inBox.style.display = 'none';
         document.getElementById('accName').textContent = 'Guest User';
         document.getElementById('accSignBtn').style.display = 'inline-block'; document.getElementById('accLogoutBtn').style.display = 'none';
-        if (accAv) accAv.textContent = '👤';
+        if (accAv) accAv.innerHTML = `<svg class="ic ic-lg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>`;
         isResellerActive = false;
         renderResellerBox();
       }
@@ -1162,18 +1480,26 @@
     window.onTelegramAuth = async (user) => {
       try { localStorage.setItem(TG_AUTH_KEY, JSON.stringify(user)); } catch {}
       updateAuthUI(); closeAuthModal();
-      showToast('Connected as ' + (user.first_name || 'Telegram User') + ' ✓');
+      showToast('Connected as ' + (user.first_name || 'Telegram User'));
       try {
         await fetch(API_BASE + '/api/miniapp/auth/telegram', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ...user, refBy: localStorage.getItem(REF_KEY) || null })
         });
       } catch {}
-      loadCatalog();
+      await loadCatalog();
+      await syncCloudOrders();
+      if (typeof pendingAuthAction === 'function') {
+        const fn = pendingAuthAction;
+        pendingAuthAction = null;
+        setTimeout(() => fn(), 180);
+      }
     };
 
-    window.openAuthModal = () => {
+    window.openAuthModal = (customMsg = null) => {
       updateAuthUI();
+      const msgEl = document.getElementById('authPromptMsg');
+      if (msgEl) msgEl.textContent = customMsg || 'ትዕዛዞችዎን በአንድ ቦታ ለማየት፣ ፈጣን ግዢ ለመፈጸም እና Referral ሊንክ ለማግኘት በ Telegram ይግቡ።';
       const box = document.getElementById('tgLoginWidgetBox');
       if (box && !getActiveTgUser() && !box.hasChildNodes()) {
         const s = document.createElement('script'); s.async = true; s.src = 'https://telegram.org/js/telegram-widget.js?22';
@@ -1210,12 +1536,13 @@
       const layer = document.getElementById('snowLayer'); if (!layer) return;
       const flakes = [];
       const randSway = () => (Math.random() * 90 - 45).toFixed(0) + 'px';
+      const svgFlake = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/></svg>`;
       for (let i = 0; i < 24; i++) {
         const sz = (2.2 + Math.random() * 3.8).toFixed(1);
         flakes.push(`<span class="snowflake" style="width:${sz}px;height:${sz}px;left:${(Math.random()*100).toFixed(1)}%;animation-duration:${(8+Math.random()*10).toFixed(1)}s;animation-delay:${(-Math.random()*14).toFixed(1)}s;--sway1:${randSway()};--sway2:${randSway()};--sway3:${randSway()};--sway4:${randSway()};"></span>`);
       }
       for (let i = 0; i < 8; i++) {
-        flakes.push(`<span class="snowflake star" style="left:${(Math.random()*98+1).toFixed(1)}%;font-size:${(9+Math.random()*6).toFixed(0)}px;animation-duration:${(10+Math.random()*9).toFixed(1)}s;animation-delay:${(-Math.random()*12).toFixed(1)}s;--sway1:${randSway()};--sway2:${randSway()};--sway3:${randSway()};--sway4:${randSway()};">❄</span>`);
+        flakes.push(`<span class="snowflake star" style="left:${(Math.random()*98+1).toFixed(1)}%;animation-duration:${(10+Math.random()*9).toFixed(1)}s;animation-delay:${(-Math.random()*12).toFixed(1)}s;--sway1:${randSway()};--sway2:${randSway()};--sway3:${randSway()};--sway4:${randSway()};">${svgFlake}</span>`);
       }
       layer.innerHTML = flakes.join('');
     }
@@ -1223,9 +1550,9 @@
 
     let bannerTimer = null;
     const DEFAULT_BANNERS = [
-      { tag:'⚡ INSTANT TOP-UP', title:'FREE FIRE DIAMONDS', sub:'110 Diamonds, Level Up & Memberships በቅጽበት!', img:'/assets/1797788958227.jpg', svcKey:'freefire' },
-      { tag:'🔥 BEST PRICES', title:'PUBG MOBILE UC', sub:'60 UC እስከ 8100 UC — ፈጣን እና አስተማማኝ!', img:'/assets/1797788825114.jpg', svcKey:'pubg' },
-      { tag:'👑 TELEGRAM', title:'STARS & PREMIUM', sub:'Telegram Stars እና Premium በቀላሉ በብር ይግዙ!', img:'/assets/IMG_20261221_074020_158.jpg', svcKey:'stars' }
+      { tag:'INSTANT TOP-UP', title:'FREE FIRE DIAMONDS', sub:'110 Diamonds, Level Up & Memberships በቅጽበት!', img:'/assets/1797788958227.jpg', svcKey:'freefire' },
+      { tag:'BEST PRICES', title:'PUBG MOBILE UC', sub:'60 UC እስከ 8100 UC — ፈጣን እና አስተማማኝ!', img:'/assets/1797788825114.jpg', svcKey:'pubg' },
+      { tag:'TELEGRAM', title:'STARS & PREMIUM', sub:'Telegram Stars እና Premium በቀላሉ በብር ይግዙ!', img:'/assets/IMG_20261221_074020_158.jpg', svcKey:'stars' }
     ];
 
     function renderBanners(list) {
@@ -1235,7 +1562,7 @@
       track.innerHTML = items.map((b) => {
         const artUrl = fullImgUrl(b.img);
         const clickAct = b.svcKey ? `openGame('${escText(b.svcKey)}')` : (b.url ? `window.open('${escText(b.url)}','_blank')` : '');
-        return `<div class="carousel-slide" onclick="${clickAct}">${artUrl ? `<img class="bg-banner" src="${escText(artUrl)}" alt="" />` : ''}<div class="carousel-content"><span class="carousel-tag">${escText(b.tag || 'DEAL')}</span><h2 class="carousel-title">${escText(b.title)}</h2><p class="carousel-sub">${escText(b.sub || '')}</p></div>${artUrl ? `<img class="carousel-art" src="${escText(artUrl)}" alt="${escText(b.title)}" />` : ''}</div>`;
+        return `<div class="carousel-slide" onclick="${clickAct}">${artUrl ? `<img class="bg-banner" src="${escText(artUrl)}" alt="" />` : ''}<div class="carousel-content"><span class="carousel-tag">${SVG_BOLT} ${escText(b.tag || 'DEAL')}</span><h2 class="carousel-title">${escText(b.title)}</h2><p class="carousel-sub">${escText(b.sub || '')}</p></div>${artUrl ? `<img class="carousel-art" src="${escText(artUrl)}" alt="${escText(b.title)}" />` : ''}</div>`;
       }).join('');
       dots.innerHTML = items.map((_, i) => `<button class="c-dot ${i === 0 ? 'active' : ''}" onclick="goBanner(${i})"></button>`).join('');
       let idx = 0;
@@ -1267,6 +1594,7 @@
     if (tg?.BackButton) tg.BackButton.onClick(() => { const ck = document.getElementById('checkoutModal'); if (ck && ck.style.display === 'flex') { closeCheckoutModal(); return; } switchView('home'); });
 
     let GAMES = {}, activeTab = 'all', currentGameKey = null, activeCatKey = 'all', cart = {}, busy = false, verifiedPlayer = null, orderFilter = 'all';
+    let catalogRetryTimer = null, deepLinkHandled = false, salesTickerTimer = null;
     const pollTimers = {};
     const POPULAR_IDS = new Set(['ff_110', 'ff_weekly', 'ff_lvl_30', 'pubg_60', 'pubg_325', 'stars_50', 'prem_3m']);
     const SECTIONS = [{ key: 'topup', title: 'TOP UP' }, { key: 'tg', title: 'TELEGRAM PREMIUM & STARS' }, { key: 'manual', title: 'MANUAL TOP-UP' }, { key: 'voucher', title: 'GIFT CARDS' }];
@@ -1299,32 +1627,121 @@
     function renderIdHistory() { const box = document.getElementById('idHistory'); if (!box || !currentGameKey) return; const list = getAllHistory()[currentGameKey] || []; if (!list.length) { box.innerHTML = ''; return; } box.innerHTML = list.map(x => { const label = x.name ? (x.name + ' • ' + x.id) : x.id; const safeId = String(x.id).replace(/\\/g, '\\\\').replace(/'/g, "\\'"); const safeName = String(x.name || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"); return `<span class="hist-chip" onclick="useSavedId('${safeId}','${safeName}')">${escText(label)} <span class="hist-del" onclick="removeIdHistory(event,'${safeId}')">×</span></span>`; }).join(''); }
 
     function getSavedOrders() { try { return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); } catch { return []; } }
-    function saveLocalOrder(ord) { const list = getSavedOrders().filter(o => o.orderId !== ord.orderId); list.unshift(ord); try { localStorage.setItem(ORDERS_KEY, JSON.stringify(list.slice(0, 30))); } catch {} }
+    function saveLocalOrder(ord) { const list = getSavedOrders().filter(o => o.orderId !== ord.orderId); list.unshift(ord); try { localStorage.setItem(ORDERS_KEY, JSON.stringify(list.slice(0, 30))); } catch {} updatePendingSticky(); }
 
-    async function loadCatalog() {
+    /* Sticky Pending Order Bar */
+    function updatePendingSticky() {
+      const bar = document.getElementById('pendingSticky');
+      const txt = document.getElementById('pendingStickyText');
+      if (!bar || !txt) return;
+      const pending = getSavedOrders().find(o => ['PENDING', 'PROCESSING', 'PROCESSING_RETRY'].includes(String(o.status || '').toUpperCase()));
+      if (pending) {
+        txt.textContent = `Pending #${pending.orderId} • ${pending.product}`;
+        bar.style.display = 'flex';
+        bar.dataset.orderId = pending.orderId;
+      } else {
+        bar.style.display = 'none';
+      }
+    }
+    window.openPendingOrder = () => {
+      const id = document.getElementById('pendingSticky')?.dataset?.orderId;
+      switchView('orders');
+      if (id) checkOrder(id);
+    };
+
+    /* Cloud Order Sync */
+    async function syncCloudOrders() {
+      const tgUser = getActiveTgUser();
+      if (!tgUser && !TG_INIT_DATA) return;
+      try {
+        const res = await fetch(API_BASE + '/api/miniapp/orders', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ initData: TG_INIT_DATA, tgUser: tgUser || null })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok || !Array.isArray(data.orders)) return;
+        const local = getSavedOrders();
+        const map = new Map();
+        for (const o of local) if (o?.orderId) map.set(o.orderId, o);
+        for (const o of data.orders) {
+          if (!o?.orderId) continue;
+          const prev = map.get(o.orderId);
+          map.set(o.orderId, prev ? { ...prev, ...o, checkoutUrl: o.checkoutUrl || prev.checkoutUrl || '' } : o);
+        }
+        const merged = Array.from(map.values()).slice(0, 30);
+        try { localStorage.setItem(ORDERS_KEY, JSON.stringify(merged)); } catch {}
+        updatePendingSticky();
+        if (document.getElementById('ordersView').style.display !== 'none') renderOrders();
+      } catch {}
+    }
+
+    /* Live Recent Sales Proof */
+    function timeAgoShort(iso) {
+      if (!iso) return 'Just now';
+      const diff = Math.max(1, Math.floor((Date.now() - new Date(iso).getTime()) / 60000));
+      if (diff < 60) return `${diff}m ago`;
+      const hrs = Math.floor(diff / 60);
+      if (hrs < 24) return `${hrs}h ago`;
+      return `${Math.floor(hrs / 24)}d ago`;
+    }
+    async function loadRecentSales() {
+      try {
+        const res = await fetch(API_BASE + '/api/miniapp/recent-sales');
+        const data = await res.json().catch(() => ({}));
+        const sales = Array.isArray(data.sales) ? data.sales : [];
+        const bar = document.getElementById('recentSalesBar');
+        if (!bar || !sales.length) return;
+        let idx = 0;
+        const showOne = () => {
+          const s = sales[idx % sales.length];
+          document.getElementById('rsText').textContent = `${s.product} — Delivered`;
+          document.getElementById('rsTime').textContent = timeAgoShort(s.completedAt);
+          bar.style.display = 'flex';
+          idx++;
+        };
+        showOne();
+        clearInterval(salesTickerTimer);
+        salesTickerTimer = setInterval(showOne, 4500);
+      } catch {}
+    }
+
+    /* Auto-Retry Catalog Loader + Deep Link */
+    async function loadCatalog(attempt = 1) {
       try {
         const u = getActiveTgUser();
         const qs = u?.id ? `?userId=${encodeURIComponent(u.id)}` : '';
         const res = await fetch(API_BASE + '/api/miniapp/catalog' + qs);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         GAMES = data.catalog || {};
         isResellerActive = Boolean(data.isReseller);
-        const topBadge = document.getElementById('topResBadge');
-        if (topBadge) topBadge.style.display = isResellerActive ? 'inline-flex' : 'none';
+        clearTimeout(catalogRetryTimer);
         renderHome();
         if (currentGameKey && document.getElementById('gameView').style.display !== 'none') renderPackages();
+        if (!deepLinkHandled) {
+          deepLinkHandled = true;
+          const deepGame = new URLSearchParams(window.location.search).get('game');
+          if (deepGame && GAMES[deepGame]) openGame(deepGame);
+        }
       } catch {
-        document.getElementById('homeGrid').innerHTML = '<div class="ord-card">ሰርቨሩ እየተነሳ ነው... ትንሽ ቆይተው ገጹን Refresh ያድርጉ።</div>';
+        if (attempt <= 6) {
+          clearTimeout(catalogRetryTimer);
+          catalogRetryTimer = setTimeout(() => loadCatalog(attempt + 1), 3000);
+        } else {
+          document.getElementById('homeGrid').innerHTML = '<div class="ord-card" style="text-align:center;">ሰርቨሩ እየተነሳ ነው... <button class="btn-sm btn-green" style="margin-left:8px;" onclick="loadCatalog(1)">Retry</button></div>';
+        }
       }
     }
 
     function setNav(name) { ['home','orders','account'].forEach(k => { const el = document.getElementById('nav-' + k); if (el) el.classList.toggle('active', k === name); }); }
     window.switchView = (view) => {
       ['homeView','gameView','ordersView','accountView'].forEach(id => { document.getElementById(id).style.display = 'none'; });
-      document.getElementById('cartBar').style.display = 'none'; document.getElementById('backBtn').style.display = view === 'home' ? 'none' : 'inline-block';
+      document.getElementById('cartBar').style.display = 'none'; document.getElementById('backBtn').style.display = view === 'home' ? 'none' : 'inline-flex';
       document.getElementById('topTitle').textContent = 'ደመላሽ TOP UP'; syncTgBack(view !== 'home');
+      const fab = document.getElementById('fabSupport');
+      if (fab) fab.style.display = 'flex';
       if (view === 'home') { document.getElementById('homeView').style.display = 'block'; setNav('home'); }
-      if (view === 'orders') { document.getElementById('ordersView').style.display = 'block'; setNav('orders'); renderOrders(); }
+      if (view === 'orders') { document.getElementById('ordersView').style.display = 'block'; setNav('orders'); syncCloudOrders(); renderOrders(); }
       if (view === 'account') { document.getElementById('accountView').style.display = 'block'; setNav('account'); updateAuthUI(); }
       window.scrollTo(0, 0);
     };
@@ -1335,8 +1752,46 @@
       return `<div class="card" onclick="openGame('${escText(key)}')">${thumbHtml}<div class="card-body"><div class="card-title">${escText(g.title)}</div><div class="card-sub">${escText(g.sub)}</div></div></div>`;
     }
 
+    window.quickPickPackage = (svcKey, itemId) => {
+      openGame(svcKey);
+      cart[itemId] = 1;
+      renderPackages();
+      updateCartBar();
+    };
+
     function renderHome() {
       const q = document.getElementById('search').value.trim().toLowerCase();
+      const smartBox = document.getElementById('smartResults');
+      if (smartBox) {
+        if (q.length >= 2) {
+          const matches = [];
+          for (const [svcKey, g] of Object.entries(GAMES)) {
+            for (const c of (g.categories || [])) {
+              for (const p of (c.items || [])) {
+                if ((p.label + ' ' + g.title + ' ' + c.name).toLowerCase().includes(q)) {
+                  matches.push({ svcKey, gameTitle: g.title, img: fullImgUrl(p.img || g.pkgImg || g.img), item: p });
+                }
+              }
+            }
+          }
+          if (matches.length) {
+            smartBox.style.display = 'block';
+            smartBox.innerHTML = `<div class="smart-head">Matching Packages (${matches.length})</div>` + matches.slice(0, 6).map(m => `
+              <div class="smart-row" onclick="quickPickPackage('${escText(m.svcKey)}','${escText(m.item.id)}')">
+                <div class="smart-l">
+                  ${m.img ? `<img src="${escText(m.img)}" alt="" />` : ''}
+                  <div><b>${escText(m.item.label)}</b><small>${escText(m.gameTitle)}</small></div>
+                </div>
+                <span class="smart-price">${escText(m.item.price)} ETB</span>
+              </div>`).join('');
+          } else {
+            smartBox.style.display = 'none';
+          }
+        } else {
+          smartBox.style.display = 'none';
+        }
+      }
+
       const targetSections = activeTab === 'all' ? SECTIONS : SECTIONS.filter(s => s.key === activeTab);
       let html = '';
       for (const sec of targetSections) {
@@ -1344,16 +1799,15 @@
         if (!entries.length) continue;
         html += '<div class="sec-title">' + escText(sec.title) + '</div><div class="grid">' + entries.map(([key, g]) => renderCardHtml(key, g)).join('') + '</div>';
       }
-      document.getElementById('homeGrid').innerHTML = html || '<div class="ord-card">ምንም አልተገኘም።</div>';
+      document.getElementById('homeGrid').innerHTML = html || (q ? '' : '<div class="ord-card">ምንም አልተገኘም።</div>');
     }
 
     window.openGame = (key) => {
       currentGameKey = key; activeCatKey = 'all'; cart = {}; const g = GAMES[key]; if (!g) return;
       ['homeView','ordersView','accountView'].forEach(id => document.getElementById(id).style.display = 'none');
-      document.getElementById('gameView').style.display = 'block'; document.getElementById('backBtn').style.display = 'inline-block';
+      document.getElementById('gameView').style.display = 'block'; document.getElementById('backBtn').style.display = 'inline-flex';
       document.getElementById('topTitle').textContent = g.title; syncTgBack(true);
-      const resBanner = isResellerActive ? ' • 👑 RESELLER PRICES ACTIVE' : '';
-      document.getElementById('gameHero').innerHTML = '<small>' + escText(g.sub + resBanner) + '</small><h1>' + escText(g.title) + '</h1><p>' + (curLang === 'am' ? 'የሚፈልጉትን Package መርጠው «ግዛ» ይጫኑ።' : 'Select your package and tap PAY NOW.') + '</p>';
+      document.getElementById('gameHero').innerHTML = '<small>' + escText(g.sub) + '</small><h1>' + escText(g.title) + '</h1><p>' + (curLang === 'am' ? 'የሚፈልጉትን Package መርጠው «ግዛ» ይጫኑ።' : 'Select your package and tap PAY NOW.') + '</p>';
       const catTabs = document.getElementById('catTabs');
       if (g.categories.length > 1) { catTabs.style.display = 'flex'; catTabs.innerHTML = '<button class="tab active" onclick="pickCat(\'all\', this)">ALL</button>' + g.categories.map(c => `<button class="tab" onclick="pickCat('${escText(c.key)}', this)">${escText(c.name)}</button>`).join(''); }
       else catTabs.style.display = 'none';
@@ -1369,33 +1823,57 @@
         <div class="sec-title">${escText(c.name)}</div>
         <div class="grid">${c.items.map(p => {
           const qty = cart[p.id] || 0; const itemImgSrc = fullImgUrl(p.img || g.pkgImg);
-          const popTag = POPULAR_IDS.has(p.id) ? '<span class="pop-badge">🔥 POPULAR</span>' : '';
-          const resTag = p.retailPrice ? '<span class="res-badge-pkg">👑 RESELLER</span>' : '';
+          const popTag = POPULAR_IDS.has(p.id) ? `<span class="pop-badge">${SVG_FIRE} POPULAR</span>` : '';
           const imgHtml = itemImgSrc ? `<div class="pkg-thumb"><img src="${escText(itemImgSrc)}" alt="${escText(p.label)}" loading="lazy" /></div>` : '';
-          const priceHtml = p.retailPrice
-            ? `<div class="price-wrap"><span class="price-old">${escText(p.retailPrice)} ETB</span><span class="price">${escText(p.price)} ETB</span></div>`
-            : `<span class="price">${escText(p.price)} ETB</span>`;
           const actionHtml = qty > 0 ? `<div class="qty-ctrl"><button class="qty-btn" onclick="changeQty('${escText(p.id)}', -1)">-</button><b>${qty}</b><button class="qty-btn" onclick="changeQty('${escText(p.id)}', 1)">+</button></div>` : `<button class="add-btn" onclick="changeQty('${escText(p.id)}', 1)">+ ADD</button>`;
-          return `<div class="pkg-card ${qty > 0 ? 'in-cart' : ''}">${popTag}${resTag}${imgHtml}<div class="pkg-foot"><div class="pkg-name">${escText(p.label)}</div><div class="pkg-meta">${priceHtml}${actionHtml}</div></div></div>`;
+          return `<div class="pkg-card ${qty > 0 ? 'in-cart' : ''}">${popTag}${imgHtml}<div class="pkg-foot"><div class="pkg-name">${escText(p.label)}</div><div class="pkg-meta"><span class="price">${escText(p.price)} ETB</span>${actionHtml}</div></div></div>`;
         }).join('')}</div>
       `).join('');
     }
 
     window.changeQty = (itemId, delta) => { const next = (cart[itemId] || 0) + delta; if (next <= 0) delete cart[itemId]; else cart[itemId] = next; renderPackages(); updateCartBar(); };
     function getCartSummaryData() { const g = GAMES[currentGameKey]; if (!g) return { count: 0, total: 0, lines: [] }; const allItems = g.categories.flatMap(c => c.items); let count = 0, total = 0, lines = []; for (const [id, qty] of Object.entries(cart)) { const pkg = allItems.find(p => p.id === id); if (pkg) { count += qty; total += pkg.price * qty; lines.push(`${pkg.label} × ${qty} (${pkg.price * qty} ETB)`); } } return { count, total, lines }; }
-    function updateCartBar() { const bar = document.getElementById('cartBar'); const { count, total } = getCartSummaryData(); if (count === 0) { bar.style.display = 'none'; return; } document.getElementById('cartSummary').textContent = count + ' item(s) selected'; document.getElementById('cartTotal').textContent = total + ' ETB'; bar.style.display = 'flex'; }
+    function updateCartBar() {
+      const bar = document.getElementById('cartBar');
+      const fab = document.getElementById('fabSupport');
+      const { count, total } = getCartSummaryData();
+      if (count === 0) { bar.style.display = 'none'; if (fab) fab.style.display = 'flex'; return; }
+      document.getElementById('cartSummary').textContent = count + ' item(s) selected';
+      document.getElementById('cartTotal').textContent = total + ' ETB';
+      bar.style.display = 'flex';
+      if (fab) fab.style.display = 'none';
+    }
 
-    window.openCheckoutModal = () => {
-      const g = GAMES[currentGameKey]; const { count, total, lines } = getCartSummaryData(); if (!g || count === 0) return showToast('እባክዎ ቢያንስ 1 Package ይምረጡ።');
-      verifiedPlayer = null; document.getElementById('ckGameTitle').textContent = g.title; document.getElementById('ckTotalAmt').textContent = total + ' ETB';
-      document.getElementById('ckItemsList').innerHTML = lines.map(escText).join('<br>'); document.getElementById('ckPrompt').textContent = (g.askFor || 'Player ID / Username') + ' ያስገቡ';
-      document.getElementById('playerIdInput').placeholder = 'Enter ' + (g.askFor || 'Player ID / Username'); document.getElementById('playerIdInput').value = '';
-      document.getElementById('promoInput').value = '';
-      document.getElementById('promoInput').style.display = isResellerActive ? 'none' : 'block';
-      document.getElementById('resPromoNote').style.display = isResellerActive ? 'block' : 'none';
-      document.getElementById('idStatus').textContent = ''; document.getElementById('idStatus').className = 'id-status';
-      document.getElementById('ckStepNum').textContent = '1 / 2'; document.getElementById('ckStep1').style.display = 'block'; document.getElementById('ckStep2').style.display = 'none';
-      renderIdHistory(); document.getElementById('checkoutModal').style.display = 'flex';
+    window.openCheckoutModal = (prefillPlayerId = null) => {
+      const g = GAMES[currentGameKey]; const { count, total, lines } = getCartSummaryData();
+      if (!g || count === 0) return showToast('እባክዎ ቢያንስ 1 Package ይምረጡ።');
+      const u = getActiveTgUser();
+      if (!u?.id && !TG_INIT_DATA) {
+        pendingAuthAction = () => openCheckoutModal(prefillPlayerId);
+        return openAuthModal('ለመግዛት መጀመሪያ በ Telegram Sign In ያድርጉ (ትዕዛዝዎ ሲላክ ወዲያውኑ በ Telegram እንዲደርስዎት)።');
+      }
+      verifiedPlayer = null;
+      document.getElementById('ckGameTitle').textContent = g.title;
+      document.getElementById('ckTotalAmt').textContent = total + ' ETB';
+      document.getElementById('ckItemsList').innerHTML = lines.map(escText).join('<br>');
+      document.getElementById('ckPrompt').textContent = (g.askFor || 'Player ID / Username') + ' ያስገቡ';
+      const idInput = document.getElementById('playerIdInput');
+      idInput.placeholder = 'Enter ' + (g.askFor || 'Player ID / Username');
+      const lastSaved = (getAllHistory()[currentGameKey] || [])[0];
+      idInput.value = prefillPlayerId || lastSaved?.id || '';
+      const stEl = document.getElementById('idStatus');
+      if (idInput.value && lastSaved && idInput.value === lastSaved.id && lastSaved.name) {
+        stEl.textContent = `Last used: ${lastSaved.name} (${lastSaved.id})`;
+        stEl.className = 'id-status ok';
+      } else {
+        stEl.textContent = '';
+        stEl.className = 'id-status';
+      }
+      document.getElementById('ckStepNum').textContent = '1 / 2';
+      document.getElementById('ckStep1').style.display = 'block';
+      document.getElementById('ckStep2').style.display = 'none';
+      renderIdHistory();
+      document.getElementById('checkoutModal').style.display = 'flex';
     };
     window.closeCheckoutModal = () => { document.getElementById('checkoutModal').style.display = 'none'; };
     window.backToStep1 = () => { document.getElementById('ckStepNum').textContent = '1 / 2'; document.getElementById('ckStep1').style.display = 'block'; document.getElementById('ckStep2').style.display = 'none'; };
@@ -1413,22 +1891,35 @@
         const { total } = getCartSummaryData(); document.getElementById('ckUserName').textContent = verifiedPlayer.name; document.getElementById('ckGameId').textContent = verifiedPlayer.id; document.getElementById('ckConfirmTotal').textContent = total + ' ETB';
         document.getElementById('ckStepNum').textContent = '2 / 2'; document.getElementById('ckStep1').style.display = 'none'; document.getElementById('ckStep2').style.display = 'block';
       } catch { el.textContent = 'ኔትወርክ ችግር አጋጥሟል።'; el.className = 'id-status err'; }
-      finally { btn.disabled = false; btn.textContent = 'CHECK & CONTINUE →'; }
+      finally { btn.disabled = false; btn.textContent = 'CHECK & CONTINUE'; }
     };
 
     window.confirmCheckout = async () => {
       if (busy || !verifiedPlayer) return; const items = Object.entries(cart).map(([id, qty]) => ({ id, qty })); if (!items.length) return showToast('እባክዎ ቢያንስ 1 Package ይምረጡ።');
       busy = true; const btn = document.getElementById('confirmPayBtn'); btn.disabled = true; btn.textContent = 'Creating Payment...';
       try {
-        const promoCode = isResellerActive ? null : (document.getElementById('promoInput').value.trim().toUpperCase() || null);
         const tgUser = getActiveTgUser();
-        const res = await fetch(API_BASE + '/api/miniapp/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ svcKey: currentGameKey, items, playerId: verifiedPlayer.id, promoCode, returnUrl: SITE_URL, initData: TG_INIT_DATA, tgUser: tgUser || null, refBy: localStorage.getItem(REF_KEY) || null }) });
+        const res = await fetch(API_BASE + '/api/miniapp/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ svcKey: currentGameKey, items, playerId: verifiedPlayer.id, promoCode: null, returnUrl: SITE_URL, initData: TG_INIT_DATA, tgUser: tgUser || null, refBy: localStorage.getItem(REF_KEY) || null }) });
         const data = await res.json().catch(() => ({}));
+        if (res.status === 401 || data.requireAuth) { closeCheckoutModal(); pendingAuthAction = () => openCheckoutModal(verifiedPlayer.id); return openAuthModal(data.error || 'ለመግዛት መጀመሪያ Sign In ያድርጉ።'); }
         if (!res.ok || !data.ok || !data.checkoutUrl) return showToast(data.error || 'የክፍያ ሊንክ መፍጠር አልተቻለም።');
-        const { lines } = getCartSummaryData(); saveLocalOrder({ orderId: data.orderId, svcKey: currentGameKey, service: GAMES[currentGameKey]?.title || currentGameKey, product: lines.join(', '), amount: data.amount, playerId: verifiedPlayer.id, status: 'PENDING', checkoutUrl: data.checkoutUrl });
+        const { lines } = getCartSummaryData();
+        saveLocalOrder({ orderId: data.orderId, svcKey: currentGameKey, service: GAMES[currentGameKey]?.title || currentGameKey, product: lines.join(', '), orderItems: items, amount: data.amount, playerId: verifiedPlayer.id, status: 'PENDING', checkoutUrl: data.checkoutUrl });
         cart = {}; renderPackages(); updateCartBar(); closeCheckoutModal(); window.location.href = data.checkoutUrl;
       } catch { showToast('ኔትወርክ ችግር አጋጥሟል።'); }
-      finally { busy = false; btn.disabled = false; btn.textContent = 'Confirm'; }
+      finally { busy = false; btn.disabled = false; btn.textContent = 'Confirm & Pay'; }
+    };
+
+    window.buyAgainOrder = (orderId) => {
+      const ord = getSavedOrders().find(o => o.orderId === orderId);
+      if (!ord || !ord.svcKey || !GAMES[ord.svcKey]) return showToast('ይህን ትዕዛዝ ድጋሚ መክፈት አልተቻለም።');
+      openGame(ord.svcKey);
+      if (Array.isArray(ord.orderItems) && ord.orderItems.length) {
+        ord.orderItems.forEach(it => { if (it.id) cart[it.id] = Math.max(1, Number(it.qty || 1)); });
+        renderPackages();
+        updateCartBar();
+        openCheckoutModal(ord.playerId || null);
+      }
     };
 
     function startBackgroundPoll(orderId) { if (pollTimers[orderId]) return; let tries = 0; pollTimers[orderId] = setInterval(async () => { tries++; if (tries > 12) { clearInterval(pollTimers[orderId]); delete pollTimers[orderId]; return; } await checkOrder(orderId, null, true); }, 5000); }
@@ -1442,8 +1933,9 @@
         if (!res.ok || !data.ok) { if (!silent) showToast(data.error || 'Order አልተገኘም።'); return; }
         const mergedOrder = { ...(data.order || {}), orderId: data.order?.orderId || orderId, status: data.status, voucherCodes: data.order?.voucherCodes || [] };
         const list = getSavedOrders(); let found = list.find(o => o.orderId === orderId);
-        if (found) { found.status = data.status; if (data.order?.product) found.product = data.order.product; if (data.order?.service) found.service = data.order.service; if (data.order?.voucherCodes) found.voucherCodes = data.order.voucherCodes; localStorage.setItem(ORDERS_KEY, JSON.stringify(list)); }
-        else if (data.order) saveLocalOrder({ orderId: data.order.orderId, service: data.order.service || '', product: data.order.product, amount: data.order.amount, playerId: data.order.playerId, voucherCodes: data.order.voucherCodes || [], status: data.status, checkoutUrl: '' });
+        if (found) { Object.assign(found, mergedOrder); localStorage.setItem(ORDERS_KEY, JSON.stringify(list)); }
+        else if (data.order) saveLocalOrder(mergedOrder);
+        updatePendingSticky();
         renderOrders();
         if (data.status === 'COMPLETED') { if (pollTimers[orderId]) { clearInterval(pollTimers[orderId]); delete pollTimers[orderId]; } showCompleteModal(mergedOrder); loadResellerInfo(); }
         else { if (!silent) showToast(data.message || ('Status: ' + data.status)); startBackgroundPoll(orderId); }
@@ -1463,11 +1955,18 @@
         const st = String(o.status || 'PENDING').toUpperCase(); const isDone = st === 'COMPLETED', isFail = ['EXPIRED','CANCELLED','FAILED'].includes(st);
         const hasPaidClick = paidClicked.includes(o.orderId), alreadyChecked = checkedOnce.includes(o.orderId);
         const cardCls = isDone ? 'st-done' : (isFail ? 'st-fail' : ''); const pillCls = isDone ? 'pill-done' : (isFail ? 'pill-fail' : 'pill-pending');
-        const pillText = isDone ? '• Delivered' : (isFail ? '• ' + st : '• Pending'); const safeOrd = escText(o.orderId); const safeUrl = String(o.checkoutUrl || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const pillText = isDone ? 'Delivered' : (isFail ? st : 'Pending'); const safeOrd = escText(o.orderId); const safeUrl = String(o.checkoutUrl || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const canBuyAgain = isDone && o.svcKey && GAMES[o.svcKey] && Array.isArray(o.orderItems) && o.orderItems.length;
         let bottomHtml = '';
-        if (isDone) { const vCodes = Array.isArray(o.voucherCodes) && o.voucherCodes.length ? `<div style="margin-top:6px;">${o.voucherCodes.map(c => `<code style="margin-right:8px;">${escText(c.code || c)}</code>`).join('')}</div>` : ''; bottomHtml = `<div class="delivered-banner">✅ ትዕዛዝዎ በተሳካ ሁኔታ ተልኳል! (Delivered)${vCodes}</div>`; }
-        else if (!isFail && alreadyChecked) bottomHtml = `<div class="checking-banner">⏳ ክፍያዎ እየተረጋገጠ ነው...</div>${o.checkoutUrl && st === 'PENDING' ? `<div class="order-actions"><button class="btn-sm btn-soft" onclick="openPayLink('${safeOrd}','${safeUrl}')">Pay Now</button></div>` : ''}`;
-        else if (!isFail) bottomHtml = `<div class="order-actions">${o.checkoutUrl && st === 'PENDING' ? `<button class="btn-sm btn-soft" onclick="openPayLink('${safeOrd}','${safeUrl}')">Pay Now</button>` : ''}${hasPaidClick ? `<button class="btn-sm btn-green" onclick="checkOrder('${safeOrd}', this)">Check Status</button>` : ''}</div>`;
+        if (isDone) {
+          const vCodes = Array.isArray(o.voucherCodes) && o.voucherCodes.length ? `<div style="width:100%;margin-top:4px;">${o.voucherCodes.map(c => `<code style="margin-right:8px;">${escText(c.code || c)}</code>`).join('')}</div>` : '';
+          const buyAgainBtn = canBuyAgain ? `<button class="btn-sm btn-green" onclick="buyAgainOrder('${safeOrd}')">${SVG_REPEAT} Buy Again</button>` : '';
+          bottomHtml = `<div class="delivered-banner"><span style="display:inline-flex;align-items:center;gap:5px;">${SVG_CHECK} Delivered</span>${buyAgainBtn}${vCodes}</div>`;
+        } else if (!isFail && alreadyChecked) {
+          bottomHtml = `<div class="checking-banner">${SVG_CLOCK} ክፍያዎ እየተረጋገጠ ነው...</div>${o.checkoutUrl && st === 'PENDING' ? `<div class="order-actions"><button class="btn-sm btn-soft" onclick="openPayLink('${safeOrd}','${safeUrl}')">Pay Now</button></div>` : ''}`;
+        } else if (!isFail) {
+          bottomHtml = `<div class="order-actions">${o.checkoutUrl && st === 'PENDING' ? `<button class="btn-sm btn-soft" onclick="openPayLink('${safeOrd}','${safeUrl}')">Pay Now</button>` : ''}${hasPaidClick ? `<button class="btn-sm btn-green" onclick="checkOrder('${safeOrd}', this)">Check Status</button>` : ''}</div>`;
+        }
         return `<div class="ord-card ${cardCls}"><div class="ord-row"><img class="ord-thumb" src="${escText(getOrderThumb(o))}" alt="" onerror="this.src='${API_BASE}/assets/logo.jpg'" /><div class="ord-info"><div class="ord-id">#${safeOrd}</div><div class="ord-game">${escText(o.service || o.product || 'Order')}</div><div class="ord-pkg">${escText(o.product)} • ID: ${escText(o.playerId)}</div></div><div class="ord-right"><span class="status-pill ${pillCls}">${escText(pillText)}</span><span class="ord-price">${escText(o.amount)} ETB</span></div></div>${bottomHtml}</div>`;
       }).join('');
     }
@@ -1484,12 +1983,12 @@
         const g = data.giveaway;
         if (g && g.active) {
           const gwImg = g.img ? `<img class="gw-img" src="${escText(fullImgUrl(g.img))}" alt="" />` : '';
-          document.getElementById('giveawayBox').innerHTML = `<div class="gw-card"><svg class="candy-cane" viewBox="0 0 36 48" aria-hidden="true"><path d="M22,38 L22,15 A9,9 0 0,0 4,15" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/><path d="M22,38 L22,15 A9,9 0 0,0 4,15" fill="none" stroke="#ef4444" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="6 6"/></svg><div class="gw-top"><span class="gw-tag">🎁 FREE GIVEAWAY</span><span class="gw-stats">${escText(g.winnersCount)} winners • <span id="gwJoined">${escText(g.joinedCount)}</span> joined</span></div><div class="gw-body">${gwImg}<div class="gw-title">${g.game ? `${escText(g.title)} — ${escText(g.game)}` : escText(g.title)}</div></div><div class="gw-foot"><div class="gw-timer">⏱ <span data-ends="${escText(g.endsAt)}">${formatLeft(g.endsAt)}</span></div><button class="gw-btn" onclick="openGiveawayModal()">Enter for free ↗</button></div></div>`;
+          document.getElementById('giveawayBox').innerHTML = `<div class="gw-card"><svg class="candy-cane" viewBox="0 0 36 48" aria-hidden="true"><path d="M22,38 L22,15 A9,9 0 0,0 4,15" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/><path d="M22,38 L22,15 A9,9 0 0,0 4,15" fill="none" stroke="#ef4444" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="6 6"/></svg><div class="gw-top"><span class="gw-tag">${SVG_GIFT} FREE GIVEAWAY</span><span class="gw-stats">${escText(g.winnersCount)} winners • <span id="gwJoined">${escText(g.joinedCount)}</span> joined</span></div><div class="gw-body">${gwImg}<div class="gw-title">${g.game ? `${escText(g.title)} — ${escText(g.game)}` : escText(g.title)}</div></div><div class="gw-foot"><div class="gw-timer">${SVG_CLOCK} <span data-ends="${escText(g.endsAt)}">${formatLeft(g.endsAt)}</span></div><button class="gw-btn" onclick="openGiveawayModal()">Enter for free ${SVG_ARROW_UP_RIGHT}</button></div></div>`;
         } else document.getElementById('giveawayBox').innerHTML = '';
 
         const deals = data.flashDeals || [];
         if (deals.length) {
-          document.getElementById('flashBox').innerHTML = `<div class="sec-title">⚡ FLASH DEALS <span class="live-dot"></span></div><div class="flash-row">${deals.map((d) => {
+          document.getElementById('flashBox').innerHTML = `<div class="sec-title">${SVG_BOLT} FLASH DEALS <span class="live-dot"></span></div><div class="flash-row">${deals.map((d) => {
             const limit = Math.max(1, Number(d.limit || 50)), sold = getFlashDisplaySold(d), pct = Math.min(100, Math.round((sold / limit) * 100));
             const dImg = d.img ? `<img class="flash-img" src="${escText(fullImgUrl(d.img))}" alt="${escText(d.label)}" loading="lazy" />` : '';
             return `<div class="flash-card" onclick="openGame('${escText(d.svcKey)}')"><span class="flash-badge">${escText(d.discountText)}</span>${dImg}<div class="flash-inner"><div class="flash-game">${escText(d.game)}</div><div class="flash-name">${escText(d.label)}</div><div class="flash-prices"><span class="flash-new">${escText(d.newPrice)} ETB</span><span class="flash-old">${escText(d.oldPrice)}</span></div><div class="flash-bar"><div class="flash-bar-fill" style="width:${pct}%"></div></div><div class="flash-meta"><span class="flash-sold">${sold}/${limit}</span><span data-ends="${escText(d.endsAt)}">${formatLeft(d.endsAt)}</span></div></div></div>`;
@@ -1499,18 +1998,33 @@
         const a = data.announcement;
         if (a && a.active) {
           const aImg = a.img ? `<img class="ann-img" src="${escText(fullImgUrl(a.img))}" alt="Announcement" />` : '';
-          document.getElementById('announceBox').innerHTML = `<div class="ann-card">${aImg}<div class="ann-inner"><span class="ann-badge">📢 ${escText(a.badge)}</span><h3 class="ann-title">${escText(a.title)}</h3><p class="ann-body">${escText(a.body)}</p>${a.btnUrl ? `<a class="ann-btn" href="${escText(a.btnUrl)}" target="_blank" rel="noopener">${escText(a.btnText || 'Learn More')}</a>` : ''}</div></div>`;
+          document.getElementById('announceBox').innerHTML = `<div class="ann-card">${aImg}<div class="ann-inner"><span class="ann-badge">${SVG_MEGA} ${escText(a.badge)}</span><h3 class="ann-title">${escText(a.title)}</h3><p class="ann-body">${escText(a.body)}</p>${a.btnUrl ? `<a class="ann-btn" href="${escText(a.btnUrl)}" target="_blank" rel="noopener">${escText(a.btnText || 'Learn More')} ${SVG_ARROW_UP_RIGHT}</a>` : ''}</div></div>`;
         } else document.getElementById('announceBox').innerHTML = '';
         startPromoTimers();
       } catch {}
     }
 
-    window.openGiveawayModal = () => { const u = getActiveTgUser(); if (u?.username) { const cEl = document.getElementById('gwContact'); if (cEl && !cEl.value) cEl.value = '@' + u.username; } document.getElementById('giveawayModal').style.display = 'flex'; };
+    window.openGiveawayModal = () => {
+      const u = getActiveTgUser();
+      if (!u?.id && !TG_INIT_DATA) {
+        pendingAuthAction = () => openGiveawayModal();
+        return openAuthModal('Giveaway ላይ ለመሳተፍ መጀመሪያ በ Telegram Sign In ያድርጉ።');
+      }
+      if (u?.username) { const cEl = document.getElementById('gwContact'); if (cEl && !cEl.value) cEl.value = '@' + u.username; }
+      document.getElementById('giveawayModal').style.display = 'flex';
+    };
     window.submitGiveaway = async () => {
       const playerId = document.getElementById('gwPlayerId').value.trim(), contact = document.getElementById('gwContact').value.trim(), tgUser = getActiveTgUser();
       if (!playerId) return showToast('እባክዎ Player ID / ስልክ ያስገቡ።');
-      try { const res = await fetch(API_BASE + '/api/miniapp/giveaway/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ playerId, contact, tgUser: tgUser || null }) }); const data = await res.json().catch(() => ({})); if (!res.ok || !data.ok) return showToast(data.error || 'መመዝገብ አልተቻለም።'); document.getElementById('giveawayModal').style.display = 'none'; const jEl = document.getElementById('gwJoined'); if (jEl) jEl.textContent = data.joinedCount; showToast(data.message); }
-      catch { showToast('ኔትወርክ ችግር አጋጥሟል።'); }
+      try {
+        const res = await fetch(API_BASE + '/api/miniapp/giveaway/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ playerId, contact, initData: TG_INIT_DATA, tgUser: tgUser || null }) });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401 || data.requireAuth) { document.getElementById('giveawayModal').style.display = 'none'; pendingAuthAction = () => openGiveawayModal(); return openAuthModal(data.error || 'መጀመሪያ Sign In ያድርጉ።'); }
+        if (!res.ok || !data.ok) return showToast(data.error || 'መመዝገብ አልተቻለም።');
+        document.getElementById('giveawayModal').style.display = 'none';
+        const jEl = document.getElementById('gwJoined'); if (jEl) jEl.textContent = data.joinedCount;
+        showToast(data.message);
+      } catch { showToast('ኔትወርክ ችግር አጋጥሟል።'); }
     };
 
     async function handlePaymentReturn() { const params = new URLSearchParams(window.location.search); const orderId = (params.get('order') || params.get('orderId') || '').trim(); if (!orderId) return; addToList(PAID_CLICK_KEY, orderId); switchView('orders'); await checkOrder(orderId); try { window.history.replaceState({}, document.title, window.location.pathname); } catch {} }
@@ -1518,7 +2032,7 @@
     document.querySelectorAll('#tabs .tab').forEach(btn => { btn.onclick = () => { activeTab = btn.dataset.tab; document.querySelectorAll('#tabs .tab').forEach(b => b.classList.toggle('active', b === btn)); renderHome(); }; });
     document.getElementById('search').oninput = renderHome;
 
-    applyLang(); updateAuthUI(); renderBanners(DEFAULT_BANNERS); loadCatalog(); loadPromotions(); handlePaymentReturn();
+    applyLang(); updateAuthUI(); updatePendingSticky(); renderBanners(DEFAULT_BANNERS); loadCatalog(1); loadPromotions(); loadRecentSales(); handlePaymentReturn();
   </script>
 </body>
 </html>
