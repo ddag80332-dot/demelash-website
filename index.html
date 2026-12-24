@@ -24,7 +24,9 @@
       --ink:#ecfdf5; --muted:#86a898; --accent:#10b981; --accent-2:#34d399;
       --gold:#fbbf24; --cyan:#38bdf8; --accent-soft:rgba(16,185,129,.16); --border:rgba(52,211,153,.2);
     }
-    * { box-sizing:border-box; }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    button, a, input, select { outline:none; -webkit-tap-highlight-color:transparent; }
+    button:active { transform:scale(.97); }
     body {
       margin:0; font-family:'Plus Jakarta Sans','Noto Sans Ethiopic',system-ui,sans-serif;
       background:radial-gradient(circle at top right, rgba(16,185,129,.14), transparent 42%), var(--bg);
@@ -50,20 +52,26 @@
       100% { transform:translate3d(var(--sway4, -18px), 106vh, 0) rotate(300deg); }
     }
 
-    /* Unique Gold + Ice Cyan + Emerald Festive Lights & Hanging Ornaments */
-    .festive-lights-bar {
-      position:relative; width:100%; height:44px; margin-top:-2px; margin-bottom:-24px;
+    /* Realistic Static 3D Festive Lights & Hanging Emerald-Gold Ornament */
+    .festive-stage {
+      position:relative; width:100%; max-width:960px; margin:0 auto; height:94px;
       pointer-events:none; z-index:12; overflow:visible;
     }
-    .festive-lights-svg { width:100%; height:100%; overflow:visible; display:block; }
-    .f-bulb { animation:bulbTwinkle 2.1s ease-in-out infinite alternate; }
+    .festive-wire-svg { position:absolute; top:0; left:0; width:100%; height:36px; display:block; overflow:visible; }
+    .festive-hero-ornament {
+      position:absolute; top:0; right:8px; width:136px; height:102px; overflow:visible;
+      filter:drop-shadow(0 10px 18px rgba(0,0,0,.62));
+    }
+    .festive-left-tag {
+      position:absolute; left:16px; top:40px; display:inline-flex; flex-direction:column; gap:2px;
+    }
+    .festive-left-tag small { font-size:10px; font-weight:900; letter-spacing:1.4px; color:var(--gold); text-transform:uppercase; }
+    .festive-left-tag b { font-size:17px; font-weight:900; color:#fff; font-family:'Outfit','Noto Sans Ethiopic',sans-serif; letter-spacing:.3px; }
+    .f-bulb { animation:bulbTwinkle 2.2s ease-in-out infinite alternate; }
     .f-bulb.d2 { animation-delay:.55s; }
     .f-bulb.d3 { animation-delay:1.1s; }
     .f-bulb.d4 { animation-delay:1.65s; }
-    .f-ornament { transform-origin:top center; animation:ornamentSwing 4.2s ease-in-out infinite alternate; }
-    .f-ornament.d2 { animation-delay:1.1s; }
-    @keyframes bulbTwinkle { 0% { opacity:.42; } 100% { opacity:1; } }
-    @keyframes ornamentSwing { 0% { transform:rotate(-4deg); } 100% { transform:rotate(4deg); } }
+    @keyframes bulbTwinkle { 0% { opacity:.45; } 100% { opacity:1; } }
 
     /* Tilted Santa Hats (Logo & Profile) */
     .logo-wrap { position:relative; display:inline-flex; flex-shrink:0; }
@@ -92,14 +100,14 @@
       background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' d='M0,14 C16,3 34,15 54,7 C74,1 92,14 120,10 L120,18 L0,18 Z'/%3E%3C/svg%3E");
       background-size:100% 100%; filter:drop-shadow(0 1px 2px rgba(255,255,255,.35));
     }
-    body.no-xmas #snowLayer, body.no-xmas .festive-lights-bar, body.no-xmas .logo-hat, body.no-xmas .profile-hat,
+    body.no-xmas #snowLayer, body.no-xmas .festive-stage, body.no-xmas .logo-hat, body.no-xmas .profile-hat,
     body.no-xmas .card::after, body.no-xmas .flash-card::after, body.no-xmas .candy-cane,
     body.no-xmas .tab.active::before, body.no-xmas .install-btn::before, body.no-xmas #snowToggleBtn { display:none !important; }
     body.snow-off #snowLayer { display:none !important; }
 
     /* Red/White Candy Cane J */
     .candy-cane {
-      position:absolute; top:10px; right:12px; z-index:4; width:28px; height:36px; pointer-events:none;
+      position:absolute; top:10px; right:10px; z-index:4; width:26px; height:34px; pointer-events:none;
       filter:drop-shadow(0 3px 6px rgba(0,0,0,.45)); transform:rotate(12deg);
     }
 
@@ -124,7 +132,7 @@
     }
 
     .topbar, .wrap, .cart-bar, .nav-wrap, .modal-overlay, .toast { position:relative; z-index:3; }
-    .topbar { position:sticky; top:0; z-index:25; background:rgba(6,18,13,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:14px 14px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; overflow:visible; }
+    .topbar { position:sticky; top:0; z-index:25; background:rgba(6,18,13,.95); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:14px 14px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; overflow:visible; }
     .topbar-inner { width:100%; max-width:960px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:8px; position:relative; z-index:2; }
     .brand { font-weight:900; color:#fff; font-size:17px; letter-spacing:.4px; display:flex; align-items:center; gap:9px; cursor:pointer; min-width:0; }
     .brand-logo { width:38px; height:38px; border-radius:11px; object-fit:cover; border:2px solid var(--accent); box-shadow:0 0 12px rgba(16,185,129,.45); flex-shrink:0; }
@@ -136,12 +144,14 @@
     .icon-pill-btn { font-size:13px; font-weight:800; padding:7px 9px; border-radius:999px; background:var(--card-2); color:#e0f2fe; border:1px solid var(--border); cursor:pointer; line-height:1; }
     .icon-pill-btn.off { opacity:.45; }
     .lang-btn { font-size:12px; font-weight:800; padding:7px 10px; border-radius:999px; background:var(--card-2); color:#d1fae5; border:1px solid var(--border); cursor:pointer; font-family:'Outfit',sans-serif; }
-    .signin-btn { font-size:12.5px; font-weight:800; padding:7px 12px; border-radius:999px; background:rgba(16,185,129,.14); color:#fff; border:1px solid rgba(52,211,153,.45); cursor:pointer; display:inline-flex; align-items:center; gap:5px; font-family:'Outfit',sans-serif; }
+    .signin-btn { font-size:12.5px; font-weight:800; padding:5px 11px 5px 6px; border-radius:999px; background:rgba(16,185,129,.16); color:#fff; border:1px solid rgba(52,211,153,.45); cursor:pointer; display:inline-flex; align-items:center; gap:6px; font-family:'Outfit',sans-serif; }
     .signin-btn.logged { background:rgba(16,185,129,.22); border-color:var(--accent-2); color:#d1fae5; }
-    .signin-btn img { width:19px; height:19px; border-radius:50%; object-fit:cover; }
+    .signin-name { max-width:74px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .tg-av-mini { width:24px; height:24px; border-radius:50%; object-fit:cover; border:1.5px solid var(--accent-2); background:linear-gradient(135deg,#059669,#34d399); color:#022c22; font-size:12px; font-weight:900; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; }
+    .tg-av-mini img { width:100%; height:100%; object-fit:cover; display:block; }
 
     .reseller-pill { display:inline-flex; align-items:center; gap:4px; background:linear-gradient(135deg,#f59e0b,#fbbf24); color:#022c22; font-size:10px; font-weight:900; padding:3px 8px; border-radius:999px; letter-spacing:.5px; vertical-align:middle; }
-    .wrap { max-width:960px; margin:0 auto; padding:12px 14px; }
+    .wrap { max-width:960px; margin:0 auto; padding:8px 14px 12px; }
 
     .trust-strip { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; background:rgba(16,185,129,.08); border:1px solid var(--border); border-radius:12px; padding:9px 13px; margin-bottom:12px; font-size:11.5px; font-weight:800; color:#a7f3d0; }
     .live-badge-pill { display:inline-flex; align-items:center; gap:6px; background:rgba(16,185,129,.18); border:1px solid rgba(52,211,153,.4); color:#6ee7b7; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:900; }
@@ -199,7 +209,8 @@
 
     /* Account, Reseller & Referral View */
     .acc-profile { display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--border); border-radius:18px; padding:15px; margin-bottom:14px; }
-    .acc-avatar { width:54px; height:54px; border-radius:14px; object-fit:cover; border:2px solid var(--accent); background:var(--card-2); display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0; overflow:hidden; }
+    .acc-avatar { width:54px; height:54px; border-radius:14px; object-fit:cover; border:2px solid var(--accent); background:linear-gradient(135deg,#059669,#34d399); color:#022c22; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:900; flex-shrink:0; overflow:hidden; }
+    .acc-avatar img { width:100%; height:100%; object-fit:cover; display:block; }
     .acc-meta b { display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:17px; color:#fff; }
     .acc-meta small { font-size:12.5px; color:var(--muted); }
 
@@ -233,7 +244,7 @@
 
     /* Giveaway, Flash, Announcement, Orders, Modals */
     .gw-card { position:relative; background:linear-gradient(135deg,#052e1f,#065f46); color:#fff; border-radius:20px; padding:17px; margin-bottom:14px; border:1px solid rgba(251,191,36,.42); overflow:hidden; }
-    .gw-top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
+    .gw-top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; padding-right:36px; }
     .gw-tag { font-size:10.5px; font-weight:900; padding:4px 10px; border-radius:999px; background:var(--gold); color:#022c22; letter-spacing:.5px; }
     .gw-stats { font-size:12px; color:#d1fae5; font-weight:700; }
     .gw-body { display:flex; align-items:center; gap:12px; margin:8px 0 12px; }
@@ -392,7 +403,8 @@
         <button id="snowToggleBtn" class="icon-pill-btn" title="Toggle Snow" onclick="toggleUserSnow()">❄️</button>
         <button id="langBtn" class="lang-btn" onclick="toggleLang()">🌐 EN</button>
         <button id="signInBtn" class="signin-btn" onclick="openAuthModal()">
-          <span>Sign In</span>
+          <span class="tg-av-mini">👤</span>
+          <span class="signin-name">Sign In</span>
           <svg class="profile-hat" viewBox="0 0 36 28" aria-hidden="true">
             <path d="M5 21 C8 6 21 2 30 10 C25 11 23 15 24 21 Z" fill="#dc2626"/>
             <rect x="3" y="19" width="23" height="5.5" rx="2.7" fill="#ffffff"/>
@@ -403,45 +415,94 @@
     </div>
   </div>
 
-  <!-- Unique Gold + Ice Cyan + Emerald Draped Lights & Hanging Star/Snowflake -->
-  <div class="festive-lights-bar" aria-hidden="true">
-    <svg class="festive-lights-svg" viewBox="0 0 400 48" preserveAspectRatio="none">
+  <!-- Prominent Realistic 3D Festive Lights & Hanging Emerald-Gold Ornament (Static) -->
+  <div class="festive-stage" aria-hidden="true">
+    <svg class="festive-wire-svg" viewBox="0 0 400 36" preserveAspectRatio="none">
       <defs>
         <filter id="fGlow" x="-60%" y="-60%" width="220%" height="220%">
-          <feGaussianBlur stdDeviation="2.6" result="b"/>
+          <feGaussianBlur stdDeviation="2.4" result="b"/>
           <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
       </defs>
-      <!-- Draped wire -->
-      <path d="M0,2 Q68,26 136,4 Q200,26 268,4 Q334,26 400,2" fill="none" stroke="rgba(251,191,36,0.45)" stroke-width="1.3"/>
-      <!-- Glowing Bulbs: Gold, Ice Cyan, Emerald -->
-      <circle class="f-bulb" cx="28" cy="11" r="3.6" fill="#fbbf24" filter="url(#fGlow)"/>
-      <circle class="f-bulb d2" cx="68" cy="15" r="3.8" fill="#38bdf8" filter="url(#fGlow)"/>
-      <circle class="f-bulb d3" cx="106" cy="11" r="3.6" fill="#34d399" filter="url(#fGlow)"/>
-      <circle class="f-bulb d4" cx="168" cy="12" r="3.6" fill="#fbbf24" filter="url(#fGlow)"/>
-      <circle class="f-bulb" cx="202" cy="15" r="3.8" fill="#38bdf8" filter="url(#fGlow)"/>
-      <circle class="f-bulb d2" cx="236" cy="12" r="3.6" fill="#34d399" filter="url(#fGlow)"/>
-      <circle class="f-bulb d3" cx="300" cy="12" r="3.6" fill="#fbbf24" filter="url(#fGlow)"/>
-      <circle class="f-bulb d4" cx="336" cy="15" r="3.8" fill="#38bdf8" filter="url(#fGlow)"/>
-      <circle class="f-bulb" cx="372" cy="10" r="3.6" fill="#34d399" filter="url(#fGlow)"/>
-      <!-- Left Hanging Golden Star -->
-      <g class="f-ornament" transform="translate(22, 6)">
-        <line x1="0" y1="0" x2="0" y2="14" stroke="rgba(251,191,36,.65)" stroke-width="1"/>
-        <polygon points="0,12 2.4,17 7.8,17.6 3.6,21 4.8,26.2 0,23.2 -4.8,26.2 -3.6,21 -7.8,17.6 -2.4,17" fill="#fbbf24" filter="url(#fGlow)"/>
+      <path d="M0,2 Q66,24 134,4 Q200,24 268,4 Q334,24 400,2" fill="none" stroke="rgba(251,191,36,0.48)" stroke-width="1.4"/>
+      <circle class="f-bulb" cx="26" cy="10" r="3.4" fill="#fbbf24" filter="url(#fGlow)"/>
+      <circle class="f-bulb d2" cx="68" cy="14" r="3.6" fill="#38bdf8" filter="url(#fGlow)"/>
+      <circle class="f-bulb d3" cx="108" cy="10" r="3.4" fill="#34d399" filter="url(#fGlow)"/>
+      <circle class="f-bulb d4" cx="166" cy="11" r="3.4" fill="#fbbf24" filter="url(#fGlow)"/>
+      <circle class="f-bulb" cx="202" cy="14" r="3.6" fill="#38bdf8" filter="url(#fGlow)"/>
+      <circle class="f-bulb d2" cx="238" cy="11" r="3.4" fill="#34d399" filter="url(#fGlow)"/>
+      <circle class="f-bulb d3" cx="298" cy="11" r="3.4" fill="#fbbf24" filter="url(#fGlow)"/>
+      <circle class="f-bulb d4" cx="336" cy="14" r="3.6" fill="#38bdf8" filter="url(#fGlow)"/>
+      <circle class="f-bulb" cx="374" cy="9" r="3.4" fill="#34d399" filter="url(#fGlow)"/>
+    </svg>
+
+    <div class="festive-left-tag">
+      <small>✨ FESTIVE SEASON • 2026</small>
+      <b>ደመላሽ TOP UP</b>
+    </div>
+
+    <svg class="festive-hero-ornament" viewBox="0 0 140 106">
+      <defs>
+        <radialGradient id="realEmeraldGlass" cx="34%" cy="28%" r="72%">
+          <stop offset="0%" stop-color="#a7f3d0"/>
+          <stop offset="22%" stop-color="#34d399"/>
+          <stop offset="60%" stop-color="#047857"/>
+          <stop offset="88%" stop-color="#022c22"/>
+          <stop offset="100%" stop-color="#011812"/>
+        </radialGradient>
+        <linearGradient id="metalGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fef3c7"/>
+          <stop offset="35%" stop-color="#fbbf24"/>
+          <stop offset="70%" stop-color="#d97706"/>
+          <stop offset="100%" stop-color="#78350f"/>
+        </linearGradient>
+        <linearGradient id="goldCapGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#92400e"/>
+          <stop offset="30%" stop-color="#fde68a"/>
+          <stop offset="65%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#78350f"/>
+        </linearGradient>
+        <filter id="ornGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="2" result="g"/>
+          <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- Left Metallic 3D Gold Star -->
+      <line x1="26" y1="6" x2="26" y2="27" stroke="url(#metalGold)" stroke-width="1.3"/>
+      <polygon points="26,21 29.8,29.5 39,30.4 32,36.4 34.2,45.2 26,40.4 17.8,45.2 20,36.4 13,30.4 22.2,29.5" fill="url(#metalGold)" stroke="#fef3c7" stroke-width="0.6" filter="url(#ornGlow)"/>
+      <polygon points="26,21 26,33.5 29.8,29.5" fill="rgba(255,255,255,.45)"/>
+
+      <!-- Center Realistic 3D Glass Emerald-Gold Ornament -->
+      <line x1="78" y1="7" x2="78" y2="29" stroke="url(#metalGold)" stroke-width="1.6"/>
+      <circle cx="78" cy="28" r="4" fill="none" stroke="url(#metalGold)" stroke-width="1.8"/>
+      <rect x="69" y="30" width="18" height="7" rx="2.2" fill="url(#goldCapGrad)" stroke="#78350f" stroke-width="0.6"/>
+      <rect x="71" y="36" width="14" height="2.2" rx="1" fill="#fde68a"/>
+      <circle cx="78" cy="64" r="28" fill="url(#realEmeraldGlass)" stroke="url(#metalGold)" stroke-width="1.8"/>
+      <!-- Inner rim shadow & realistic specular highlight -->
+      <circle cx="78" cy="64" r="26.5" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/>
+      <ellipse cx="66" cy="50" rx="9" ry="4.8" transform="rotate(-34 66 50)" fill="rgba(255,255,255,.34)"/>
+      <circle cx="62" cy="46" r="2.2" fill="rgba(255,255,255,.65)"/>
+      <!-- Crisp Filigree Snowflake -->
+      <g transform="translate(78, 64)" stroke="#ecfdf5" stroke-width="1.7" stroke-linecap="round" filter="url(#ornGlow)">
+        <line x1="0" y1="-14" x2="0" y2="14"/>
+        <line x1="-14" y1="0" x2="14" y2="0"/>
+        <line x1="-9.8" y1="-9.8" x2="9.8" y2="9.8"/>
+        <line x1="9.8" y1="-9.8" x2="-9.8" y2="9.8"/>
+        <polyline points="-3.2,-10 0,-6.5 3.2,-10" fill="none"/>
+        <polyline points="-3.2,10 0,6.5 3.2,10" fill="none"/>
+        <polyline points="-10,-3.2 -6.5,0 -10,3.2" fill="none"/>
+        <polyline points="10,-3.2 6.5,0 10,3.2" fill="none"/>
+        <circle cx="0" cy="0" r="3" fill="url(#metalGold)" stroke="#fef3c7" stroke-width="0.7"/>
       </g>
-      <!-- Right Hanging Crystal Snowflake + Small Gold Star -->
-      <g class="f-ornament d2" transform="translate(362, 6)">
-        <line x1="0" y1="0" x2="0" y2="16" stroke="rgba(56,189,248,.65)" stroke-width="1.1"/>
-        <g transform="translate(0, 24)" stroke="#e0f2fe" stroke-width="1.4" stroke-linecap="round" filter="url(#fGlow)">
-          <line x1="0" y1="-8" x2="0" y2="8"/><line x1="-8" y1="0" x2="8" y2="0"/>
-          <line x1="-5.6" y1="-5.6" x2="5.6" y2="5.6"/><line x1="5.6" y1="-5.6" x2="-5.6" y2="5.6"/>
-          <circle cx="0" cy="0" r="2.2" fill="#38bdf8" stroke="none"/>
-        </g>
-      </g>
-      <g class="f-ornament" transform="translate(384, 3)">
-        <line x1="0" y1="0" x2="0" y2="11" stroke="rgba(251,191,36,.6)" stroke-width="1"/>
-        <polygon points="0,10 1.8,13.6 5.6,14 2.7,16.5 3.5,20.2 0,18 -3.5,20.2 -2.7,16.5 -5.6,14 -1.8,13.6" fill="#fbbf24" filter="url(#fGlow)"/>
-      </g>
+
+      <!-- Right Small Metallic Gold Star -->
+      <line x1="120" y1="4" x2="120" y2="25" stroke="url(#metalGold)" stroke-width="1.1"/>
+      <polygon points="120,20 122.4,25.5 128.4,26.1 123.8,30 125.2,35.8 120,32.7 114.8,35.8 116.2,30 111.6,26.1 117.6,25.5" fill="url(#metalGold)" stroke="#fef3c7" stroke-width="0.5" filter="url(#ornGlow)"/>
+
+      <!-- Twinkling 4-point starlight sparkles -->
+      <path class="f-bulb" d="M44,58 L46,62 L50,64 L46,66 L44,70 L42,66 L38,64 L42,62 Z" fill="#fef3c7"/>
+      <path class="f-bulb d3" d="M122,62 L123.8,65.8 L127.5,67.5 L123.8,69.2 L122,73 L120.2,69.2 L116.5,67.5 L120.2,65.8 Z" fill="#38bdf8"/>
     </svg>
   </div>
 
@@ -566,7 +627,6 @@
       <button id="accSignBtn" class="btn-sm btn-green" onclick="openAuthModal()">Sign In</button>
     </div>
 
-    <!-- Reseller Card (Dynamic: Apply / Pending / Approved Dashboard) -->
     <div id="resellerBox"></div>
 
     <div class="ref-card">
@@ -618,6 +678,25 @@
     </div>
 
     <button id="accLogoutBtn" class="btn-sm btn-soft" style="width:100%;padding:12px;display:none;" onclick="logoutTelegram()">Sign Out</button>
+  </div>
+
+  <!-- Install App Guide Modal -->
+  <div id="installModal" class="modal-overlay">
+    <div class="modal-box" style="text-align:left;">
+      <div class="ck-head">
+        <span class="ck-head-title">📲 Install ደመላሽ App</span>
+        <button class="ck-close" onclick="document.getElementById('installModal').style.display='none'">✕</button>
+      </div>
+      <div style="font-size:13.5px;color:#d1fae5;line-height:1.65;">
+        <b>Android (Chrome):</b><br>
+        1. ከላይ በቀኝ በኩል ያለውን <b>⋮ (3 ነጥብ)</b> ይጫኑ።<br>
+        2. <b>«Install app»</b> ወይም <b>«Add to Home screen»</b> ይምረጡ።<br><br>
+        <b>iPhone (Safari):</b><br>
+        1. ከታች ያለውን <b>Share (⬆️)</b> ይጫኑ።<br>
+        2. <b>«Add to Home Screen»</b> ይምረጡ።
+      </div>
+      <button class="modal-btn" style="margin-top:14px;" onclick="document.getElementById('installModal').style.display='none'">እሺ (GOT IT)</button>
+    </div>
   </div>
 
   <!-- Reseller Application Modal -->
@@ -847,7 +926,6 @@
     }
     window.toggleLang = () => { curLang = curLang === 'am' ? 'en' : 'am'; try { localStorage.setItem(LANG_KEY, curLang); } catch {} applyLang(); };
 
-    // User Snow Toggle
     function applySnowPref() {
       const off = localStorage.getItem(SNOW_PREF_KEY) === '1';
       document.body.classList.toggle('snow-off', off);
@@ -870,6 +948,19 @@
     function getActiveTgUser() {
       if (tg?.initDataUnsafe?.user) return tg.initDataUnsafe.user;
       try { return JSON.parse(localStorage.getItem(TG_AUTH_KEY) || 'null'); } catch { return null; }
+    }
+
+    function getUserInitial(user) {
+      const raw = String(user?.first_name || user?.username || 'U').replace(/[^\p{L}\p{N}]/gu, '');
+      return (raw[0] || 'U').toUpperCase();
+    }
+
+    function buildAvatarHtml(user, sizeClass) {
+      const initial = escText(getUserInitial(user));
+      if (user?.photo_url) {
+        return `<span class="${sizeClass}"><img src="${escText(user.photo_url)}" alt="" referrerpolicy="no-referrer" onerror="this.parentElement.textContent='${initial}'" /></span>`;
+      }
+      return `<span class="${sizeClass}">${initial}</span>`;
     }
 
     let isResellerActive = false;
@@ -1038,22 +1129,27 @@
       const inBox = document.getElementById('authLoggedIn');
       const accAv = document.getElementById('accAvatar');
       if (user && user.id) {
+        const displayName = [user.first_name, user.last_name].filter(Boolean).join(' ') || user.username || 'Account';
+        const shortName = user.first_name || user.username || 'Account';
+        const initial = escText(getUserInitial(user));
         btn.classList.add('logged');
-        const avatar = user.photo_url ? `<img src="${escText(user.photo_url)}" alt="" onerror="this.style.display='none'" />` : '👤';
-        btn.innerHTML = `${avatar}<span>${escText(user.first_name || 'Account')}</span>${PROFILE_HAT_SVG}`;
+        btn.innerHTML = `${buildAvatarHtml(user, 'tg-av-mini')}<span class="signin-name">${escText(shortName)}</span>${PROFILE_HAT_SVG}`;
         if (outBox) outBox.style.display = 'none'; if (inBox) inBox.style.display = 'block';
-        document.getElementById('authName').textContent = [user.first_name, user.last_name].filter(Boolean).join(' ') || 'User';
+        document.getElementById('authName').textContent = displayName;
         document.getElementById('authUsername').textContent = user.username ? ('@' + user.username) : '—';
         document.getElementById('authId').textContent = user.id;
-        document.getElementById('accName').textContent = [user.first_name, user.last_name].filter(Boolean).join(' ') || 'User';
+        document.getElementById('accName').textContent = displayName;
         document.getElementById('accSub').textContent = 'Telegram ID: ' + user.id;
         document.getElementById('accSignBtn').style.display = 'none'; document.getElementById('accLogoutBtn').style.display = 'block';
-        if (user.photo_url && accAv) accAv.innerHTML = `<img src="${escText(user.photo_url)}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.textContent='👤'" />`;
-        else if (accAv) accAv.textContent = '👤';
+        if (accAv) {
+          if (user.photo_url) accAv.innerHTML = `<img src="${escText(user.photo_url)}" alt="" referrerpolicy="no-referrer" onerror="this.parentElement.textContent='${initial}'" />`;
+          else accAv.textContent = initial;
+        }
         loadReferralStats();
         loadResellerInfo();
       } else {
-        btn.classList.remove('logged'); btn.innerHTML = `<span>Sign In</span>${PROFILE_HAT_SVG}`;
+        btn.classList.remove('logged');
+        btn.innerHTML = `<span class="tg-av-mini">👤</span><span class="signin-name">Sign In</span>${PROFILE_HAT_SVG}`;
         if (outBox) outBox.style.display = 'block'; if (inBox) inBox.style.display = 'none';
         document.getElementById('accName').textContent = 'Guest User';
         document.getElementById('accSignBtn').style.display = 'inline-block'; document.getElementById('accLogoutBtn').style.display = 'none';
@@ -1098,9 +1194,16 @@
     let deferredInstallPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
     window.triggerInstallApp = async () => {
-      if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; }
-      else if (tg?.openLink && TG_INIT_DATA) { showToast('በ Chrome እየተከፈተ ነው... እዚያ Install App ይጫኑ!'); setTimeout(() => tg.openLink(SITE_URL), 700); }
-      else showToast('በ Chrome ሜኑ (⋮) → "Install app" ይጫኑ!');
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else if (tg?.openLink && TG_INIT_DATA) {
+        showToast('በ Chrome እየተከፈተ ነው... እዚያ Install App ይጫኑ!');
+        setTimeout(() => tg.openLink(SITE_URL), 700);
+      } else {
+        document.getElementById('installModal').style.display = 'flex';
+      }
     };
 
     function initSnowfall() {
