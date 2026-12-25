@@ -473,8 +473,8 @@
   </style>
 </head>
 <body>
-<!-- DEMELASH TOP UP SPLASH SCREEN -->
-<div id="dmSplash" style="position:fixed;inset:0;z-index:99999;box-sizing:border-box;background:#06120d url('/splash.jpg') center center / cover no-repeat;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 22px 24px;font-family:system-ui,-apple-system,sans-serif;transition:opacity .45s ease, visibility .45s ease;">
+<!-- DEMELASH TOP UP SPLASH SCREEN (APP ONLY) -->
+<div id="dmSplash" style="display:none;position:fixed;inset:0;z-index:99999;box-sizing:border-box;background:#06120d url('/splash.jpg') center center / cover no-repeat;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 22px 24px;font-family:system-ui,-apple-system,sans-serif;transition:opacity .45s ease, visibility .45s ease;">
   <div style="width:100%;max-width:340px;text-align:center;">
     <div style="font-size:10px;letter-spacing:.6px;color:#d6e6de;margin-bottom:10px;">
       🔒 100% SECURE &nbsp;•&nbsp; ⚡ 24/7 AUTO-DELIVERY &nbsp;•&nbsp; 🎮 OFFICIAL
@@ -500,6 +500,12 @@
 <script>
   (function() {
     const splash = document.getElementById('dmSplash');
+    const isApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (!isApp) {
+      splash.remove();
+      return;
+    }
+    splash.style.display = 'flex';
     const bar = document.getElementById('dmSplashBar');
     const txt = document.getElementById('dmSplashText');
     let p = 15;
