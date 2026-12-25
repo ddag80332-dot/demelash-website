@@ -473,6 +473,53 @@
   </style>
 </head>
 <body>
+<!-- DEMELASH TOP UP SPLASH SCREEN -->
+<div id="dmSplash" style="position:fixed;inset:0;z-index:99999;box-sizing:border-box;background:#06120d url('/splash.jpg') center center / cover no-repeat;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 22px 24px;font-family:system-ui,-apple-system,sans-serif;transition:opacity .45s ease, visibility .45s ease;">
+  <div style="width:100%;max-width:340px;text-align:center;">
+    <div style="font-size:10px;letter-spacing:.6px;color:#d6e6de;margin-bottom:10px;">
+      🔒 100% SECURE &nbsp;•&nbsp; ⚡ 24/7 AUTO-DELIVERY &nbsp;•&nbsp; 🎮 OFFICIAL
+    </div>
+    <div style="font-size:9.5px;letter-spacing:1px;color:#8fb3a2;margin-bottom:8px;">
+      PUBG MOBILE • FREE FIRE • TELEGRAM STARS • MLBB
+    </div>
+    <div style="width:100%;height:11px;border-radius:999px;background:rgba(4,20,14,.8);border:1.5px solid rgba(52,211,153,.55);overflow:hidden;padding:2px;box-sizing:border-box;">
+      <div id="dmSplashBar" style="height:100%;width:15%;border-radius:999px;background:linear-gradient(90deg,#10b981,#6ee7b7,#fef08a);box-shadow:0 0 14px rgba(254,240,138,.85);transition:width .18s linear;"></div>
+    </div>
+    <div id="dmSplashText" style="margin-top:10px;font-size:12.5px;color:#d0e5da;letter-spacing:.4px;">
+      በመጫን ላይ... • LOADING APP... 15%
+    </div>
+    <div style="margin-top:18px;font-size:9.5px;letter-spacing:.8px;color:#93b2a3;">
+      ETHIOPIA'S #1 GAMING TOP-UP PLATFORM • SECURE &amp; FAST
+    </div>
+    <div style="margin-top:4px;font-size:8.5px;color:#5f7f70;">
+      v1.2.0 • © 2026 DEMELASH TOP UP • ALL RIGHTS RESERVED
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const splash = document.getElementById('dmSplash');
+    const bar = document.getElementById('dmSplashBar');
+    const txt = document.getElementById('dmSplashText');
+    let p = 15;
+    const timer = setInterval(() => {
+      p += Math.floor(Math.random() * 18) + 12;
+      if (p >= 100) {
+        p = 100;
+        clearInterval(timer);
+        setTimeout(() => {
+          splash.style.opacity = '0';
+          splash.style.visibility = 'hidden';
+          setTimeout(() => splash.remove(), 500);
+        }, 250);
+      }
+      bar.style.width = p + '%';
+      txt.textContent = 'በመጫን ላይ... • LOADING APP... ' + p + '%';
+    }, 180);
+  })();
+</script>
+
   <div id="ambientBg" aria-hidden="true"></div>
   <div id="snowLayer" aria-hidden="true"></div>
   <div id="toast" class="toast"></div>
