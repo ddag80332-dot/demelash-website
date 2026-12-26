@@ -2084,6 +2084,19 @@
 
     window.confirmCheckout = async () => {
       if (busy || !verifiedPlayer) return; const items = Object.entries(cart).map(([id, qty]) => ({ id, qty })); if (!items.length) return showToast('እባክዎ ቢያንስ 1 Package ይምረጡ።');
+       const existingPending = getSavedOrders().find(o => {
+    const st = String(o.status || '').toUpperCase();
+    const ts = o.createdAt ? new Date(o.createdAt).getTime() : 0;
+    const isFresh = !ts || isNaN(ts) || (Date.now() - ts < 15 * 60 * 1000);
+    return st === 'PENDING' && o.checkoutUrl && isFresh;
+  });
+  if (existingPending) {
+    closeCheckoutModal();
+    showToast('ያልተጠናቀቀ ትዕዛዝ አለዎት! የከፈሉትን Tx እዚህ ያስገቡ 👇');
+    window.location.href = existingPending.checkoutUrl;
+    return;
+  }
+
       busy = true; const btn = document.getElementById('confirmPayBtn'); btn.disabled = true; btn.textContent = 'Creating Payment...';
       try {
         const tgUser = getActiveTgUser();
