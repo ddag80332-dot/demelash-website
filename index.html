@@ -1156,10 +1156,49 @@
     </div>
   </div>
 
-  <!-- Floating 1-Tap Support Button -->
-  <a id="fabSupport" class="fab-support" href="https://t.me/DEMELASH_F1" target="_blank" rel="noopener" title="24/7 Support">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-  </a>
+<!-- Floating 1-Tap Support Button -->
+<style>
+  #fabSupport {
+    width: auto !important;
+    height: auto !important;
+    padding: 10px 16px !important;
+    border-radius: 999px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.45) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+  .support-dot {
+    position: absolute;
+    top: -2px;
+    right: 4px;
+    width: 11px;
+    height: 11px;
+    background: #22c55e;
+    border: 2px solid #061a14;
+    border-radius: 50%;
+    animation: pulseSup 1.8s infinite;
+  }
+  @keyframes pulseSup {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+  }
+</style>
+<a id="fabSupport" class="fab-support" href="https://t.me/DEMELASH_F1" target="_blank" rel="noopener" aria-label="Support">
+  <span class="support-dot"></span>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+  </svg>
+  <span>Support</span>
+</a>
+
 
   <div id="cartBar" class="cart-bar">
     <div>
