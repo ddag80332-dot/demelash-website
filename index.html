@@ -2272,5 +2272,1461 @@
 
     applyLang(); updateAuthUI(); updatePendingSticky(); renderBanners(DEFAULT_BANNERS); loadCatalog(1); loadPromotions(); loadRecentSales(); handlePaymentReturn();
   </script>
+  <!-- ==================== MR DEMELASH MYTHIC PRIZE WHEEL ==================== -->
+<style>
+  :root {
+    --dmw-bg: #070b14;
+    --dmw-card: rgba(16, 24, 41, 0.9);
+    --dmw-line: rgba(148, 179, 255, 0.16);
+    --dmw-gold: #f6c453;
+    --dmw-gold-2: #ffdf8a;
+    --dmw-cyan: #22d3ee;
+    --dmw-emerald: #10b981;
+    --dmw-violet: #a855f7;
+    --dmw-text: #f8fafc;
+    --dmw-muted: #94a3b8;
+  }
+
+  #dmw-fab {
+    position: fixed;
+    right: 14px;
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    z-index: 9990;
+    width: 60px;
+    height: 60px;
+    border: 0;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    background: conic-gradient(from 0deg, #f6c453, #22d3ee, #a855f7, #f6c453);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(246, 196, 83, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: dmwFabPulse 2.8s ease-in-out infinite;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #dmw-fab-inner {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #1d2a47, #090f1d 75%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    color: var(--dmw-gold-2);
+    font: 800 9px/1 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    letter-spacing: 0.6px;
+  }
+  #dmw-fab svg {
+    width: 24px;
+    height: 24px;
+    animation: dmwSlowSpin 9s linear infinite;
+  }
+  #dmw-fab-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ef4444, #f97316);
+    color: #fff;
+    font: 800 11px/22px 'Segoe UI', system-ui, sans-serif;
+    text-align: center;
+    border: 2px solid #070b14;
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.5);
+    display: none;
+  }
+  #dmw-fab-badge.show { display: block; }
+
+  #dmw-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    background: radial-gradient(circle at 50% 20%, rgba(28, 44, 78, 0.52), rgba(3, 6, 14, 0.92) 70%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 10px calc(12px + env(safe-area-inset-bottom, 0px));
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    color: var(--dmw-text);
+  }
+  #dmw-overlay.open {
+    display: flex;
+    animation: dmwFadeIn 0.2s ease;
+  }
+
+  .dmw-sheet {
+    position: relative;
+    width: 100%;
+    max-width: 416px;
+    max-height: 94vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-radius: 26px;
+    padding: 16px 14px 18px;
+    background:
+      radial-gradient(circle at 50% -10%, rgba(34, 211, 238, 0.16), transparent 45%),
+      radial-gradient(circle at 90% 10%, rgba(246, 196, 83, 0.12), transparent 40%),
+      linear-gradient(165deg, #10192d 0%, #090f1d 55%, #060912 100%);
+    border: 1px solid rgba(246, 196, 83, 0.24);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    animation: dmwSlideUp 0.26s cubic-bezier(0.2, 0.85, 0.25, 1);
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .dmw-sheet::-webkit-scrollbar { display: none; }
+
+  #dmw-confetti {
+    position: fixed;
+    inset: 0;
+    z-index: 99998;
+    pointer-events: none;
+  }
+
+  .dmw-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .dmw-brand-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--dmw-cyan);
+    margin-bottom: 2px;
+  }
+  .dmw-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    background: linear-gradient(90deg, #fff6d6, #f6c453 45%, #67e8f9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .dmw-head-actions { display: flex; gap: 6px; }
+  .dmw-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    border: 1px solid var(--dmw-line);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--dmw-text);
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dmw-icon-btn:active { transform: scale(0.94); }
+
+  .dmw-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .dmw-stat {
+    background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    border: 1px solid var(--dmw-line);
+    border-radius: 14px;
+    padding: 9px 11px;
+    position: relative;
+    overflow: hidden;
+  }
+  .dmw-stat::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--dmw-gold);
+  }
+  .dmw-stat.dmw-stat-disc::after { background: var(--dmw-emerald); }
+  .dmw-stat-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--dmw-muted);
+  }
+  .dmw-stat-val {
+    font-size: 17px;
+    font-weight: 900;
+    margin-top: 2px;
+    color: var(--dmw-gold-2);
+  }
+  .dmw-stat.dmw-stat-disc .dmw-stat-val { color: #34d399; }
+  .dmw-stat-sub {
+    font-size: 9px;
+    color: #7dd3fc;
+    margin-top: 1px;
+  }
+
+  .dmw-prog {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--dmw-line);
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-bottom: 14px;
+  }
+  .dmw-prog-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--dmw-muted);
+    margin-bottom: 5px;
+  }
+  .dmw-prog-row b { color: #e2e8f0; }
+  .dmw-prog-track {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+  .dmw-prog-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #22d3ee, #f6c453);
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+    transition: width 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .dmw-stage {
+    position: relative;
+    width: min(304px, 78vw);
+    aspect-ratio: 1 / 1;
+    margin: 4px auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dmw-stage-glow {
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.22) 45%, rgba(246, 196, 83, 0.14) 62%, transparent 74%);
+    filter: blur(8px);
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .dmw-stage.spinning .dmw-stage-glow {
+    opacity: 1;
+    animation: dmwGlowFast 0.45s ease-in-out infinite alternate;
+  }
+
+  #dmw-canvas {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.72));
+  }
+
+  .dmw-pointer {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%) rotate(0deg);
+    transform-origin: 50% 10px;
+    z-index: 5;
+    width: 34px;
+    height: 40px;
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.75));
+    pointer-events: none;
+    transition: transform 0.065s ease-out;
+  }
+  .dmw-pointer.tick { transform: translateX(-50%) rotate(-20deg); }
+
+  #dmw-hub-btn {
+    position: absolute;
+    z-index: 4;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 223, 138, 0.75);
+    background: radial-gradient(circle at 35% 28%, #28385c, #0d1526 68%, #070b14);
+    box-shadow:
+      0 0 0 4px rgba(7, 11, 20, 0.9),
+      0 0 22px rgba(246, 196, 83, 0.42),
+      inset 0 2px 6px rgba(255, 255, 255, 0.25);
+    color: var(--dmw-gold-2);
+    font: 900 12px/1 'Segoe UI', system-ui, sans-serif;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #dmw-hub-btn small {
+    font-size: 8px;
+    letter-spacing: 0.8px;
+    color: var(--dmw-cyan);
+    font-weight: 800;
+  }
+  #dmw-hub-btn.ready {
+    animation: dmwHubPulse 2.1s ease-in-out infinite;
+  }
+  #dmw-hub-btn:active:not(:disabled) { transform: scale(0.93); }
+  #dmw-hub-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    animation: none;
+  }
+
+  .dmw-mults {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 4px;
+    border-radius: 13px;
+    border: 1px solid var(--dmw-line);
+    margin-bottom: 10px;
+  }
+  .dmw-mult-btn {
+    border: 0;
+    border-radius: 9px;
+    padding: 8px 4px;
+    background: transparent;
+    color: var(--dmw-muted);
+    font: 800 12px/1 'Segoe UI', system-ui, sans-serif;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dmw-mult-btn.active {
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.25), rgba(246, 196, 83, 0.25));
+    color: #fff;
+    border: 1px solid rgba(246, 196, 83, 0.45);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  #dmw-spin-cta {
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    padding: 13px 16px;
+    font: 900 14px/1 'Segoe UI', system-ui, sans-serif;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: #070b14;
+    background: linear-gradient(95deg, #f6c453 0%, #ffe08a 45%, #38bdf8 100%);
+    box-shadow: 0 10px 24px rgba(246, 196, 83, 0.28);
+    cursor: pointer;
+    transition: transform 0.14s ease, filter 0.2s ease, opacity 0.2s ease;
+    margin-bottom: 10px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #dmw-spin-cta:active:not(:disabled) { transform: scale(0.98); }
+  #dmw-spin-cta:disabled {
+    background: linear-gradient(95deg, #1f2937, #283448);
+    color: #94a3b8;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  .dmw-msg {
+    min-height: 16px;
+    font-size: 11px;
+    text-align: center;
+    color: #fca5a5;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .dmw-msg.info { color: #7dd3fc; }
+
+  .dmw-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+  .dmw-tab {
+    border: 1px solid var(--dmw-line);
+    border-radius: 11px;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--dmw-muted);
+    font: 800 12px/1 'Segoe UI', system-ui, sans-serif;
+    cursor: pointer;
+  }
+  .dmw-tab.active {
+    background: rgba(34, 211, 238, 0.14);
+    color: #e0f2fe;
+    border-color: rgba(34, 211, 238, 0.45);
+  }
+
+  .dmw-panel {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--dmw-line);
+    border-radius: 14px;
+    padding: 8px;
+    max-height: 185px;
+    overflow-y: auto;
+  }
+  .dmw-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 8px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    margin-bottom: 5px;
+    font-size: 12px;
+  }
+  .dmw-row:last-child { margin-bottom: 0; }
+  .dmw-row-left { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .dmw-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .dmw-dot.big { background: #f6c453; box-shadow: 0 0 8px #f6c453; }
+  .dmw-dot.discount { background: #10b981; box-shadow: 0 0 8px #10b981; }
+  .dmw-dot.ticket { background: #a855f7; box-shadow: 0 0 8px #a855f7; }
+  .dmw-dot.none { background: #475569; }
+  .dmw-odds {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--dmw-cyan);
+    background: rgba(34, 211, 238, 0.12);
+    padding: 3px 7px;
+    border-radius: 999px;
+  }
+  .dmw-time { font-size: 10px; color: var(--dmw-muted); }
+  .dmw-empty {
+    text-align: center;
+    padding: 18px 8px;
+    font-size: 12px;
+    color: var(--dmw-muted);
+  }
+
+  .dmw-foot-note {
+    margin-top: 10px;
+    font-size: 10px;
+    color: var(--dmw-muted);
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  /* Win Result Popup */
+  #dmw-result {
+    position: fixed;
+    inset: 0;
+    z-index: 99995;
+    background: rgba(3, 6, 14, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+  }
+  #dmw-result.open { display: flex; animation: dmwFadeIn 0.2s ease; }
+  .dmw-res-card {
+    width: 100%;
+    max-width: 330px;
+    border-radius: 22px;
+    padding: 20px 18px 16px;
+    text-align: center;
+    background: linear-gradient(160deg, #131f38, #090f1e);
+    border: 1px solid rgba(246, 196, 83, 0.45);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.78), 0 0 35px rgba(246, 196, 83, 0.2);
+    animation: dmwPop 0.28s cubic-bezier(0.2, 1.15, 0.35, 1);
+  }
+  .dmw-res-card.none { border-color: rgba(148, 163, 184, 0.28); box-shadow: 0 20px 48px rgba(0,0,0,0.72); }
+  .dmw-res-card.discount { border-color: rgba(16, 185, 129, 0.55); box-shadow: 0 22px 55px rgba(0,0,0,0.78), 0 0 32px rgba(16,185,129,0.22); }
+  .dmw-res-card.ticket { border-color: rgba(168, 85, 247, 0.55); box-shadow: 0 22px 55px rgba(0,0,0,0.78), 0 0 32px rgba(168,85,247,0.22); }
+  .dmw-res-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(246, 196, 83, 0.16);
+    color: var(--dmw-gold-2);
+    margin-bottom: 8px;
+  }
+  .dmw-res-icon { font-size: 40px; line-height: 1.1; margin: 4px 0 6px; }
+  .dmw-res-title { margin: 0; font-size: 20px; font-weight: 900; color: #fff; }
+  .dmw-res-desc { margin: 6px 0 12px; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+  .dmw-res-list {
+    max-height: 165px;
+    overflow-y: auto;
+    text-align: left;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .dmw-res-ok {
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    padding: 11px;
+    font: 900 13px/1 'Segoe UI', system-ui, sans-serif;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    background: linear-gradient(95deg, #f6c453, #38bdf8);
+    color: #070b14;
+    cursor: pointer;
+  }
+
+  @keyframes dmwSlowSpin { to { transform: rotate(360deg); } }
+  @keyframes dmwFadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes dmwSlideUp { from { opacity: 0; transform: translateY(20px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes dmwPop { from { opacity: 0; transform: scale(0.84); } to { opacity: 1; transform: scale(1); } }
+  @keyframes dmwGlowFast { from { opacity: 0.65; } to { opacity: 1; } }
+  @keyframes dmwFabPulse {
+    0%, 100% { box-shadow: 0 10px 28px rgba(0,0,0,0.55), 0 0 16px rgba(246,196,83,0.3); }
+    50% { box-shadow: 0 10px 28px rgba(0,0,0,0.55), 0 0 26px rgba(34,211,238,0.55); }
+  }
+  @keyframes dmwHubPulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(7,11,20,0.9), 0 0 18px rgba(246,196,83,0.35), inset 0 2px 6px rgba(255,255,255,0.22); }
+    50% { box-shadow: 0 0 0 4px rgba(7,11,20,0.9), 0 0 32px rgba(34,211,238,0.65), inset 0 2px 8px rgba(255,255,255,0.32); }
+  }
+</style>
+
+<!-- Floating Wheel Trigger Button -->
+<button id="dmw-fab" type="button" aria-label="Open Prize Wheel">
+  <span id="dmw-fab-inner">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="12" cy="12" r="9.5"/>
+      <circle cx="12" cy="12" r="2.2" fill="#22d3ee" stroke="none"/>
+      <path d="M12 2.5V9.5M12 14.5V21.5M2.5 12H9.5M14.5 12H21.5"/>
+      <path d="M5.3 5.3L10.2 10.2M13.8 13.8L18.7 18.7M18.7 5.3L13.8 10.2M10.2 13.8L5.3 18.7" opacity="0.65"/>
+    </svg>
+    SPIN
+  </span>
+  <span id="dmw-fab-badge">0</span>
+</button>
+
+<canvas id="dmw-confetti"></canvas>
+
+<!-- Prize Wheel Modal -->
+<div id="dmw-overlay" role="dialog" aria-modal="true" aria-label="Prize Wheel">
+  <div class="dmw-sheet">
+    <div class="dmw-head">
+      <div>
+        <span class="dmw-brand-tag">MR DEMELASH TOP UP</span>
+        <h2 class="dmw-title">MYTHIC PRIZE WHEEL</h2>
+      </div>
+      <div class="dmw-head-actions">
+        <button id="dmw-sound-btn" class="dmw-icon-btn" type="button" title="Toggle Sound">🔊</button>
+        <button id="dmw-close-btn" class="dmw-icon-btn" type="button" title="Close">✕</button>
+      </div>
+    </div>
+
+    <div class="dmw-stats">
+      <div class="dmw-stat">
+        <div class="dmw-stat-label">Spin Tickets</div>
+        <div id="dmw-tickets" class="dmw-stat-val">0</div>
+        <div class="dmw-stat-sub">500 ETB = 1 Ticket</div>
+      </div>
+      <div class="dmw-stat dmw-stat-disc">
+        <div class="dmw-stat-label">Discount Balance</div>
+        <div id="dmw-discount" class="dmw-stat-val">0 ETB</div>
+        <div class="dmw-stat-sub">Auto-applied at checkout</div>
+      </div>
+    </div>
+
+    <div class="dmw-prog">
+      <div class="dmw-prog-row">
+        <span>Next Ticket Progress</span>
+        <b id="dmw-prog-text">0 / 500 ETB</b>
+      </div>
+      <div class="dmw-prog-track">
+        <div id="dmw-prog-fill" class="dmw-prog-fill"></div>
+      </div>
+    </div>
+
+    <div id="dmw-stage" class="dmw-stage">
+      <div class="dmw-stage-glow"></div>
+      <svg id="dmw-pointer" class="dmw-pointer" viewBox="0 0 36 42">
+        <defs>
+          <linearGradient id="dmwPtrGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff4c4"/>
+            <stop offset="45%" stop-color="#f6c453"/>
+            <stop offset="100%" stop-color="#9e6d0d"/>
+          </linearGradient>
+        </defs>
+        <path d="M18 40L4 12C4 6 10 2 18 2C26 2 32 6 32 12L18 40Z" fill="url(#dmwPtrGold)" stroke="#090f1d" stroke-width="2.2"/>
+        <circle cx="18" cy="12" r="5" fill="#22d3ee" stroke="#090f1d" stroke-width="1.6"/>
+      </svg>
+      <canvas id="dmw-canvas"></canvas>
+      <button id="dmw-hub-btn" type="button">
+        <span>SPIN</span>
+        <small id="dmw-hub-sub">1x</small>
+      </button>
+    </div>
+
+    <div class="dmw-mults">
+      <button class="dmw-mult-btn active" data-count="1" type="button">1x SPIN</button>
+      <button class="dmw-mult-btn" data-count="5" type="button">5x SPIN</button>
+      <button class="dmw-mult-btn" data-count="10" type="button">10x SPIN</button>
+    </div>
+
+    <button id="dmw-spin-cta" type="button">SPIN 1x</button>
+    <div id="dmw-msg" class="dmw-msg"></div>
+
+    <div class="dmw-tabs">
+      <button class="dmw-tab active" data-tab="rewards" type="button">Rewards</button>
+      <button class="dmw-tab" data-tab="history" type="button">History</button>
+    </div>
+
+    <div id="dmw-panel" class="dmw-panel"></div>
+
+    <div class="dmw-foot-note">
+      Every completed 500 ETB purchase earns 1 ticket automatically. Discount rewards are deducted at your next checkout with no promo code needed.
+    </div>
+  </div>
+</div>
+
+<!-- Result Popup -->
+<div id="dmw-result">
+  <div id="dmw-res-card" class="dmw-res-card">
+    <div id="dmw-res-badge" class="dmw-res-badge">REWARD</div>
+    <div id="dmw-res-icon" class="dmw-res-icon">🎁</div>
+    <h3 id="dmw-res-title" class="dmw-res-title">You Won!</h3>
+    <p id="dmw-res-desc" class="dmw-res-desc"></p>
+    <div id="dmw-res-list" class="dmw-res-list"></div>
+    <button id="dmw-res-ok" class="dmw-res-ok" type="button">Awesome</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const API_BASE = (function () {
+    try {
+      if (window.WHEEL_API_BASE) return String(window.WHEEL_API_BASE).replace(/\/+$/, '');
+      if (typeof location !== 'undefined' && /onrender\.com$/i.test(location.hostname)) {
+        return location.origin;
+      }
+    } catch {}
+    return 'https://freefire-bot-19vi.onrender.com';
+  })();
+
+  const DEFAULT_SLICES = [
+    { id: 'weekly',  label: 'Weekly Pass',  type: 'big',      value: 0 },
+    { id: 'ticket1', label: '+1 Ticket',    type: 'ticket',   value: 1 },
+    { id: 'disc50',  label: '50 ETB',       type: 'discount', value: 50 },
+    { id: 'none1',   label: 'No Prize',     type: 'none',     value: 0 },
+    { id: 'd110',    label: '110 Diamonds', type: 'big',      value: 0 },
+    { id: 'ticket2', label: '+1 Ticket',    type: 'ticket',   value: 1 },
+    { id: 'disc25',  label: '25 ETB',       type: 'discount', value: 25 },
+    { id: 'none2',   label: 'No Prize',     type: 'none',     value: 0 },
+  ];
+
+  const REWARDS_TABLE = [
+    { label: 'Weekly Pass',       type: 'big',      odds: '2.5%' },
+    { label: '110 Diamonds',      type: 'big',      odds: '2.5%' },
+    { label: '50 ETB Discount',   type: 'discount', odds: '6.5%' },
+    { label: '25 ETB Discount',   type: 'discount', odds: '14.5%' },
+    { label: '+1 Extra Ticket',   type: 'ticket',   odds: '9%' },
+    { label: 'No Prize',          type: 'none',     odds: '65%' },
+  ];
+
+  const SLICE_THEMES = {
+    weekly:   { c1: '#4d3206', c2: '#b47c14', accent: '#ffe08a', text: '#fff7d6', icon: 'crown' },
+    d110:     { c1: '#072a47', c2: '#0e7490', accent: '#67e8f9', text: '#ecfeff', icon: 'diamond' },
+    disc50:   { c1: '#0a332d', c2: '#0f766e', accent: '#5eead4', text: '#f0fdfa', icon: 'tag' },
+    disc25:   { c1: '#0b2f22', c2: '#059669', accent: '#6ee7b7', text: '#ecfdf5', icon: 'tag' },
+    ticket1:  { c1: '#261144', c2: '#6d28d9', accent: '#d8b4fe', text: '#faf5ff', icon: 'ticket' },
+    ticket2:  { c1: '#261144', c2: '#6d28d9', accent: '#d8b4fe', text: '#faf5ff', icon: 'ticket' },
+    none1:    { c1: '#0e1627', c2: '#1b263b', accent: '#475569', text: '#94a3b8', icon: 'dash' },
+    none2:    { c1: '#0e1627', c2: '#1b263b', accent: '#475569', text: '#94a3b8', icon: 'dash' },
+  };
+
+  const state = {
+    open: false,
+    spinning: false,
+    sound: true,
+    tab: 'rewards',
+    spinCount: 1,
+    tickets: 0,
+    progressEtb: 0,
+    etbPerTicket: 500,
+    discountBalance: 0,
+    slices: DEFAULT_SLICES.slice(),
+    history: [],
+    rotation: 0,
+    ledPhase: 0,
+    lastSegIndex: -1,
+    audioCtx: null,
+    idleRaf: null,
+    confettiParticles: [],
+    confettiRaf: null,
+  };
+
+  const el = {
+    fab: document.getElementById('dmw-fab'),
+    fabBadge: document.getElementById('dmw-fab-badge'),
+    overlay: document.getElementById('dmw-overlay'),
+    closeBtn: document.getElementById('dmw-close-btn'),
+    soundBtn: document.getElementById('dmw-sound-btn'),
+    tickets: document.getElementById('dmw-tickets'),
+    discount: document.getElementById('dmw-discount'),
+    progText: document.getElementById('dmw-prog-text'),
+    progFill: document.getElementById('dmw-prog-fill'),
+    stage: document.getElementById('dmw-stage'),
+    pointer: document.getElementById('dmw-pointer'),
+    canvas: document.getElementById('dmw-canvas'),
+    hubBtn: document.getElementById('dmw-hub-btn'),
+    hubSub: document.getElementById('dmw-hub-sub'),
+    spinCta: document.getElementById('dmw-spin-cta'),
+    msg: document.getElementById('dmw-msg'),
+    panel: document.getElementById('dmw-panel'),
+    confetti: document.getElementById('dmw-confetti'),
+    result: document.getElementById('dmw-result'),
+    resCard: document.getElementById('dmw-res-card'),
+    resBadge: document.getElementById('dmw-res-badge'),
+    resIcon: document.getElementById('dmw-res-icon'),
+    resTitle: document.getElementById('dmw-res-title'),
+    resDesc: document.getElementById('dmw-res-desc'),
+    resList: document.getElementById('dmw-res-list'),
+    resOk: document.getElementById('dmw-res-ok'),
+  };
+
+  const ctx = el.canvas.getContext('2d');
+  const SIZE = 320;
+  const CX = SIZE / 2;
+  const CY = SIZE / 2;
+  const WHEEL_R = 132;
+  const OUTER_R = 152;
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+  el.canvas.width = SIZE * DPR;
+  el.canvas.height = SIZE * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+  function getInitData() {
+    try {
+      return (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) || '';
+    } catch { return ''; }
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function normAngle(a) {
+    const t = Math.PI * 2;
+    return ((a % t) + t) % t;
+  }
+
+  function setMsg(text, isInfo) {
+    el.msg.textContent = text || '';
+    el.msg.className = 'dmw-msg' + (isInfo ? ' info' : '');
+  }
+
+  function ensureAudio() {
+    if (!state.sound) return null;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!state.audioCtx) state.audioCtx = new AC();
+      if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
+      return state.audioCtx;
+    } catch { return null; }
+  }
+
+  function playTick() {
+    try {
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (tg && tg.HapticFeedback && tg.HapticFeedback.selectionChanged) {
+        tg.HapticFeedback.selectionChanged();
+      }
+    } catch {}
+    const ac = ensureAudio();
+    if (!ac) return;
+    try {
+      const o = ac.createOscillator();
+      const g = ac.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(920, ac.currentTime);
+      o.frequency.exponentialRampToValueAtTime(340, ac.currentTime + 0.032);
+      g.gain.setValueAtTime(0.06, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.038);
+      o.connect(g);
+      g.connect(ac.destination);
+      o.start();
+      o.stop(ac.currentTime + 0.04);
+    } catch {}
+  }
+
+  function playWinSound(isBig) {
+    try {
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred) {
+        tg.HapticFeedback.notificationOccurred('success');
+      }
+    } catch {}
+    const ac = ensureAudio();
+    if (!ac) return;
+    try {
+      const notes = isBig ? [523.25, 659.25, 783.99, 1046.5] : [440, 554.37, 659.25];
+      notes.forEach((freq, i) => {
+        const t = ac.currentTime + i * 0.085;
+        const o = ac.createOscillator();
+        const g = ac.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.08, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+        o.connect(g);
+        g.connect(ac.destination);
+        o.start(t);
+        o.stop(t + 0.3);
+      });
+    } catch {}
+  }
+
+  function kickPointer() {
+    el.pointer.classList.add('tick');
+    clearTimeout(kickPointer._t);
+    kickPointer._t = setTimeout(() => el.pointer.classList.remove('tick'), 65);
+  }
+
+  function splitSliceLabel(slice) {
+    const raw = String(slice.label || '').toUpperCase();
+    if (slice.id === 'weekly' || raw.includes('WEEKLY')) return ['WEEKLY', 'PASS'];
+    if (slice.id === 'd110' || raw.includes('DIAMOND')) return ['110', 'DIAMONDS'];
+    if (slice.type === 'discount') return [raw.replace(/\s*ETB.*/i, '') + ' ETB', 'OFF'];
+    if (slice.type === 'ticket') return ['+1', 'TICKET'];
+    if (slice.type === 'none') return ['NO', 'PRIZE'];
+    const parts = raw.split(/\s+/);
+    return parts.length > 1 ? [parts[0], parts.slice(1).join(' ')] : [raw, ''];
+  }
+
+  function drawSliceIcon(type, x, y, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = color;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+
+    if (type === 'crown') {
+      ctx.beginPath();
+      ctx.moveTo(-7, 4);
+      ctx.lineTo(-8, -4);
+      ctx.lineTo(-3, 0);
+      ctx.lineTo(0, -6);
+      ctx.lineTo(3, 0);
+      ctx.lineTo(8, -4);
+      ctx.lineTo(7, 4);
+      ctx.closePath();
+      ctx.fill();
+    } else if (type === 'diamond') {
+      ctx.beginPath();
+      ctx.moveTo(0, -7);
+      ctx.lineTo(7, -1);
+      ctx.lineTo(0, 7);
+      ctx.lineTo(-7, -1);
+      ctx.closePath();
+      ctx.fill();
+    } else if (type === 'ticket') {
+      ctx.beginPath();
+      ctx.roundRect(-7, -4.5, 14, 9, 2);
+      ctx.stroke();
+      ctx.fillRect(-1.5, -2.5, 3, 5);
+    } else if (type === 'tag') {
+      ctx.beginPath();
+      ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#070b14';
+      ctx.font = '900 8px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('%', 0, 0.5);
+    } else {
+      ctx.beginPath();
+      ctx.arc(0, 0, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawWheel() {
+    const slices = state.slices;
+    const n = slices.length;
+    const sliceAngle = (Math.PI * 2) / n;
+
+    ctx.clearRect(0, 0, SIZE, SIZE);
+
+    // Outer Obsidian Metallic Vault Ring
+    const rimGrad = ctx.createRadialGradient(CX, CY, WHEEL_R - 2, CX, CY, OUTER_R);
+    rimGrad.addColorStop(0, '#0a0f1c');
+    rimGrad.addColorStop(0.28, '#283655');
+    rimGrad.addColorStop(0.55, '#10182a');
+    rimGrad.addColorStop(0.85, '#3b4f78');
+    rimGrad.addColorStop(1, '#090d16');
+    ctx.beginPath();
+    ctx.arc(CX, CY, OUTER_R, 0, Math.PI * 2);
+    ctx.fillStyle = rimGrad;
+    ctx.fill();
+
+    // Subtle Gold Outer Hairline
+    ctx.beginPath();
+    ctx.arc(CX, CY, OUTER_R - 1.5, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(246, 196, 83, 0.55)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // Rotating Slices Group
+    ctx.save();
+    ctx.translate(CX, CY);
+    ctx.rotate(state.rotation);
+
+    for (let i = 0; i < n; i++) {
+      const s = slices[i];
+      const theme = SLICE_THEMES[s.id] || SLICE_THEMES.none1;
+      const start = i * sliceAngle;
+      const end = start + sliceAngle;
+      const mid = start + sliceAngle / 2;
+
+      const g = ctx.createRadialGradient(0, 0, 32, 0, 0, WHEEL_R);
+      g.addColorStop(0, theme.c1);
+      g.addColorStop(0.75, theme.c2);
+      g.addColorStop(1, theme.c1);
+
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, WHEEL_R, start, end);
+      ctx.closePath();
+      ctx.fillStyle = g;
+      ctx.fill();
+
+      // Highlight arc for high-tier slices
+      if (s.type === 'big') {
+        ctx.beginPath();
+        ctx.arc(0, 0, WHEEL_R - 3, start + 0.03, end - 0.03);
+        ctx.strokeStyle = theme.accent;
+        ctx.lineWidth = 2.8;
+        ctx.stroke();
+      }
+
+      // Metallic divider
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(start) * WHEEL_R, Math.sin(start) * WHEEL_R);
+      ctx.strokeStyle = 'rgba(255, 232, 165, 0.32)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Slice Text & Vector Icon
+      ctx.save();
+      ctx.rotate(mid);
+
+      drawSliceIcon(theme.icon, WHEEL_R - 20, 0, theme.accent);
+
+      const [line1, line2] = splitSliceLabel(s);
+      ctx.fillStyle = theme.text;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      if (line2) {
+        ctx.font = '900 11.5px "Segoe UI", system-ui, sans-serif';
+        ctx.fillText(line1, 74, -5.5, 58);
+        ctx.font = '800 8.5px "Segoe UI", system-ui, sans-serif';
+        ctx.fillStyle = theme.accent;
+        ctx.fillText(line2, 74, 7, 58);
+      } else {
+        ctx.font = '900 12px "Segoe UI", system-ui, sans-serif';
+        ctx.fillText(line1, 74, 0, 58);
+      }
+      ctx.restore();
+    }
+
+    // Metallic divider pegs along wheel rim
+    for (let i = 0; i < n; i++) {
+      const a = i * sliceAngle;
+      const px = Math.cos(a) * WHEEL_R;
+      const py = Math.sin(a) * WHEEL_R;
+      ctx.beginPath();
+      ctx.arc(px, py, 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fill();
+      ctx.strokeStyle = '#090f1d';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+
+    // Inner Depth Ring around Hub
+    ctx.beginPath();
+    ctx.arc(0, 0, 39, 0, Math.PI * 2);
+    ctx.fillStyle = '#090f1d';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(246, 196, 83, 0.55)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.restore();
+
+    // Subtle Glossy Glass Arc Reflection (stationary)
+    const sheen = ctx.createLinearGradient(CX - 90, CY - 130, CX + 40, CY + 20);
+    sheen.addColorStop(0, 'rgba(255, 255, 255, 0.14)');
+    sheen.addColorStop(0.45, 'rgba(255, 255, 255, 0.02)');
+    sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.beginPath();
+    ctx.arc(CX, CY, WHEEL_R, 0, Math.PI * 2);
+    ctx.fillStyle = sheen;
+    ctx.fill();
+
+    // Animated Chasing LED Bulbs on Bezel
+    const leds = 24;
+    const phase = Math.floor(state.ledPhase);
+    for (let i = 0; i < leds; i++) {
+      const a = (i / leds) * Math.PI * 2 - Math.PI / 2;
+      const lx = CX + Math.cos(a) * 142;
+      const ly = CY + Math.sin(a) * 142;
+      const isLit = state.spinning
+        ? ((i + phase) % 2 === 0)
+        : ((i + phase) % 3 === 0);
+      const color = i % 2 === 0 ? '#f6c453' : '#22d3ee';
+
+      ctx.beginPath();
+      ctx.arc(lx, ly, isLit ? 3.1 : 2.1, 0, Math.PI * 2);
+      ctx.fillStyle = isLit ? color : 'rgba(148, 163, 184, 0.25)';
+      if (isLit) {
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 9;
+      }
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+  }
+
+  function startIdleLoop() {
+    if (state.idleRaf) return;
+    let last = performance.now();
+    const step = (now) => {
+      if (!state.open) { state.idleRaf = null; return; }
+      const dt = (now - last) / 1000;
+      last = now;
+      state.ledPhase += dt * (state.spinning ? 14 : 3.2);
+      drawWheel();
+      state.idleRaf = requestAnimationFrame(step);
+    };
+    state.idleRaf = requestAnimationFrame(step);
+  }
+
+  function launchConfetti(isBig) {
+    const cv = el.confetti;
+    const cctx = cv.getContext('2d');
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    cv.width = w;
+    cv.height = h;
+    const colors = isBig
+      ? ['#f6c453', '#ffe08a', '#22d3ee', '#ffffff', '#38bdf8']
+      : ['#10b981', '#22d3ee', '#a855f7', '#f6c453'];
+    const count = isBig ? 90 : 48;
+    state.confettiParticles = [];
+    for (let i = 0; i < count; i++) {
+      state.confettiParticles.push({
+        x: w / 2 + (Math.random() - 0.5) * 40,
+        y: h * 0.42,
+        vx: (Math.random() - 0.5) * (isBig ? 14 : 10),
+        vy: -Math.random() * 12 - 4,
+        g: 0.34 + Math.random() * 0.14,
+        size: 4 + Math.random() * 5,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.35,
+        color: colors[i % colors.length],
+        life: 1,
+      });
+    }
+    if (state.confettiRaf) cancelAnimationFrame(state.confettiRaf);
+    const tick = () => {
+      cctx.clearRect(0, 0, w, h);
+      let alive = 0;
+      for (const p of state.confettiParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.g;
+        p.rot += p.vr;
+        p.life -= 0.013;
+        if (p.life > 0 && p.y < h + 20) {
+          alive++;
+          cctx.save();
+          cctx.globalAlpha = Math.max(0, p.life);
+          cctx.translate(p.x, p.y);
+          cctx.rotate(p.rot);
+          cctx.fillStyle = p.color;
+          cctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          cctx.restore();
+        }
+      }
+      if (alive > 0) state.confettiRaf = requestAnimationFrame(tick);
+      else cctx.clearRect(0, 0, w, h);
+    };
+    state.confettiRaf = requestAnimationFrame(tick);
+  }
+
+  function updateUI() {
+    el.tickets.textContent = String(state.tickets);
+    el.discount.textContent = `${state.discountBalance} ETB`;
+    const per = state.etbPerTicket || 500;
+    const prog = Math.min(per, Math.max(0, state.progressEtb || 0));
+    el.progText.textContent = `${Math.floor(prog)} / ${per} ETB`;
+    el.progFill.style.width = `${Math.min(100, (prog / per) * 100)}%`;
+
+    if (state.tickets > 0) {
+      el.fabBadge.textContent = state.tickets > 99 ? '99+' : String(state.tickets);
+      el.fabBadge.classList.add('show');
+    } else {
+      el.fabBadge.classList.remove('show');
+    }
+
+    el.hubSub.textContent = `${state.spinCount}x`;
+    const canSpin = !state.spinning && state.tickets >= state.spinCount;
+    el.spinCta.disabled = !canSpin;
+    el.hubBtn.disabled = !canSpin;
+    el.hubBtn.classList.toggle('ready', canSpin);
+
+    if (state.spinning) {
+      el.spinCta.textContent = 'SPINNING...';
+    } else if (state.tickets >= state.spinCount) {
+      el.spinCta.textContent = `SPIN ${state.spinCount}x`;
+    } else {
+      const need = state.spinCount - state.tickets;
+      el.spinCta.textContent = `NEED ${need} MORE TICKET${need > 1 ? 'S' : ''}`;
+    }
+
+    renderPanel();
+  }
+
+  function formatShortTime(iso) {
+    try {
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '';
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) +
+        ' · ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+    } catch { return ''; }
+  }
+
+  function renderPanel() {
+    if (state.tab === 'rewards') {
+      el.panel.innerHTML = REWARDS_TABLE.map((r) => `
+        <div class="dmw-row">
+          <div class="dmw-row-left">
+            <span class="dmw-dot ${esc(r.type)}"></span>
+            <span>${esc(r.label)}</span>
+          </div>
+          <span class="dmw-odds">${esc(r.odds)}</span>
+        </div>
+      `).join('');
+    } else {
+      if (!state.history || !state.history.length) {
+        el.panel.innerHTML = '<div class="dmw-empty">No spins yet. Complete a 500 ETB order to earn your first ticket!</div>';
+        return;
+      }
+      el.panel.innerHTML = state.history.map((h) => `
+        <div class="dmw-row">
+          <div class="dmw-row-left">
+            <span class="dmw-dot ${esc(h.type)}"></span>
+            <span>${esc(h.label)}</span>
+          </div>
+          <span class="dmw-time">${esc(formatShortTime(h.at))}</span>
+        </div>
+      `).join('');
+    }
+  }
+
+  function showResultPopup(results) {
+    const orderRank = { big: 0, discount: 1, ticket: 2, none: 3 };
+    const hasBig = results.some((r) => r.type === 'big');
+    const hasWin = results.some((r) => r.type !== 'none');
+
+    if (results.length === 1) {
+      const r = results[0];
+      el.resCard.className = 'dmw-res-card ' + r.type;
+      el.resList.innerHTML = '';
+      if (r.type === 'big') {
+        el.resBadge.textContent = 'JACKPOT WIN';
+        el.resIcon.textContent = r.id === 'weekly' ? '👑' : '💎';
+        el.resTitle.textContent = r.label;
+        el.resDesc.textContent = 'Congratulations! Admin has been notified to deliver your prize shortly.';
+        launchConfetti(true);
+        playWinSound(true);
+      } else if (r.type === 'discount') {
+        el.resBadge.textContent = 'DISCOUNT WON';
+        el.resIcon.textContent = '⚡';
+        el.resTitle.textContent = `${r.label} Discount`;
+        el.resDesc.textContent = 'Added to your Discount Balance. It will apply automatically at your next checkout!';
+        launchConfetti(false);
+        playWinSound(false);
+      } else if (r.type === 'ticket') {
+        el.resBadge.textContent = 'BONUS TICKET';
+        el.resIcon.textContent = '🎟️';
+        el.resTitle.textContent = '+1 Free Ticket';
+        el.resDesc.textContent = 'One bonus spin ticket has been added to your account!';
+        launchConfetti(false);
+        playWinSound(false);
+      } else {
+        el.resBadge.textContent = 'SPIN COMPLETE';
+        el.resIcon.textContent = '🎲';
+        el.resTitle.textContent = 'No Prize This Time';
+        el.resDesc.textContent = 'So close! Better luck on your next spin.';
+      }
+    } else {
+      const grouped = {};
+      let discSum = 0;
+      let tktSum = 0;
+      for (const r of results) {
+        const key = `${r.type}|${r.label}`;
+        if (!grouped[key]) grouped[key] = { label: r.label, type: r.type, count: 0 };
+        grouped[key].count++;
+        if (r.type === 'discount') discSum += Number(r.value || 0);
+        if (r.type === 'ticket') tktSum += Number(r.value || 0);
+      }
+      const items = Object.values(grouped).sort((a, b) => (orderRank[a.type] ?? 9) - (orderRank[b.type] ?? 9));
+
+      el.resCard.className = 'dmw-res-card ' + (hasBig ? 'big' : hasWin ? 'discount' : 'none');
+      el.resBadge.textContent = `${results.length}x SPIN SUMMARY`;
+      el.resIcon.textContent = hasBig ? '🏆' : hasWin ? '✨' : '🎲';
+      el.resTitle.textContent = hasBig ? 'Mega Haul!' : hasWin ? 'Rewards Collected!' : 'No Prizes This Round';
+
+      const parts = [];
+      if (discSum > 0) parts.push(`+${discSum} ETB discount`);
+      if (tktSum > 0) parts.push(`+${tktSum} ticket${tktSum > 1 ? 's' : ''}`);
+      if (hasBig) parts.push('Admin notified for big prize');
+      el.resDesc.textContent = parts.length ? parts.join(' • ') : 'Try another spin for a chance at Weekly Pass or 110 Diamonds.';
+
+      el.resList.innerHTML = items.map((it) => `
+        <div class="dmw-row">
+          <div class="dmw-row-left">
+            <span class="dmw-dot ${esc(it.type)}"></span>
+            <span>${esc(it.label)}</span>
+          </div>
+          <span class="dmw-odds">×${it.count}</span>
+        </div>
+      `).join('');
+
+      if (hasWin) {
+        launchConfetti(hasBig);
+        playWinSound(hasBig);
+      }
+    }
+
+    el.result.classList.add('open');
+  }
+
+  function animateSpinTo(targetIndex, isMulti, onDone) {
+    const n = state.slices.length;
+    const sliceAngle = (Math.PI * 2) / n;
+    const jitter = (Math.random() - 0.5) * sliceAngle * 0.6;
+    const desiredMod = normAngle(-Math.PI / 2 - (targetIndex + 0.5) * sliceAngle + jitter);
+    const curMod = normAngle(state.rotation);
+    const deltaMod = (desiredMod - curMod + Math.PI * 2) % (Math.PI * 2);
+    const turns = isMulti ? 5 : 6;
+    const startRot = state.rotation;
+    const targetRot = startRot + turns * Math.PI * 2 + deltaMod;
+    const duration = isMulti ? 3600 : 4600;
+    const startTime = performance.now();
+
+    state.lastSegIndex = Math.floor(normAngle(-Math.PI / 2 - startRot) / sliceAngle) % n;
+
+    const frame = (now) => {
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 4.2);
+      state.rotation = startRot + (targetRot - startRot) * eased;
+
+      const seg = Math.floor(normAngle(-Math.PI / 2 - state.rotation) / sliceAngle) % n;
+      if (seg !== state.lastSegIndex) {
+        state.lastSegIndex = seg;
+        kickPointer();
+        playTick();
+      }
+
+      if (t < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        state.rotation = targetRot;
+        onDone();
+      }
+    };
+    requestAnimationFrame(frame);
+  }
+
+  async function loadStatus(silent) {
+    const initData = getInitData();
+    if (!initData) {
+      if (!silent) setMsg('Open this mini-app inside Telegram to use the Prize Wheel.', true);
+      updateUI();
+      return;
+    }
+    try {
+      const res = await fetch(`${API_BASE}/api/miniapp/wheel/status`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ initData }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data || !data.ok) {
+        if (!silent) setMsg((data && data.error) || 'Could not load wheel status.');
+        return;
+      }
+      state.tickets = Number(data.tickets || 0);
+      state.progressEtb = Number(data.progressEtb || 0);
+      state.etbPerTicket = Number(data.etbPerTicket || 500);
+      state.discountBalance = Number(data.discountBalance || 0);
+      if (Array.isArray(data.slices) && data.slices.length === 8) state.slices = data.slices;
+      if (Array.isArray(data.history)) state.history = data.history;
+      if (!silent) setMsg('');
+      updateUI();
+    } catch {
+      if (!silent) setMsg('Network error. Please try again.');
+    }
+  }
+
+  async function handleSpin() {
+    if (state.spinning) return;
+    const initData = getInitData();
+    if (!initData) {
+      setMsg('Please open inside Telegram Mini App.', false);
+      return;
+    }
+    if (state.tickets < state.spinCount) {
+      setMsg(`You need ${state.spinCount} ticket(s) to spin.`, false);
+      return;
+    }
+
+    ensureAudio();
+    state.spinning = true;
+    state.stage?.classList?.add?.('spinning');
+    el.stage.classList.add('spinning');
+    setMsg('Spinning the vault...', true);
+    updateUI();
+
+    try {
+      const res = await fetch(`${API_BASE}/api/miniapp/wheel/spin`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ initData, count: state.spinCount }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data || !data.ok) {
+        state.spinning = false;
+        el.stage.classList.remove('spinning');
+        setMsg((data && data.error) || 'Spin failed. Please retry.');
+        updateUI();
+        return;
+      }
+
+      const targetIndex = Number(data.lastIndex ?? 3);
+      const results = Array.isArray(data.results) ? data.results : [];
+
+      animateSpinTo(targetIndex, results.length > 1, () => {
+        state.spinning = false;
+        el.stage.classList.remove('spinning');
+        state.tickets = Number(data.tickets || 0);
+        state.progressEtb = Number(data.progressEtb || 0);
+        state.etbPerTicket = Number(data.etbPerTicket || 500);
+        state.discountBalance = Number(data.discountBalance || 0);
+        if (Array.isArray(data.history)) state.history = data.history;
+        setMsg('');
+        updateUI();
+        if (results.length) showResultPopup(results);
+      });
+    } catch {
+      state.spinning = false;
+      el.stage.classList.remove('spinning');
+      setMsg('Connection failed. Please try again.');
+      updateUI();
+    }
+  }
+
+  function openWheel() {
+    state.open = true;
+    el.overlay.classList.add('open');
+    startIdleLoop();
+    loadStatus(false);
+  }
+
+  function closeWheel() {
+    if (state.spinning) return;
+    state.open = false;
+    el.overlay.classList.remove('open');
+  }
+
+  window.openPrizeWheel = openWheel;
+  window.refreshPrizeWheel = () => loadStatus(true);
+
+  el.fab.addEventListener('click', openWheel);
+  el.closeBtn.addEventListener('click', closeWheel);
+  el.overlay.addEventListener('click', (e) => {
+    if (e.target === el.overlay) closeWheel();
+  });
+  el.soundBtn.addEventListener('click', () => {
+    state.sound = !state.sound;
+    el.soundBtn.textContent = state.sound ? '🔊' : '🔇';
+  });
+  el.spinCta.addEventListener('click', handleSpin);
+  el.hubBtn.addEventListener('click', handleSpin);
+  el.resOk.addEventListener('click', () => el.result.classList.remove('open'));
+  el.result.addEventListener('click', (e) => {
+    if (e.target === el.result) el.result.classList.remove('open');
+  });
+
+  document.querySelectorAll('.dmw-mult-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (state.spinning) return;
+      state.spinCount = Number(btn.dataset.count) || 1;
+      document.querySelectorAll('.dmw-mult-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      updateUI();
+    });
+  });
+
+  document.querySelectorAll('.dmw-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.tab = btn.dataset.tab || 'rewards';
+      document.querySelectorAll('.dmw-tab').forEach((b) => b.classList.toggle('active', b === btn));
+      renderPanel();
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (el.result.classList.contains('open')) el.result.classList.remove('open');
+      else if (state.open) closeWheel();
+    }
+  });
+
+  drawWheel();
+  updateUI();
+  setTimeout(() => loadStatus(true), 800);
+})();
+</script>
+<!-- ==================== END PRIZE WHEEL ==================== -->
+
 </body>
 </html>
