@@ -37,7 +37,7 @@
     .ic-sm { width:13px; height:13px; }
     .ic-lg { width:19px; height:19px; }
 
-    /* Lag-Free Snowfall (24 total: 12 standard, 4 stars, 8 tiny scattering micro-flakes; GPU-only) */
+    /* Lag-Free Snowfall (GPU-only transform) */
     #snowLayer { position:fixed; inset:0; z-index:4; pointer-events:none; overflow:hidden; }
     .snowflake {
       position:absolute; top:-20px; border-radius:50%; background:#fff; opacity:.68;
@@ -59,26 +59,25 @@
       100% { transform:translate3d(var(--sway4, 24px), 105vh, 0); }
     }
 
-    /* Realistic Static 3D Festive Lights & Hanging Emerald-Gold Ornament */
+    /* Rich Lag-Free 3D Festive Pine Garland, Santa, Gift & Bells Stage */
     .festive-stage {
-      position:relative; width:100%; max-width:960px; margin:0 auto; height:84px;
+      position:relative; width:100%; max-width:960px; margin:0 auto; height:118px;
       pointer-events:none; z-index:12; overflow:visible;
     }
-    .festive-wire-svg { position:absolute; top:0; left:0; width:100%; height:36px; display:block; overflow:visible; }
-    .festive-hero-ornament {
-      position:absolute; top:0; right:8px; width:136px; height:102px; overflow:visible;
-      filter:drop-shadow(0 10px 18px rgba(0,0,0,.62));
+    .festive-garland-svg {
+      position:absolute; top:-2px; left:0; width:100%; height:132px; display:block; overflow:visible;
+      filter:drop-shadow(0 8px 14px rgba(0,0,0,.55));
     }
     .festive-left-tag {
-      position:absolute; left:16px; top:40px; display:inline-flex; flex-direction:column; gap:2px;
+      position:absolute; left:16px; top:52px; display:inline-flex; flex-direction:column; gap:2px; z-index:2;
     }
-    .festive-left-tag small { font-size:10px; font-weight:900; letter-spacing:1.4px; color:var(--gold); text-transform:uppercase; display:inline-flex; align-items:center; gap:5px; }
-    .festive-left-tag b { font-size:17px; font-weight:900; color:#fff; font-family:'Outfit','Noto Sans Ethiopic',sans-serif; letter-spacing:.3px; }
+    .festive-left-tag small { font-size:10px; font-weight:900; letter-spacing:1.4px; color:var(--gold); text-transform:uppercase; display:inline-flex; align-items:center; gap:5px; text-shadow:0 2px 6px rgba(0,0,0,.7); }
+    .festive-left-tag b { font-size:17px; font-weight:900; color:#fff; font-family:'Outfit','Noto Sans Ethiopic',sans-serif; letter-spacing:.3px; text-shadow:0 2px 8px rgba(0,0,0,.75); }
     .f-bulb { animation:bulbTwinkle 2.2s ease-in-out infinite alternate; }
     .f-bulb.d2 { animation-delay:.55s; }
     .f-bulb.d3 { animation-delay:1.1s; }
     .f-bulb.d4 { animation-delay:1.65s; }
-    @keyframes bulbTwinkle { 0% { opacity:.45; } 100% { opacity:1; } }
+    @keyframes bulbTwinkle { 0% { opacity:.42; } 100% { opacity:1; } }
 
     /* Tilted Santa Hats (Logo & Profile) */
     .logo-wrap { position:relative; display:inline-flex; flex-shrink:0; }
@@ -167,7 +166,7 @@
     .tg-av-mini { width:24px; height:24px; border-radius:50%; object-fit:cover; border:1.5px solid var(--accent-2); background:linear-gradient(135deg,#059669,#34d399); color:#022c22; font-size:12px; font-weight:900; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; }
     .tg-av-mini img { width:100%; height:100%; object-fit:cover; display:block; }
 
-    /* Custom Emerald-Gold Slide-Out Drawer (Distinct from BTR) */
+    /* Custom Emerald-Gold Slide-Out Drawer */
     .drawer-backdrop { position:fixed; inset:0; z-index:950; background:rgba(2,10,7,.72); backdrop-filter:blur(5px); display:none; }
     .drawer-backdrop.open { display:block; }
     .drawer-panel {
@@ -225,7 +224,7 @@
     .trust-item { display:inline-flex; align-items:center; gap:5px; }
     .live-badge-pill { display:inline-flex; align-items:center; gap:6px; background:rgba(16,185,129,.18); border:1px solid rgba(52,211,153,.4); color:#6ee7b7; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:900; }
 
-    /* Live Recent Sales Ticker (No Timestamp) */
+    /* Live Recent Sales Ticker */
     .recent-sales-bar {
       display:none; align-items:center; justify-content:space-between; gap:8px;
       background:rgba(14,34,25,.9); border:1px solid rgba(52,211,153,.24); border-radius:12px;
@@ -275,7 +274,7 @@
     .how-step small { font-size:10px; color:var(--muted); line-height:1.3; display:block; }
     .pay-badges { display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding-top:12px; border-top:1px solid var(--border); }
     .pay-pill { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:800; color:#d1fae5; background:var(--card-2); border:1px solid var(--border); padding:5px 10px; border-radius:999px; }
- 
+
     .install-card { display:flex; align-items:center; justify-content:space-between; gap:10px; background:linear-gradient(135deg, rgba(6,78,59,.38), rgba(14,34,25,.95)); border:1px solid rgba(52,211,153,.3); border-radius:14px; padding:9px 12px; margin-bottom:12px; box-shadow:0 6px 18px rgba(0,0,0,.28); }
     .install-info { display:flex; align-items:center; gap:7px; min-width:0; font-size:12px; font-weight:700; color:#d1fae5; }
     .install-info span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -344,7 +343,7 @@
     .acc-ic-box { width:32px; height:32px; border-radius:10px; background:var(--accent-soft); color:var(--accent-2); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
     .acc-badge-247 { font-size:10.5px; font-weight:900; padding:4px 9px; border-radius:999px; background:rgba(16,185,129,.2); color:#34d399; display:inline-flex; align-items:center; gap:5px; }
 
-    /* Sleek Visual Withdraw / Redeem Cards (No Native Select!) */
+    /* Withdraw / Redeem Cards */
     .wd-bal-box { display:flex; align-items:center; justify-content:space-between; background:rgba(16,185,129,.12); border:1px solid rgba(52,211,153,.32); border-radius:13px; padding:11px 14px; margin-bottom:12px; }
     .wd-bal-box small { font-size:11.5px; color:var(--muted); font-weight:700; }
     .wd-bal-box b { font-size:17px; color:var(--accent-2); font-family:'Outfit',sans-serif; }
@@ -366,12 +365,16 @@
   </style>
 </head>
 <body>
-<!-- DEMELASH TOP UP SPLASH SCREEN (APP ONLY) -->
+<!-- DEMELASH TOP UP SPLASH SCREEN (APP ONLY - ZERO EMOJI) -->
 <div id="dmSplash" style="display:none;position:fixed;inset:0;z-index:99999;box-sizing:border-box;background:#06120d;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 22px 24px;font-family:system-ui,-apple-system,sans-serif;transition:opacity .45s ease, visibility .45s ease;overflow:hidden;">
   <img id="dmSplashImg" src="/splash.jpg" alt="" fetchpriority="high" decoding="sync" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
   <div style="position:relative;z-index:1;width:100%;max-width:340px;text-align:center;">
-    <div style="font-size:10px;letter-spacing:.6px;color:#d6e6de;margin-bottom:10px;">
-      🔒 100% SECURE &nbsp;•&nbsp; ⚡ 24/7 AUTO-DELIVERY &nbsp;•&nbsp; 🎮 OFFICIAL
+    <div style="font-size:10px;letter-spacing:.6px;color:#d6e6de;margin-bottom:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;">
+      <span style="display:inline-flex;align-items:center;gap:3px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> 100% SECURE</span>
+      <span>•</span>
+      <span style="display:inline-flex;align-items:center;gap:3px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> 24/7 AUTO-DELIVERY</span>
+      <span>•</span>
+      <span style="display:inline-flex;align-items:center;gap:3px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> OFFICIAL</span>
     </div>
     <div style="font-size:9.5px;letter-spacing:1px;color:#8fb3a2;margin-bottom:8px;">
       PUBG MOBILE • FREE FIRE • TELEGRAM STARS • MLBB
@@ -424,7 +427,7 @@
   <div id="snowLayer" aria-hidden="true"></div>
   <div id="toast" class="toast"></div>
 
-  <!-- Emerald-Gold Slide-Out Drawer (6 items + Christmas theme toggle) -->
+  <!-- Emerald-Gold Slide-Out Drawer (6 Items + Christmas Toggle, SVG Icons Only) -->
   <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
   <aside id="sideDrawer" class="drawer-panel" aria-label="Navigation Drawer">
     <div class="drawer-head">
@@ -432,19 +435,55 @@
         <img src="https://freefire-bot-19vi.onrender.com/assets/logo.jpg" alt="Logo" onerror="this.style.display='none'" />
         <div><b>ደመላሽ TOP UP</b><small>EMERALD VAULT</small></div>
       </div>
-      <button class="ck-close" onclick="closeDrawer()" aria-label="Close Drawer">✕</button>
+      <button class="ck-close" onclick="closeDrawer()" aria-label="Close Drawer">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
     </div>
     <div class="drawer-nav">
-      <button class="drawer-item active" data-drawer="home" onclick="drawerGo('home')"><span class="drawer-item-l">🏠 Home</span></button>
-      <button class="drawer-item" data-drawer="orders" onclick="drawerGo('orders')"><span class="drawer-item-l">🧾 Orders</span></button>
-      <button class="drawer-item" data-drawer="referral" onclick="drawerGo('referral')"><span class="drawer-item-l">🎁 Referral</span></button>
-      <button class="drawer-item" data-drawer="wheel" onclick="drawerGo('wheel')"><span class="drawer-item-l">🎡 Prize Wheel</span><span id="drawerWheelBadge" class="drawer-pill">0</span></button>
-      <button class="drawer-item" data-drawer="drop" onclick="drawerGo('drop')"><span class="drawer-item-l">✨ Free Drop</span></button>
-      <button class="drawer-item" data-drawer="account" onclick="drawerGo('account')"><span class="drawer-item-l">👤 Account</span></button>
+      <button class="drawer-item active" data-drawer="home" onclick="drawerGo('home')">
+        <span class="drawer-item-l">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+          Home
+        </span>
+      </button>
+      <button class="drawer-item" data-drawer="orders" onclick="drawerGo('orders')">
+        <span class="drawer-item-l">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          Orders
+        </span>
+      </button>
+      <button class="drawer-item" data-drawer="referral" onclick="drawerGo('referral')">
+        <span class="drawer-item-l">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Referral
+        </span>
+      </button>
+      <button class="drawer-item" data-drawer="wheel" onclick="drawerGo('wheel')">
+        <span class="drawer-item-l">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M12 14.5V21M3 12h6.5M14.5 12H21"/></svg>
+          Prize Wheel
+        </span>
+        <span id="drawerWheelBadge" class="drawer-pill">0</span>
+      </button>
+      <button class="drawer-item" data-drawer="drop" onclick="drawerGo('drop')">
+        <span class="drawer-item-l">
+          <svg class="ic" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          Free Drop
+        </span>
+      </button>
+      <button class="drawer-item" data-drawer="account" onclick="drawerGo('account')">
+        <span class="drawer-item-l">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Account
+        </span>
+      </button>
     </div>
     <div class="drawer-foot">
       <div class="drawer-toggle-row">
-        <span>🎄 Christmas theme</span>
+        <span class="drawer-item-l">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/></svg>
+          Christmas theme
+        </span>
         <button id="drawerXmasSwitch" class="switch-ui on" type="button" onclick="toggleChristmasTheme()" aria-label="Toggle Christmas Theme"></button>
       </div>
     </div>
@@ -524,6 +563,16 @@
     </button>
   </div>
   <style>
+    /* Responsive Non-Distorting Festive Garland & Hanging Santa / Gift / Bells / Bauble */
+    .festive-garland-top {
+      position:absolute; top:-2px; left:0; width:100%; height:54px; display:block; overflow:visible;
+      filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));
+    }
+    .festive-ornaments-right {
+      position:absolute; top:0; right:4px; width:236px; height:132px; overflow:visible;
+      filter:drop-shadow(0 10px 18px rgba(0,0,0,.62));
+    }
+
     /* Giveaway, Flash, Announcement, Orders, Modals */
     .gw-card { position:relative; background:linear-gradient(135deg,#052e1f,#065f46); color:#fff; border-radius:20px; padding:17px; margin-bottom:14px; border:1px solid rgba(251,191,36,.42); overflow:hidden; }
     .gw-top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; padding-right:36px; }
@@ -682,27 +731,53 @@
     .nav button.active { background:var(--accent-soft); color:var(--accent-2); }
   </style>
 
-  <!-- Prominent Realistic 3D Festive Lights & Hanging Emerald-Gold Ornament -->
+  <!-- Rich Lag-Free 3D Festive Pine Garland + Hanging Santa, Gift Box, Bells & Emerald Bauble (Pure SVG) -->
   <div class="festive-stage" aria-hidden="true">
-    <svg class="festive-wire-svg" viewBox="0 0 400 36" preserveAspectRatio="none">
+    <!-- Full-Width Frosty Pine Bough & Twinkling Lights -->
+    <svg class="festive-garland-top" viewBox="0 0 420 54" preserveAspectRatio="none">
       <defs>
+        <linearGradient id="pineDark" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#064e3b"/>
+          <stop offset="60%" stop-color="#065f46"/>
+          <stop offset="100%" stop-color="#022c22"/>
+        </linearGradient>
+        <linearGradient id="pineFrost" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.92"/>
+          <stop offset="55%" stop-color="#a7f3d0" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#047857" stop-opacity="0"/>
+        </linearGradient>
         <filter id="fGlow" x="-60%" y="-60%" width="220%" height="220%">
           <feGaussianBlur stdDeviation="2.4" result="b"/>
           <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
       </defs>
-      <path d="M0,2 Q66,24 134,4 Q200,24 268,4 Q334,24 400,2" fill="none" stroke="rgba(251,191,36,0.48)" stroke-width="1.4"/>
-      <circle class="f-bulb" cx="26" cy="10" r="3.4" fill="#fbbf24" filter="url(#fGlow)"/>
-      <circle class="f-bulb d2" cx="68" cy="14" r="3.6" fill="#38bdf8" filter="url(#fGlow)"/>
-      <circle class="f-bulb d3" cx="108" cy="10" r="3.4" fill="#34d399" filter="url(#fGlow)"/>
-      <circle class="f-bulb d4" cx="166" cy="11" r="3.4" fill="#fbbf24" filter="url(#fGlow)"/>
-      <circle class="f-bulb" cx="202" cy="14" r="3.6" fill="#38bdf8" filter="url(#fGlow)"/>
-      <circle class="f-bulb d2" cx="238" cy="11" r="3.4" fill="#34d399" filter="url(#fGlow)"/>
-      <circle class="f-bulb d3" cx="298" cy="11" r="3.4" fill="#fbbf24" filter="url(#fGlow)"/>
-      <circle class="f-bulb d4" cx="336" cy="14" r="3.6" fill="#38bdf8" filter="url(#fGlow)"/>
-      <circle class="f-bulb" cx="374" cy="9" r="3.4" fill="#34d399" filter="url(#fGlow)"/>
+      <!-- Pine foliage silhouette -->
+      <path d="M0,0 L420,0 L420,18 Q396,30 374,19 Q348,34 320,21 Q290,36 258,20 Q226,35 196,19 Q164,34 134,18 Q102,32 72,18 Q40,30 14,17 L0,22 Z" fill="url(#pineDark)"/>
+      <!-- Pine needle texture strokes -->
+      <path d="M12,6 L22,22 M28,4 L18,24 M52,5 L64,25 M76,4 L68,26 M108,6 L118,24 M142,4 L132,24 M174,5 L186,25 M210,4 L200,26 M244,6 L256,24 M280,4 L270,26 M314,5 L326,25 M348,4 L338,24 M382,5 L394,24 M406,4 L398,22" stroke="#10b981" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+      <!-- Soft frost snow along pine crest -->
+      <path d="M0,0 L420,0 L420,9 Q390,16 362,8 Q330,17 298,9 Q266,18 232,8 Q198,17 166,9 Q132,16 98,8 Q64,16 32,9 L0,13 Z" fill="url(#pineFrost)"/>
+      <!-- Golden wire drape -->
+      <path d="M0,12 Q70,36 140,14 Q210,36 280,14 Q350,36 420,12" fill="none" stroke="rgba(251,191,36,0.58)" stroke-width="1.4"/>
+      <!-- Twinkling Warm Gold / Cyan / Red-Berry / Emerald Lights -->
+      <circle class="f-bulb" cx="28" cy="21" r="3.6" fill="#fef08a" filter="url(#fGlow)"/>
+      <circle class="f-bulb d2" cx="68" cy="26" r="3.4" fill="#fbbf24" filter="url(#fGlow)"/>
+      <circle class="f-bulb d3" cx="110" cy="20" r="3.6" fill="#34d399" filter="url(#fGlow)"/>
+      <circle class="f-bulb d4" cx="164" cy="22" r="3.5" fill="#fef08a" filter="url(#fGlow)"/>
+      <circle class="f-bulb" cx="206" cy="26" r="3.8" fill="#fbbf24" filter="url(#fGlow)"/>
+      <circle class="f-bulb d2" cx="248" cy="20" r="3.4" fill="#38bdf8" filter="url(#fGlow)"/>
+      <circle class="f-bulb d3" cx="302" cy="22" r="3.6" fill="#fef08a" filter="url(#fGlow)"/>
+      <circle class="f-bulb d4" cx="348" cy="26" r="3.5" fill="#fbbf24" filter="url(#fGlow)"/>
+      <circle class="f-bulb" cx="392" cy="19" r="3.4" fill="#34d399" filter="url(#fGlow)"/>
+      <!-- Red holly berries nestled in pine -->
+      <circle cx="48" cy="14" r="2.6" fill="#dc2626"/>
+      <circle cx="53" cy="16" r="2.2" fill="#ef4444"/>
+      <circle cx="146" cy="13" r="2.5" fill="#dc2626"/>
+      <circle cx="284" cy="14" r="2.6" fill="#dc2626"/>
+      <circle cx="289" cy="16" r="2.1" fill="#ef4444"/>
     </svg>
 
+    <!-- Left Brand Festive Tag -->
     <div class="festive-left-tag">
       <small>
         <svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -711,7 +786,8 @@
       <b>ደመላሽ TOP UP</b>
     </div>
 
-    <svg class="festive-hero-ornament" viewBox="0 0 140 106">
+    <!-- Right-Aligned Non-Distorting 3D Hanging Ornaments: Gold Star, Santa, Emerald Bauble, Red Gift Box & Golden Bells -->
+    <svg class="festive-ornaments-right" viewBox="0 0 236 132">
       <defs>
         <radialGradient id="realEmeraldGlass" cx="34%" cy="28%" r="72%">
           <stop offset="0%" stop-color="#a7f3d0"/>
@@ -721,48 +797,116 @@
           <stop offset="100%" stop-color="#011812"/>
         </radialGradient>
         <linearGradient id="metalGold" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#fef3c7"/>
+          <stop offset="0%" stop-color="#fef9c3"/>
           <stop offset="35%" stop-color="#fbbf24"/>
-          <stop offset="70%" stop-color="#d97706"/>
+          <stop offset="72%" stop-color="#d97706"/>
           <stop offset="100%" stop-color="#78350f"/>
         </linearGradient>
-        <linearGradient id="goldCapGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#92400e"/>
-          <stop offset="30%" stop-color="#fde68a"/>
-          <stop offset="65%" stop-color="#f59e0b"/>
+        <linearGradient id="giftRed" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ef4444"/>
+          <stop offset="55%" stop-color="#b91c1c"/>
+          <stop offset="100%" stop-color="#7f1d1d"/>
+        </linearGradient>
+        <linearGradient id="bellGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fef3c7"/>
+          <stop offset="40%" stop-color="#f59e0b"/>
+          <stop offset="85%" stop-color="#b45309"/>
           <stop offset="100%" stop-color="#78350f"/>
         </linearGradient>
         <filter id="ornGlow" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="2" result="g"/>
+          <feGaussianBlur stdDeviation="1.8" result="g"/>
           <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
       </defs>
-      <line x1="26" y1="6" x2="26" y2="27" stroke="url(#metalGold)" stroke-width="1.3"/>
-      <polygon points="26,21 29.8,29.5 39,30.4 32,36.4 34.2,45.2 26,40.4 17.8,45.2 20,36.4 13,30.4 22.2,29.5" fill="url(#metalGold)" stroke="#fef3c7" stroke-width="0.6" filter="url(#ornGlow)"/>
-      <polygon points="26,21 26,33.5 29.8,29.5" fill="rgba(255,255,255,.45)"/>
-      <line x1="78" y1="7" x2="78" y2="29" stroke="url(#metalGold)" stroke-width="1.6"/>
-      <circle cx="78" cy="28" r="4" fill="none" stroke="url(#metalGold)" stroke-width="1.8"/>
-      <rect x="69" y="30" width="18" height="7" rx="2.2" fill="url(#goldCapGrad)" stroke="#78350f" stroke-width="0.6"/>
-      <rect x="71" y="36" width="14" height="2.2" rx="1" fill="#fde68a"/>
-      <circle cx="78" cy="64" r="28" fill="url(#realEmeraldGlass)" stroke="url(#metalGold)" stroke-width="1.8"/>
-      <circle cx="78" cy="64" r="26.5" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/>
-      <ellipse cx="66" cy="50" rx="9" ry="4.8" transform="rotate(-34 66 50)" fill="rgba(255,255,255,.34)"/>
-      <circle cx="62" cy="46" r="2.2" fill="rgba(255,255,255,.65)"/>
-      <g transform="translate(78, 64)" stroke="#ecfdf5" stroke-width="1.7" stroke-linecap="round" filter="url(#ornGlow)">
-        <line x1="0" y1="-14" x2="0" y2="14"/>
-        <line x1="-14" y1="0" x2="14" y2="0"/>
-        <line x1="-9.8" y1="-9.8" x2="9.8" y2="9.8"/>
-        <line x1="9.8" y1="-9.8" x2="-9.8" y2="9.8"/>
-        <polyline points="-3.2,-10 0,-6.5 3.2,-10" fill="none"/>
-        <polyline points="-3.2,10 0,6.5 3.2,10" fill="none"/>
-        <polyline points="-10,-3.2 -6.5,0 -10,3.2" fill="none"/>
-        <polyline points="10,-3.2 6.5,0 10,3.2" fill="none"/>
-        <circle cx="0" cy="0" r="3" fill="url(#metalGold)" stroke="#fef3c7" stroke-width="0.7"/>
+
+      <!-- 1. Left Hanging Mini Gift Box -->
+      <g transform="translate(22, 0)">
+        <line x1="12" y1="8" x2="12" y2="30" stroke="url(#metalGold)" stroke-width="1.2"/>
+        <rect x="2" y="30" width="20" height="19" rx="2.5" fill="url(#giftRed)" stroke="#fca5a5" stroke-width="0.6"/>
+        <rect x="0.5" y="28" width="23" height="5" rx="1.6" fill="#dc2626"/>
+        <rect x="10" y="28" width="4" height="21" fill="url(#metalGold)"/>
+        <path d="M12,28 C8,22 4,24 8,28 M12,28 C16,22 20,24 16,28" fill="none" stroke="url(#metalGold)" stroke-width="1.8" stroke-linecap="round"/>
       </g>
-      <line x1="120" y1="4" x2="120" y2="25" stroke="url(#metalGold)" stroke-width="1.1"/>
-      <polygon points="120,20 122.4,25.5 128.4,26.1 123.8,30 125.2,35.8 120,32.7 114.8,35.8 116.2,30 111.6,26.1 117.6,25.5" fill="url(#metalGold)" stroke="#fef3c7" stroke-width="0.5" filter="url(#ornGlow)"/>
-      <path class="f-bulb" d="M44,58 L46,62 L50,64 L46,66 L44,70 L42,66 L38,64 L42,62 Z" fill="#fef3c7"/>
-      <path class="f-bulb d3" d="M122,62 L123.8,65.8 L127.5,67.5 L123.8,69.2 L122,73 L120.2,69.2 L116.5,67.5 L120.2,65.8 Z" fill="#38bdf8"/>
+
+      <!-- 2. Hanging Golden Star -->
+      <g transform="translate(64, 0)">
+        <line x1="14" y1="10" x2="14" y2="30" stroke="url(#metalGold)" stroke-width="1.2"/>
+        <polygon points="14,26 17.5,33.5 25.5,34.4 19.5,39.8 21.3,47.8 14,43.4 6.7,47.8 8.5,39.8 2.5,34.4 10.5,33.5" fill="url(#metalGold)" stroke="#fef9c3" stroke-width="0.6" filter="url(#ornGlow)"/>
+      </g>
+
+      <!-- 3. Hanging Cute 3D Santa Ornament -->
+      <g transform="translate(106, 0)">
+        <line x1="20" y1="8" x2="20" y2="54" stroke="#dc2626" stroke-width="1.4"/>
+        <!-- Santa Sack -->
+        <ellipse cx="9" cy="76" rx="7" ry="9" fill="#92400e" stroke="#d97706" stroke-width="0.8"/>
+        <!-- Santa Body -->
+        <path d="M10,72 Q20,66 30,72 L32,88 Q20,92 8,88 Z" fill="url(#giftRed)"/>
+        <rect x="9" y="80" width="22" height="3.2" fill="#111827"/>
+        <rect x="17.5" y="79.5" width="5" height="4.2" rx="0.8" fill="url(#metalGold)"/>
+        <rect x="8.5" y="87" width="23" height="3.2" rx="1.5" fill="#ffffff"/>
+        <!-- Boots -->
+        <ellipse cx="14.5" cy="92.5" rx="4" ry="2.6" fill="#111827"/>
+        <ellipse cx="25.5" cy="92.5" rx="4" ry="2.6" fill="#111827"/>
+        <!-- Santa Face & Beard -->
+        <circle cx="20" cy="64" r="7.2" fill="#fed7aa"/>
+        <path d="M12.5,64 Q13,75 20,76 Q27,75 27.5,64 Q24,67 20,66 Q16,67 12.5,64 Z" fill="#ffffff"/>
+        <circle cx="17.5" cy="62.5" r="1.1" fill="#111827"/>
+        <circle cx="22.5" cy="62.5" r="1.1" fill="#111827"/>
+        <circle cx="20" cy="64.5" r="1.5" fill="#f87171"/>
+        <!-- Santa Hat -->
+        <path d="M12,60 C13,50 24,48 30,56 C27,57 26,59 27,60 Z" fill="#dc2626"/>
+        <rect x="11.5" y="58" width="17" height="3.6" rx="1.8" fill="#ffffff"/>
+        <circle cx="30.5" cy="56.5" r="2.4" fill="#ffffff"/>
+      </g>
+
+      <!-- 4. Hero Emerald-Gold Glass Bauble with Snowflake -->
+      <g transform="translate(148, 0)">
+        <line x1="24" y1="6" x2="24" y2="23" stroke="url(#metalGold)" stroke-width="1.5"/>
+        <circle cx="24" cy="22" r="3.4" fill="none" stroke="url(#metalGold)" stroke-width="1.5"/>
+        <rect x="17" y="24" width="14" height="5.5" rx="1.8" fill="url(#metalGold)"/>
+        <circle cx="24" cy="52" r="23" fill="url(#realEmeraldGlass)" stroke="url(#metalGold)" stroke-width="1.6"/>
+        <ellipse cx="14" cy="40" rx="7" ry="3.8" transform="rotate(-34 14 40)" fill="rgba(255,255,255,.32)"/>
+        <g transform="translate(24, 52)" stroke="#ecfdf5" stroke-width="1.5" stroke-linecap="round" filter="url(#ornGlow)">
+          <line x1="0" y1="-11" x2="0" y2="11"/>
+          <line x1="-11" y1="0" x2="11" y2="0"/>
+          <line x1="-7.8" y1="-7.8" x2="7.8" y2="7.8"/>
+          <line x1="7.8" y1="-7.8" x2="-7.8" y2="7.8"/>
+          <circle cx="0" cy="0" r="2.4" fill="url(#metalGold)" stroke="#fef9c3" stroke-width="0.6"/>
+        </g>
+      </g>
+
+      <!-- 5. Double Golden Christmas Bells with Red Bow (Below Bauble) -->
+      <g transform="translate(146, 76)">
+        <line x1="26" y1="0" x2="26" y2="15" stroke="url(#metalGold)" stroke-width="1.2"/>
+        <!-- Left Bell -->
+        <g transform="rotate(-14 20 26)">
+          <path d="M14,16 C14,11 24,11 24,16 L28,31 C28,34 10,34 10,31 Z" fill="url(#bellGold)" stroke="#fef3c7" stroke-width="0.7"/>
+          <circle cx="19" cy="34" r="2.6" fill="#fbbf24"/>
+        </g>
+        <!-- Right Bell -->
+        <g transform="rotate(14 32 26)">
+          <path d="M27,16 C27,11 37,11 37,16 L41,31 C41,34 23,34 23,31 Z" fill="url(#bellGold)" stroke="#fef3c7" stroke-width="0.7"/>
+          <circle cx="32" cy="34" r="2.6" fill="#fbbf24"/>
+        </g>
+        <!-- Red Velvet Bow -->
+        <path d="M26,15 C18,8 12,15 21,19 Z M26,15 C34,8 40,15 31,19 Z" fill="#dc2626" stroke="#fca5a5" stroke-width="0.5"/>
+        <path d="M24,17 L18,27 M28,17 L34,27" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="26" cy="16" r="2.8" fill="#ef4444"/>
+      </g>
+
+      <!-- 6. Right Large Red & Gold Wrapped Gift Box -->
+      <g transform="translate(194, 0)">
+        <line x1="18" y1="10" x2="18" y2="54" stroke="url(#metalGold)" stroke-width="1.3"/>
+        <rect x="4" y="56" width="28" height="27" rx="3" fill="url(#giftRed)" stroke="#fca5a5" stroke-width="0.6"/>
+        <rect x="2" y="52" width="32" height="7" rx="2" fill="#dc2626" stroke="#fca5a5" stroke-width="0.5"/>
+        <rect x="15" y="52" width="6" height="31" fill="url(#metalGold)"/>
+        <rect x="4" y="66" width="28" height="4.5" fill="url(#metalGold)"/>
+        <path d="M18,52 C11,43 6,48 13,52 M18,52 C25,43 30,48 23,52" fill="none" stroke="url(#metalGold)" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+
+      <!-- Sparkle Stars -->
+      <path class="f-bulb" d="M98,42 L100,46 L104,48 L100,50 L98,54 L96,50 L92,48 L96,46 Z" fill="#fef08a"/>
+      <path class="f-bulb d3" d="M226,94 L227.8,97.5 L231.5,99 L227.8,100.5 L226,104 L224.2,100.5 L220.5,99 L224.2,97.5 Z" fill="#38bdf8"/>
     </svg>
   </div>
 
@@ -1091,7 +1235,7 @@
     </div>
   </div>
 
-  <!-- Sleek Visual Withdraw / Redeem Bottom Sheet (No Native Select!) -->
+  <!-- Withdraw / Redeem Bottom Sheet -->
   <div id="withdrawModal" class="modal-overlay" onclick="if(event.target===this)closeWithdrawModal()">
     <div class="modal-box" style="text-align:left;">
       <div class="sheet-handle"></div>
@@ -1295,7 +1439,7 @@
     </div>
   </div>
 
-  <!-- ==================== MR DEMELASH MYTHIC PRIZE WHEEL (UNIFIED EMERALD-GOLD) ==================== -->
+  <!-- ==================== MR DEMELASH MYTHIC PRIZE WHEEL (ZERO EMOJI, EMERALD-GOLD) ==================== -->
   <style>
     :root {
       --dmw-bg: #06130f;
@@ -1415,8 +1559,8 @@
     .dmw-icon-btn {
       width: 32px; height: 32px; border-radius: 10px;
       border: 1px solid var(--dmw-line); background: rgba(255, 255, 255, 0.05);
-      color: var(--dmw-text); font-size: 14px;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      color: var(--dmw-text);
+      display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
     }
     .dmw-icon-btn:active { transform: scale(0.94); }
 
@@ -1515,7 +1659,7 @@
     .dmw-res-card.discount { border-color: rgba(16, 185, 129, 0.65); box-shadow: 0 24px 60px rgba(0,0,0,0.82), 0 0 36px rgba(16,185,129,0.28); }
     .dmw-res-card.ticket { border-color: rgba(168, 85, 247, 0.65); box-shadow: 0 24px 60px rgba(0,0,0,0.82), 0 0 36px rgba(168,85,247,0.28); }
     .dmw-res-badge { display: inline-block; font-size: 10px; font-weight: 900; letter-spacing: 1.4px; text-transform: uppercase; padding: 4px 11px; border-radius: 999px; background: rgba(245, 196, 81, 0.18); border: 1px solid rgba(245, 196, 81, 0.4); color: var(--dmw-gold-2); margin-bottom: 10px; }
-    .dmw-res-icon { font-size: 46px; line-height: 1.1; margin: 4px 0 8px; animation: dmwIconBounce 0.55s cubic-bezier(0.2, 1.35, 0.4, 1); }
+    .dmw-res-icon { display: flex; align-items: center; justify-content: center; height: 54px; margin: 4px 0 8px; animation: dmwIconBounce 0.55s cubic-bezier(0.2, 1.35, 0.4, 1); }
     .dmw-res-title { margin: 0; font-size: 21px; font-weight: 900; color: #fff; font-family: 'Outfit', sans-serif; }
     .dmw-res-desc { margin: 7px 0 14px; font-size: 12.5px; color: #cbd5e1; line-height: 1.45; }
     .dmw-res-list { max-height: 165px; overflow-y: auto; text-align: left; margin-bottom: 12px; display: flex; flex-direction: column; gap: 5px; }
@@ -1559,8 +1703,12 @@
       <div class="dmw-head">
         <h2 class="dmw-title">MYTHIC PRIZE WHEEL</h2>
         <div class="dmw-head-actions">
-          <button id="dmw-sound-btn" class="dmw-icon-btn" type="button" title="Toggle Sound">🔊</button>
-          <button id="dmw-close-btn" class="dmw-icon-btn" type="button" title="Close">✕</button>
+          <button id="dmw-sound-btn" class="dmw-icon-btn" type="button" title="Toggle Sound" aria-label="Toggle Sound">
+            <svg class="ic" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </button>
+          <button id="dmw-close-btn" class="dmw-icon-btn" type="button" title="Close" aria-label="Close">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
         </div>
       </div>
 
@@ -1627,11 +1775,11 @@
     </div>
   </div>
 
-  <!-- Result Popup -->
+  <!-- Result Popup (Zero Emoji - Crisp SVG injected by JS) -->
   <div id="dmw-result">
     <div id="dmw-res-card" class="dmw-res-card">
       <div id="dmw-res-badge" class="dmw-res-badge">REWARD</div>
-      <div id="dmw-res-icon" class="dmw-res-icon">🎁</div>
+      <div id="dmw-res-icon" class="dmw-res-icon"></div>
       <h3 id="dmw-res-title" class="dmw-res-title">You Won!</h3>
       <p id="dmw-res-desc" class="dmw-res-desc"></p>
       <div id="dmw-res-list" class="dmw-res-list"></div>
@@ -1653,7 +1801,7 @@
     const NOTIF_READ_KEY = 'demelash_notifs_read_v1';
     const ORDER_TTL_MS = 15 * 60 * 1000;
 
-    /* Reusable Crisp SVG Icons */
+    /* Reusable Crisp SVG Icons (Zero Emojis) */
     const SVG_USER = `<svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>`;
     const SVG_BOLT = `<svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`;
     const SVG_FIRE = `<svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`;
@@ -2417,6 +2565,7 @@
       document.getElementById('cartBar').style.display = 'none'; document.getElementById('backBtn').style.display = view === 'home' ? 'none' : 'inline-flex';
       document.getElementById('topTitle').textContent = 'ደመላሽ TOP UP'; syncTgBack(view !== 'home');
       const fab = document.getElementById('fabSupport'); if (fab) fab.style.display = 'flex';
+      const wheelFab = document.getElementById('dmw-fab'); if (wheelFab) wheelFab.style.display = 'flex';
       if (view === 'home') { document.getElementById('homeView').style.display = 'block'; setNav('home'); }
       if (view === 'orders') { document.getElementById('ordersView').style.display = 'block'; setNav('orders'); syncCloudOrders(); renderOrders(); }
       if (view === 'account') { document.getElementById('accountView').style.display = 'block'; setNav('account'); updateAuthUI(); }
@@ -2577,7 +2726,7 @@
       });
       if (existingPending) {
         closeCheckoutModal();
-        showToast('ያልተጠናቀቀ ትዕዛዝ አለዎት! የከፈሉትን Tx እዚህ ያስገቡ 👇');
+        showToast('ያልተጠናቀቀ ትዕዛዝ አለዎት! የከፈሉትን Tx እዚህ ያስገቡ።');
         window.location.href = existingPending.checkoutUrl;
         return;
       }
@@ -2770,6 +2919,18 @@
     'use strict';
 
     const WHEEL_API = 'https://freefire-bot-19vi.onrender.com';
+
+    const DMW_ICONS = {
+      soundOn:  `<svg class="ic" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
+      soundOff: `<svg class="ic" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`,
+      crown:    `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#f5c451" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 17l2-10 6 5 6-5 2 10z"/></svg>`,
+      diamond:  `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/></svg>`,
+      bolt:     `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+      ticket:   `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>`,
+      trophy:   `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#f5c451" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`,
+      spark:    `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+      empty:    `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`
+    };
 
     const DEFAULT_SLICES = [
       { id: 'weekly',  label: 'Weekly Pass',  type: 'big',      value: 0 },
@@ -3057,19 +3218,19 @@
       if (results.length === 1) {
         const r = results[0]; el.resCard.className = 'dmw-res-card ' + r.type; el.resList.innerHTML = '';
         if (r.type === 'big') {
-          el.resBadge.textContent = 'JACKPOT WIN'; el.resIcon.textContent = r.id === 'weekly' ? '👑' : '💎';
+          el.resBadge.textContent = 'JACKPOT WIN'; el.resIcon.innerHTML = r.id === 'weekly' ? DMW_ICONS.crown : DMW_ICONS.diamond;
           el.resTitle.textContent = r.label; el.resDesc.textContent = 'Congratulations! Admin has been notified to deliver your prize shortly.';
           launchConfetti(true); playWinSound(true);
         } else if (r.type === 'discount') {
-          el.resBadge.textContent = 'DISCOUNT WON'; el.resIcon.textContent = '⚡';
+          el.resBadge.textContent = 'DISCOUNT WON'; el.resIcon.innerHTML = DMW_ICONS.bolt;
           el.resTitle.textContent = `${r.label} Discount`; el.resDesc.textContent = 'Added to your Discount Balance. It will apply automatically at your next checkout!';
           launchConfetti(false); playWinSound(false);
         } else if (r.type === 'ticket') {
-          el.resBadge.textContent = 'BONUS TICKET'; el.resIcon.textContent = '🎟️';
+          el.resBadge.textContent = 'BONUS TICKET'; el.resIcon.innerHTML = DMW_ICONS.ticket;
           el.resTitle.textContent = '+1 Free Ticket'; el.resDesc.textContent = 'One bonus spin ticket has been added to your account!';
           launchConfetti(false); playWinSound(false);
         } else {
-          el.resBadge.textContent = 'SPIN COMPLETE'; el.resIcon.textContent = '🎲';
+          el.resBadge.textContent = 'SPIN COMPLETE'; el.resIcon.innerHTML = DMW_ICONS.empty;
           el.resTitle.textContent = 'No Prize This Time'; el.resDesc.textContent = 'So close! Better luck on your next spin.';
         }
       } else {
@@ -3083,7 +3244,7 @@
         }
         const items = Object.values(grouped).sort((a, b) => (orderRank[a.type] ?? 9) - (orderRank[b.type] ?? 9));
         el.resCard.className = 'dmw-res-card ' + (hasBig ? 'big' : hasWin ? 'discount' : 'none');
-        el.resBadge.textContent = `${results.length}x SPIN SUMMARY`; el.resIcon.textContent = hasBig ? '🏆' : hasWin ? '✨' : '🎲';
+        el.resBadge.textContent = `${results.length}x SPIN SUMMARY`; el.resIcon.innerHTML = hasBig ? DMW_ICONS.trophy : hasWin ? DMW_ICONS.spark : DMW_ICONS.empty;
         el.resTitle.textContent = hasBig ? 'Mega Haul!' : hasWin ? 'Rewards Collected!' : 'No Prizes This Round';
         const parts = [];
         if (discSum > 0) parts.push(`+${discSum} ETB discount`);
@@ -3229,7 +3390,10 @@
     el.fab.addEventListener('click', openWheel);
     el.closeBtn.addEventListener('click', closeWheel);
     el.overlay.addEventListener('click', (e) => { if (e.target === el.overlay) closeWheel(); });
-    el.soundBtn.addEventListener('click', () => { state.sound = !state.sound; el.soundBtn.textContent = state.sound ? '🔊' : '🔇'; });
+    el.soundBtn.addEventListener('click', () => {
+      state.sound = !state.sound;
+      el.soundBtn.innerHTML = state.sound ? DMW_ICONS.soundOn : DMW_ICONS.soundOff;
+    });
     el.spinCta.addEventListener('click', handleSpin);
     el.hubBtn.addEventListener('click', handleSpin);
     el.resOk.addEventListener('click', () => el.result.classList.remove('open'));
