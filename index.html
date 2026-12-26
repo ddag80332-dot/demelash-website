@@ -722,7 +722,24 @@
     .support-dot { position:absolute; top:-2px; right:4px; width:11px; height:11px; background:#22c55e; border:2px solid #061a14; border-radius:50%; animation:pulseSup 1.8s infinite; }
     @keyframes pulseSup { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
 
-    .toast { position:fixed; top:76px; left:50%; transform:translateX(-50%); background:#052e1f; color:#fff; padding:11px 18px; border-radius:12px; font-size:13.5px; font-weight:700; z-index:10000; display:none; box-shadow:0 8px 24px rgba(0,0,0,.45); max-width:90%; text-align:center; border:1px solid rgba(52,211,153,.45); }
+    .toast {
+  position:fixed;
+  top:14px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#052e1f;
+  color:#fff;
+  padding:11px 18px;
+  border-radius:12px;
+  font-size:13.5px;
+  font-weight:700;
+  z-index:100000;
+  display:none;
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
+  max-width:90%;
+  text-align:center;
+  border:1px solid rgba(52,211,153,.45);
+}
 
     .nav-wrap { position:fixed; bottom:14px; left:16px; right:16px; z-index:30; display:flex; justify-content:center; pointer-events:none; }
     .nav { position:relative; pointer-events:auto; width:100%; max-width:420px; background:rgba(11,29,21,.96); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:26px; padding:6px 10px; display:grid; grid-template-columns:repeat(3,1fr); gap:6px; box-shadow:0 12px 30px rgba(0,0,0,.55); }
