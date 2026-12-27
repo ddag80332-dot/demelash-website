@@ -826,6 +826,7 @@
     <div class="tabs" id="tabs">
       <button class="tab active" data-tab="all" data-i18n="tab_all">ALL</button>
       <button class="tab" data-tab="topup">TOP UP</button>
+      <button class="tab" data-tab="apps">APPS &amp; AI</button>
       <button class="tab" data-tab="tg">TELEGRAM PREMIUM &amp; STARS</button>
       <button class="tab" data-tab="manual">MANUAL TOP-UP</button>
       <button class="tab" data-tab="voucher">GIFT CARDS</button>
@@ -2327,8 +2328,8 @@
     let catalogRetryTimer = null, deepLinkHandled = false, salesTickerTimer = null;
     const pollTimers = {};
     const POPULAR_IDS = new Set(['ff_110', 'ff_weekly', 'ff_lvl_30', 'pubg_60', 'pubg_325', 'bigo_50', 'bigo_100', 'bs_105', 'bs_lvl_pass', 'stars_50', 'prem_3m']);
-    const SECTIONS = [{ key: 'topup', title: 'TOP UP' }, { key: 'tg', title: 'TELEGRAM PREMIUM & STARS' }, { key: 'manual', title: 'MANUAL TOP-UP' }, { key: 'voucher', title: 'GIFT CARDS' }];
-
+    const SECTIONS = [{ key: 'topup', title: 'TOP UP' }, { key: 'apps', title: 'APPS & AI' }, { key: 'tg', title: 'TELEGRAM PREMIUM & STARS' }, { key: 'manual', title: 'MANUAL TOP-UP' }, { key: 'voucher', title: 'GIFT CARDS' }];
+ 
     function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.style.display = 'block'; clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3500); }
     window.copyVoucherCode = (code) => { if (navigator.clipboard?.writeText) navigator.clipboard.writeText(code).catch(() => {}); showToast('Voucher code copied: ' + code); };
 
@@ -2561,6 +2562,47 @@
     }
 
     window.changeQty = (itemId, delta) => { const next = (cart[itemId] || 0) + delta; if (next <= 0) delete cart[itemId]; else cart[itemId] = next; renderPackages(); updateCartBar(); };
+       function renderPackages() {
+      const g = GAMES[currentGameKey]; if (!g) return;
+      const cats = activeCatKey === 'all' ? g.categories : g.categories.filter(c => c.key === activeCatKey);
+      document.getElementById('pkgContainer').innerHTML = cats.map(c => `
+        <div class="sec-title">${escText(c.name)}</div>
+        <div class="grid">${c.items.map(p => {
+          const qty = cart[p.id] || 0; const itemImgSrc = fullImgUrl(p.img || g.pkgImg);
+          const isSoldOut = p.inStock === false || (p.stock !== undefined && Number(p.stock) <= 0);
+          const popTag = isSoldOut
+            ? `<span class="pop-badge" style="background:#dc2626;">SOLD OUT</span>`
+            : (POPULAR_IDS.has(p.id) ? `<span class="pop-badge">${SVG_FIRE} POPULAR</span>` : '');
+          const stockTag = p.stock !== undefined
+            ? `<div style="font-size:11px;font-weight:800;color:${isSoldOut ? '#f87171' : '#34d399'};">${isSoldOut ? 'Out of stock' : (Number(p.stock) >= 999 ? 'In Stock' : `${Number(p.stock)} left`)}</div>`
+            : '';
+          const imgHtml = itemImgSrc ? `<div class="pkg-thumb"><img src="${escText(itemImgSrc)}" alt="${escText(p.label)}" loading="lazy" /></div>` : '';
+          const actionHtml = isSoldOut
+            ? `<button class="add-btn" disabled style="opacity:.45;cursor:not-allowed;background:rgba(239,68,68,.18);color:#fca5a5;">SOLD OUT</button>`
+            : (qty > 0 ? `<div class="qty-ctrl"><button class="qty-btn" onclick="changeQty('${escText(p.id)}', -1)">-</button><b>${qty}</b><button class="qty-btn" onclick="changeQty('${escText(p.id)}', 1)">+</button></div>` : `<button class="add-btn" onclick="changeQty('${escText(p.id)}', 1)">+ ADD</button>`);
+          const hasResDisc = p.retailPrice && Number(p.retailPrice) > Number(p.price);
+          const priceHtml = hasResDisc
+            ? `<div class="price-wrap"><span class="old-price">${escText(p.retailPrice)} ETB</span><span class="price res-price">${escText(p.price)} ETB</span></div>`
+            : `<span class="price">${escText(p.price)} ETB</span>`;
+          return `<div class="pkg-card ${qty > 0 ? 'in-cart' : ''}" style="${isSoldOut ? 'opacity:.65;' : ''}">${popTag}${imgHtml}<div class="pkg-foot"><div class="pkg-name">${escText(p.label)}</div>${stockTag}<div class="pkg-meta">${priceHtml}${actionHtml}</div></div></div>`;
+        }).join('')}</div>
+      `).join('');
+    }
+
+    window.changeQty = (itemId, delta) => {
+      const g = GAMES[currentGameKey];
+      const pkg = g ? g.categories.flatMap(c => c.items).find(p => p.id === itemId) : null;
+      if (delta > 0 && pkg && (pkg.inStock === false || (pkg.stock !== undefined && Number(pkg.stock) <= 0))) {
+        return showToast('ይህ ፓኬጅ አልቋል (Sold Out)።');
+      }
+      const next = (cart[itemId] || 0) + delta;
+      if (delta > 0 && pkg && pkg.stock !== undefined && Number(pkg.stock) < 999 && next > Number(pkg.stock)) {
+        return showToast(`ቀሪ ስቶክ ${Number(pkg.stock)} ብቻ ነው።`);
+      }
+      if (next <= 0) delete cart[itemId]; else cart[itemId] = next;
+      renderPackages(); updateCartBar();
+    };
+
     function getCartSummaryData() { const g = GAMES[currentGameKey]; if (!g) return { count: 0, total: 0, lines: [] }; const allItems = g.categories.flatMap(c => c.items); let count = 0, total = 0, lines = []; for (const [id, qty] of Object.entries(cart)) { const pkg = allItems.find(p => p.id === id); if (pkg) { count += qty; total += pkg.price * qty; lines.push(`${pkg.label} × ${qty} (${pkg.price * qty} ETB)`); } } return { count, total, lines }; }
     function updateCartBar() {
       const bar = document.getElementById('cartBar'); const fab = document.getElementById('fabSupport');
@@ -2726,6 +2768,16 @@
           const vCodes = Array.isArray(o.voucherCodes) && o.voucherCodes.length ? `<div style="width:100%;margin-top:4px;">${o.voucherCodes.map(c => `<code style="margin-right:8px;">${escText(c.code || c)}</code>`).join('')}</div>` : '';
           const buyAgainBtn = canBuyAgain ? `<button class="btn-sm btn-green" onclick="buyAgainOrder('${safeOrd}')">${SVG_REPEAT} Buy Again</button>` : '';
           bottomHtml = `<div class="delivered-banner"><span style="display:inline-flex;align-items:center;gap:5px;">${SVG_CHECK} Delivered</span>${buyAgainBtn}${vCodes}</div>`;
+                 if (Array.isArray(o.voucherCodes) && o.voucherCodes.length) {
+            const copyBoxes = o.voucherCodes.map(c => {
+              const raw = String(c.code || c);
+              const lbl = c.label && c.label !== raw ? `<small style="display:block;font-size:10px;color:var(--muted);margin-bottom:2px;">${escText(c.label)}</small>` : '';
+              const jsCode = escText(raw.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\r?\n/g, '\\n'));
+              return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(6,18,13,.85);border:1px solid var(--border);border-radius:9px;padding:7px 9px;"><div style="min-width:0;flex:1;">${lbl}<code style="font-size:12px;color:#ecfdf5;word-break:break-all;">${escText(raw)}</code></div><button class="btn-sm btn-green" style="flex-shrink:0;" onclick="copyVoucherCode('${jsCode}')">Copy</button></div>`;
+            }).join('');
+            bottomHtml = `<div class="delivered-banner"><span style="display:inline-flex;align-items:center;gap:5px;">${SVG_CHECK} Delivered</span>${buyAgainBtn}<div style="width:100%;margin-top:8px;display:flex;flex-direction:column;gap:6px;">${copyBoxes}</div></div>`;
+          }
+
         } else if (isFail) {
           const failMsg = st === 'EXPIRED' ? 'Payment Expired' : (st === 'CANCELLED' ? 'Order Cancelled' : 'Payment Failed');
           const retryBuyBtn = canBuyAgain ? `<button class="btn-sm btn-soft" onclick="buyAgainOrder('${safeOrd}')">${SVG_REPEAT} Try Again</button>` : '';
