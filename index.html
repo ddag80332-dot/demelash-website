@@ -48,16 +48,27 @@
       animation:microScatter linear infinite; will-change:transform;
     }
     .snowflake.star { background:transparent; border-radius:0; color:#e0f2fe; opacity:.78; }
+
     @keyframes snowDrift {
-      0%   { transform:translate3d(0, -18px, 0); }
-      50%  { transform:translate3d(var(--sway2, 18px), 52vh, 0); }
-      100% { transform:translate3d(var(--sway4, -14px), 106vh, 0); }
-    }
-    @keyframes microScatter {
-      0%   { transform:translate3d(0, -10px, 0); }
-      50%  { transform:translate3d(var(--sway2, -24px), 50vh, 0); }
-      100% { transform:translate3d(var(--sway4, 24px), 105vh, 0); }
-    }
+  0%   { transform: translate3d(0, -18px, 0) rotate(0deg); }
+  20%  { transform: translate3d(calc(var(--sway2, 28px) * 1.8), 21vh, 0) rotate(65deg); }
+  40%  { transform: translate3d(calc(var(--sway4, -24px) * 1.1), 43vh, 0) rotate(135deg); }
+  60%  { transform: translate3d(calc(var(--sway2, 28px) * 2.1), 65vh, 0) rotate(210deg); }
+  80%  { transform: translate3d(calc(var(--sway4, -24px) * 1.7), 87vh, 0) rotate(285deg); }
+  100% { transform: translate3d(calc(var(--sway2, 28px) * 1.2), 108vh, 0) rotate(360deg); }
+}
+@keyframes microScatter {
+  0%   { transform: translate3d(0, -10px, 0); }
+  25%  { transform: translate3d(calc(var(--sway2, -26px) * 2.1), 27vh, 0); }
+  50%  { transform: translate3d(calc(var(--sway4, 26px) * 1.6), 54vh, 0); }
+  75%  { transform: translate3d(calc(var(--sway2, -26px) * 2.3), 81vh, 0); }
+  100% { transform: translate3d(calc(var(--sway4, 26px) * 1.8), 108vh, 0); }
+}
+.snowflake:not(.star) {
+  background: radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(224,242,254,.55) 45%, rgba(255,255,255,0) 75%) !important;
+  box-shadow: 0 0 6px rgba(224,242,254,.3);
+}
+
 
     /* Rich Lag-Free 3D Festive Pine Garland, Santa, Gift & Bells Stage */
     .festive-stage {
