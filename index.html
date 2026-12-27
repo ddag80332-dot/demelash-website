@@ -816,21 +816,34 @@
 
   <!-- HOME VIEW -->
   <div class="wrap" id="homeView">
-    <div class="carousel-wrap">
-      <div id="bannerTrack" class="carousel-track"></div>
-      <div id="bannerDots" class="carousel-dots"></div>
+    <div class="search-wrap" style="margin-top:8px;">
+      <svg class="ic search-ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="search" class="search" placeholder="Search games, packages (e.g. 110, Weekly, 60 UC)..." />
+    </div>
+    <div id="smartResults" class="smart-results"></div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="all" data-i18n="tab_all">ALL</button>
+      <button class="tab" data-tab="topup">TOP UP</button>
+      <button class="tab" data-tab="tg">TELEGRAM PREMIUM &amp; STARS</button>
+      <button class="tab" data-tab="manual">MANUAL TOP-UP</button>
+      <button class="tab" data-tab="voucher">GIFT CARDS</button>
     </div>
 
-    <div class="trust-strip">
-      <span class="live-badge-pill"><span class="online-dot"></span> <span data-i18n="t_auto">Auto Delivery • 24/7</span></span>
-      <span class="trust-item">
-        <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-        <span data-i18n="t_ver">Verified Reseller</span>
-      </span>
-      <span class="trust-item">
-        <svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        <span>30s Fast</span>
-      </span>
+    <div id="giveawayBox"></div>
+    <div id="flashBox"></div>
+    <div id="homeGrid">
+      <div class="skel-grid">
+        <div class="skel-card"><div class="skel-box"></div><div class="skel-line"></div></div>
+        <div class="skel-card"><div class="skel-box"></div><div class="skel-line"></div></div>
+        <div class="skel-card"><div class="skel-box"></div><div class="skel-line"></div></div>
+        <div class="skel-card"><div class="skel-box"></div><div class="skel-line"></div></div>
+      </div>
+    </div>
+
+    <div class="carousel-wrap" style="margin-top:18px;">
+      <div id="bannerTrack" class="carousel-track"></div>
+      <div id="bannerDots" class="carousel-dots"></div>
     </div>
 
     <!-- Live Recent Sales Proof (Supports ON/OFF Detail Toggle) -->
@@ -845,31 +858,20 @@
       </span>
     </div>
 
-    <div class="search-wrap">
-      <svg class="ic search-ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input id="search" class="search" placeholder="Search games, packages (e.g. 110, Weekly, 60 UC)..." />
+    <div class="trust-strip">
+      <span class="live-badge-pill"><span class="online-dot"></span> <span data-i18n="t_auto">Auto Delivery • 24/7</span></span>
+      <span class="trust-item">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span data-i18n="t_ver">Verified Reseller</span>
+      </span>
+      <span class="trust-item">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>30s Fast</span>
+      </span>
     </div>
-    <div id="smartResults" class="smart-results"></div>
 
-    <div class="tabs" id="tabs">
-      <button class="tab active" data-tab="all" data-i18n="tab_all">ALL</button>
-      <button class="tab" data-tab="topup">TOP UP</button>
-      <button class="tab" data-tab="tg">TELEGRAM PREMIUM &amp; STARS</button>
-      <button class="tab" data-tab="manual">MANUAL TOP-UP</button>
-      <button class="tab" data-tab="voucher">GIFT CARDS</button>
-    </div>
-    <div id="giveawayBox"></div>
-    <div id="flashBox"></div>
-    <div id="homeGrid">
-      <div class="skel-grid">
-        <div class="skel-card"><div class="skel-box"></div><div class="skel-line"></div></div>
-        <div class="skel-card"><div class="skel-box"></div><div class="skel-line"></div></div>
-        <div class="skel-card"><div class="skel-box"></div><div class="skel-line"></div></div>
-        <div class="skel-card"><div class="skel-box"></div><div class="skel-line"></div></div>
-      </div>
-    </div>
     <div id="announceBox"></div>
-
+    
     <!-- 3-Step Trust Guide & Payment Methods -->
     <div class="how-card">
       <div class="how-title">
