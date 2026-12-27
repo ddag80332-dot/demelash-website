@@ -326,6 +326,9 @@
 
     .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
     @media (min-width: 720px) { .grid { grid-template-columns:repeat(4,1fr); gap:16px; } }
+    .grid.grid-3 { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
+    .grid.grid-3 .card-title { font-size:11.5px; }
+    .grid.grid-3 .card-sub { font-size:9px; }
 
     .card { background:var(--card); border:1px solid var(--border); border-radius:20px; overflow:hidden; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.28); display:flex; flex-direction:column; transition:transform .14s, border-color .15s; }
     .card:hover { transform:translateY(-2px); border-color:var(--accent-2); }
@@ -2522,8 +2525,9 @@
       for (const sec of targetSections) {
         const entries = Object.entries(GAMES).filter(([, g]) => g.group === sec.key && (!q || (g.title + ' ' + g.sub).toLowerCase().includes(q)));
         if (!entries.length) continue;
-        html += '<div class="sec-title">' + escText(sec.title) + '</div><div class="grid">' + entries.map(([key, g]) => renderCardHtml(key, g)).join('') + '</div>';
-      }
+             const gridCls = sec.key === 'apps' ? 'grid grid-3' : 'grid';
+        html += '<div class="sec-title">' + escText(sec.title) + '</div><div class="' + gridCls + '">' + entries.map(([key, g]) => renderCardHtml(key, g)).join('') + '</div>';
+    }
       document.getElementById('homeGrid').innerHTML = html || (q ? '' : '<div class="ord-card">ምንም አልተገኘም።</div>');
     }
 
