@@ -2574,7 +2574,10 @@
         <div class="grid">${c.items.map(p => {
                 const qty = cart[p.id] || 0;
       const wowNum = /wow/i.test(p.label || '') ? ((p.label || '').match(/\d+/) || [''])[0] : '';
-      const itemImgSrc = fullImgUrl(wowNum ? `/assets/wow-${wowNum}.png` : (p.img || g.pkgImg || g.img));
+       const itemImgSrc = wowNum
+        ? `https://raw.githubusercontent.com/ddag80332-dot/freefire-bot/main/assets/wow-${wowNum}.png`
+        : fullImgUrl(p.img || g.pkgImg || g.img);
+
 
           const isSoldOut = p.inStock === false || (p.stock !== undefined && Number(p.stock) <= 0);
           const popTag = isSoldOut
