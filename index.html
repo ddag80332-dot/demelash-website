@@ -2617,8 +2617,8 @@
           ? (/12|year|365/i.test(lbl) ? '/Primeplus%2012M.png' : /\b6\b|6\s*m|180/i.test(lbl) ? '/Primeplus%206M.png' : '/Primeplus%201M.png')
         : /(elite|royale\s*pass|\brp\b)/i.test(txt)
           ? (/plus|\+/i.test(lbl) ? '/ep-plus.jpg' : /50/i.test(lbl) ? '/ep-50.jpg' : '/ep-100.jpg')
-        : /week/i.test(txt)
-          ? (/gem|mythic|emblem|\b3\b/i.test(lbl) ? '/weekly-gem.jpg' : /\b60\b|\b2\b/i.test(lbl) ? '/weekly-60.jpg' : /\b30\b|\b1\b/i.test(lbl) ? '/weekly-30.jpg' : ['/weekly-30.jpg', '/weekly-60.jpg', '/weekly-gem.jpg'][Math.min(idx, 2)])
+           : /weekly/i.test(txt) && !/prime/i.test(txt)
+       ? (/gem|mythic|emblem|\b3\b/i.test(lbl) ? '/weekly-gem.jpg' : /\b60\b|\b2\b/i.test(lbl) ? '/weekly-60.jpg' : /\b30\b|\b1\b/i.test(lbl) ? '/weekly-30.jpg' : ['/weekly-30.jpg', '/weekly-60.jpg', '/weekly-gem.jpg'][Math.min(idx, 2)])
         : /material|firearm|upgrad/i.test(txt) ? '/pack-material.jpg'
         : /mythic|emblem/i.test(txt) ? '/pack-mythic.jpg'
         : '';
