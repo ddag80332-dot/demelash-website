@@ -2571,14 +2571,18 @@
       const cats = activeCatKey === 'all' ? g.categories : g.categories.filter(c => c.key === activeCatKey);
       document.getElementById('pkgContainer').innerHTML = cats.map(c => `
         <div class="sec-title">${escText(c.name)}</div>
-        <div class="grid">${c.items.map(p => {
-                const qty = cart[p.id] || 0;
-      const wowNum = /wow/i.test(p.label || '') ? ((p.label || '').match(/\d+/) || [''])[0] : '';
-      
-        const itemImgSrc = wowNum
-     ? `/wow-${wowNum}.png`
-     : fullImgUrl(p.img || g.pkgImg || g.img);
         
+          <div class="grid">${c.items.map((p, idx) => {
+      const qty = cart[p.id] || 0;
+      const wowNum = /wow/i.test(p.label || '') ? ((p.label || '').match(/\d+/) || [''])[0] : '';
+      const ucImgs = ['/level1.cb11b2cd.png', '/level2.f2b27a84.png', '/level3.6e2a3de7.png', '/level5.5a6a7af6.png', '/level6.03ebac0d.png'];
+      const isPubgUc = /pubg/i.test(currentGameKey || '') && /(\d+\s*uc\b|\buc\b)/i.test(p.label || '') && !/wow|prime|elite|pass/i.test(p.label || '');
+      const itemImgSrc = wowNum
+        ? `/wow-${wowNum}.png`
+        : isPubgUc
+          ? ucImgs[Math.min(idx, ucImgs.length - 1)]
+          : fullImgUrl(p.img || g.pkgImg || g.img);
+          
           const isSoldOut = p.inStock === false || (p.stock !== undefined && Number(p.stock) <= 0);
           const popTag = isSoldOut
             ? `<span class="pop-badge" style="background:#dc2626;">SOLD OUT</span>`
@@ -2596,7 +2600,6 @@
             : `<span class="price">${escText(p.price)} ETB</span>`;
           return `<div class="pkg-card ${qty > 0 ? 'in-cart' : ''}" style="${isSoldOut ? 'opacity:.65;' : ''}">${popTag}${imgHtml}<div class="pkg-foot"><div class="pkg-name">${escText(p.label)}</div>${stockTag}<div class="pkg-meta">${priceHtml}${actionHtml}</div></div></div>`;
         }).join('')}</div>
-      `).join('');
     }
 
     window.changeQty = (itemId, delta) => {
