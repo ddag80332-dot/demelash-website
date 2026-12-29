@@ -2572,7 +2572,10 @@
       document.getElementById('pkgContainer').innerHTML = cats.map(c => `
         <div class="sec-title">${escText(c.name)}</div>
         <div class="grid">${c.items.map(p => {
-          const qty = cart[p.id] || 0; const itemImgSrc = fullImgUrl(p.img || g.pkgImg);
+                const qty = cart[p.id] || 0;
+      const wowNum = /wow/i.test(p.label || '') ? ((p.label || '').match(/\d+/) || [''])[0] : '';
+      const itemImgSrc = wowNum ? `/assets/wow-${wowNum}.jpg` : fullImgUrl(p.img || g.pkgImg || g.img);
+
           const isSoldOut = p.inStock === false || (p.stock !== undefined && Number(p.stock) <= 0);
           const popTag = isSoldOut
             ? `<span class="pop-badge" style="background:#dc2626;">SOLD OUT</span>`
