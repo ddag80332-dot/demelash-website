@@ -417,6 +417,15 @@
     border-radius: 12px !important;
     background: radial-gradient(circle at center, #5b21b6 0%, #1e1038 75%, #0f081c 100%) !important;
   }
+  .pkg-card img[src^="/ep-"],
+  .pkg-card img[src^="/weekly-"],
+  .pkg-card img[src^="/pack-"] {
+    object-fit: cover !important;
+    object-position: center !important;
+    padding: 0 !important;
+    transform: none !important;
+    border-radius: 12px !important;
+  }
 
   </style>
 </head>
@@ -2599,17 +2608,24 @@
       const qty = cart[p.id] || 0;
       const wowNum = /wow/i.test(p.label || '') ? ((p.label || '').match(/\d+/) || [''])[0] : '';
       const ucImgs = ['/level1.cb11b2cd.png', '/level2.f2b27a84.png', '/level3.6e2a3de7.png', '/level5.5a6a7af6.png', '/level6.03ebac0d.png'];
-      const isPubgUc = /pubg/i.test(currentGameKey || '') && /(\d+\s*uc\b|\buc\b)/i.test(p.label || '') && !/wow|prime|elite|pass/i.test(p.label || '');
-            const isPrimePlus = /pubg/i.test(currentGameKey || '') && /prime\s*plus/i.test((c.name || '') + ' ' + (p.label || ''));
-      const ppImg = isPrimePlus
-        ? (/12|year|365/i.test(p.label || '') ? '/Primeplus%2012M.png'
-          : /\b6\b|6\s*m|180/i.test(p.label || '') ? '/Primeplus%206M.png'
-          : '/Primeplus%201M.png')
+            const isPubg = /pubg/i.test(currentGameKey || '');
+      const lbl = (p.label || '').toLowerCase();
+      const txt = ((c.name || '') + ' ' + (p.label || '')).toLowerCase();
+      const isPubgUc = isPubg && /(\d+\s*uc\b|\buc\b)/i.test(lbl) && !/wow|prime|elite|pass|week|pack|material|mythic/i.test(txt);
+      const customImg = !isPubg ? ''
+        : /prime\s*plus/i.test(txt)
+          ? (/12|year|365/i.test(lbl) ? '/Primeplus%2012M.png' : /\b6\b|6\s*m|180/i.test(lbl) ? '/Primeplus%206M.png' : '/Primeplus%201M.png')
+        : /(elite|royale\s*pass|\brp\b)/i.test(txt)
+          ? (/plus|\+/i.test(lbl) ? '/ep-plus.jpg' : /50/i.test(lbl) ? '/ep-50.jpg' : '/ep-100.jpg')
+        : /week/i.test(txt)
+          ? (/gem|mythic|emblem|\b3\b/i.test(lbl) ? '/weekly-gem.jpg' : /\b60\b|\b2\b/i.test(lbl) ? '/weekly-60.jpg' : /\b30\b|\b1\b/i.test(lbl) ? '/weekly-30.jpg' : ['/weekly-30.jpg', '/weekly-60.jpg', '/weekly-gem.jpg'][Math.min(idx, 2)])
+        : /material|firearm|upgrad/i.test(txt) ? '/pack-material.jpg'
+        : /mythic|emblem/i.test(txt) ? '/pack-mythic.jpg'
         : '';
       const itemImgSrc = wowNum
         ? `/wow-${wowNum}.png`
-        : ppImg
-          ? ppImg
+        : customImg
+          ? customImg
           : isPubgUc
             ? ucImgs[Math.min(idx, ucImgs.length - 1)]
             : fullImgUrl(p.img || g.pkgImg || g.img);
