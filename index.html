@@ -409,6 +409,14 @@
   .pkg-card img[src^="/level"] {
     background: radial-gradient(circle at center, #66490d 0%, #1f1706 75%, #120e04 100%) !important;
   }
+        .pkg-card img[src^="/Primeplus"] {
+    object-fit: contain !important;
+    padding: 18px !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+    border-radius: 12px !important;
+    background: radial-gradient(circle at center, #5b21b6 0%, #1e1038 75%, #0f081c 100%) !important;
+  }
 
   </style>
 </head>
@@ -2592,11 +2600,20 @@
       const wowNum = /wow/i.test(p.label || '') ? ((p.label || '').match(/\d+/) || [''])[0] : '';
       const ucImgs = ['/level1.cb11b2cd.png', '/level2.f2b27a84.png', '/level3.6e2a3de7.png', '/level5.5a6a7af6.png', '/level6.03ebac0d.png'];
       const isPubgUc = /pubg/i.test(currentGameKey || '') && /(\d+\s*uc\b|\buc\b)/i.test(p.label || '') && !/wow|prime|elite|pass/i.test(p.label || '');
+            const isPrimePlus = /pubg/i.test(currentGameKey || '') && /prime\s*plus/i.test((c.name || '') + ' ' + (p.label || ''));
+      const ppImg = isPrimePlus
+        ? (/12|year|365/i.test(p.label || '') ? '/Primeplus%2012M.png'
+          : /\b6\b|6\s*m|180/i.test(p.label || '') ? '/Primeplus%206M.png'
+          : '/Primeplus%201M.png')
+        : '';
       const itemImgSrc = wowNum
         ? `/wow-${wowNum}.png`
-        : isPubgUc
-          ? ucImgs[Math.min(idx, ucImgs.length - 1)]
-          : fullImgUrl(p.img || g.pkgImg || g.img);
+        : ppImg
+          ? ppImg
+          : isPubgUc
+            ? ucImgs[Math.min(idx, ucImgs.length - 1)]
+            : fullImgUrl(p.img || g.pkgImg || g.img);
+
           
           const isSoldOut = p.inStock === false || (p.stock !== undefined && Number(p.stock) <= 0);
           const popTag = isSoldOut
