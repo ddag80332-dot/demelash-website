@@ -395,6 +395,21 @@
     .wd-pkg-chip small { font-size:11px; color:var(--accent-2); font-weight:800; font-family:'Outfit',sans-serif; }
     .wd-amt-row { display:flex; gap:8px; margin-bottom:12px; }
     .wd-max-btn { border:1px solid rgba(52,211,153,.4); background:var(--accent-soft); color:var(--accent-2); border-radius:11px; padding:0 14px; font-size:12px; font-weight:900; cursor:pointer; font-family:'Outfit',sans-serif; }
+   .pkg-card img[src^="/wow-"],
+  .pkg-card img[src^="/level"] {
+    object-fit: contain !important;
+    padding: 18px !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+    border-radius: 12px !important;
+  }
+  .pkg-card img[src^="/wow-"] {
+    background: radial-gradient(circle at center, #1e4b7a 0%, #0b1b30 75%, #07111f 100%) !important;
+  }
+  .pkg-card img[src^="/level"] {
+    background: radial-gradient(circle at center, #66490d 0%, #1f1706 75%, #120e04 100%) !important;
+  }
+
   </style>
 </head>
 <body>
