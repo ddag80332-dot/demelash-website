@@ -588,8 +588,8 @@
           <svg class="ic" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           <span id="notifBadge" class="notif-badge">0</span>
         </button>
-        <button id="snowToggleBtn" class="icon-pill-btn" title="Toggle Snow" onclick="toggleUserSnow()" aria-label="Toggle Snow">
-          <svg class="ic" viewBox="0 0 24 24"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/></svg>
+        <button class="icon-pill-btn" title="Prize Wheel" onclick="openPrizeWheel()" aria-label="Prize Wheel" style="border-color:rgba(245,196,81,.55);color:#ffe294;">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M12 14.5V21M3 12h6.5M14.5 12H21"/></svg>
         </button>
         <button id="langBtn" class="lang-btn" onclick="toggleLang()">
           <svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -776,14 +776,17 @@
 
     /* Floating 1-Tap Support Button */
     #fabSupport {
-      position:fixed; right:14px; bottom:calc(96px + env(safe-area-inset-bottom, 0px)); z-index:26;
-      width:auto; height:auto; padding:10px 16px; border-radius:999px;
-      display:flex; align-items:center; gap:8px;
+      position:fixed; right:14px; bottom:calc(92px + env(safe-area-inset-bottom, 0px)); z-index:26;
+      width:46px; height:46px; padding:0; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
       background:linear-gradient(135deg, #10b981, #059669); color:#ffffff;
-      font-size:14px; font-weight:700; text-decoration:none;
+      text-decoration:none;
       box-shadow:0 4px 16px rgba(16, 185, 129, 0.45);
-      border:1px solid rgba(255, 255, 255, 0.2);
+      border:1px solid rgba(255, 255, 255, 0.25);
     }
+    #fabSupport > span:not(.support-dot) { display:none; }
+    #dmw-fab { display:none !important; }
+
     .support-dot { position:absolute; top:-2px; right:4px; width:11px; height:11px; background:#22c55e; border:2px solid #061a14; border-radius:50%; animation:pulseSup 1.8s infinite; }
     @keyframes pulseSup { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
     .toast {
@@ -882,6 +885,8 @@
       <div id="bannerTrack" class="carousel-track"></div>
       <div id="bannerDots" class="carousel-dots"></div>
     </div>
+
+    <!-- Live Recent Sales Proof (Supports ON/OFF Detail Toggle) -->
 
     <!-- Live Recent Sales Proof (Supports ON/OFF Detail Toggle) -->
     <div id="recentSalesBar" class="recent-sales-bar">
